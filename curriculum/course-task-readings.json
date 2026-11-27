@@ -6,5 +6,9 @@
   "concepts": {
     "locator": "https://github.com/IOAI-official/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Concepts/Concepts.ipynb",
     "text": "IOAI 2025 individual contest, Concepts, sections 3–5. Submit ordered clues made from allowed marker IDs. The guesser's ranked predictions determine the score for the target keyword. The classroom exercise defines a small deterministic vector guesser to isolate the effect of order."
+  },
+  "robot_chasing": {
+    "locator": "https://raw.githubusercontent.com/IOAI-official/IOAI-2026/d14eb7f88be370ca7a4c1a2d088f4abad3c1e363/Individual-Contest/2_Robot_Chasing/statement.md",
+    "text": "IOAI 2026 individual task Robot Chasing, Task, Dataset, Output and Scoring. The training data and public evaluation include the same six robots. Rows are independent snapshots with no observation or action history. The hidden evaluation directory provides observations and does not provide labels. Every input row requires one action in input order. Scoring averages the six per-robot accuracies. The public set has exactly 600 rows per robot, so the row and robot averages coincide there. Unequal classroom group sizes expose the effect of choosing the wrong denominator; they are an adaptation, not a claim about the contest test set."
   }
 }

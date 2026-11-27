@@ -39,6 +39,11 @@ assert cm_baseline.tolist() == [[2,0],[2,0]] and np.isnan(p_nan) and r_nan == 0
 assert confusion_matrix(truth_with_unknown[known], predictions[known], labels=[-1,1]).tolist() == [[0,1],[1,1]]
 assert confusion_matrix(wrong_truth, predictions, labels=[-1,1]).tolist() == [[1,1],[1,1]]
 assert np.isclose(group_example.correct.mean(), 2/3) and np.isclose(group_accuracy['mean'].mean(), .4)
+assert known_losses.tolist() == [1, 1, 0] and np.isclose(known_losses.mean(), 2/3)
+assert int(train.loc[arrived_by_cutoff, "row_id"].eq("b2").sum()) == 1
+new_eval_rows = [("x", 0, 0), ("x", 0, 0), ("x", 1, 1), ("y", 1, 0)]
+assert np.isclose(evaluation_accuracy(new_eval_rows, "sample"), 3/4)
+assert np.isclose(evaluation_accuracy(new_eval_rows, "group"), 1/2)
 
 # Historical M/N finite control; it is not the current two-contract assessment.
 new = pd.DataFrame([

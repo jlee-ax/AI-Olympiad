@@ -1,0 +1,39 @@
+name: Week 2 notebooks and offline handouts
+on:
+  push:
+    branches: [main, 'codex/course-generation-harness-week02-*']
+    paths:
+      - 'lessons/week02/**'
+      - 'tools/check_week01_render.py'
+      - '.github/workflows/week02-lesson.yml'
+  pull_request:
+    paths:
+      - 'lessons/week02/**'
+      - 'tools/check_week01_render.py'
+      - '.github/workflows/week02-lesson.yml'
+permissions:
+  contents: read
+jobs:
+  lesson:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the notebook and offline rendering environment
+        run: |
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scikit-learn==1.8.0' 'matplotlib==3.10.8' 'seaborn==0.13.2' 'nbconvert==7.17.2' 'latex2mathml==3.81.1' 'nbclient==0.11.0' 'nbformat==5.11.1' 'ipykernel==7.4.0' 'playwright>=1.50,<2'
+          python -m playwright install --with-deps --only-shell chromium
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y fonts-noto-cjk
+      - name: Match the student notebook to the source and test both published books
+        run: |
+          python -B lessons/week02/build_week02.py --check-source lessons/week02/week02_prediction_evaluation.ipynb
+          python -B lessons/week02/teacher_validate_week02.py
+          python -B lessons/week02/teacher_validate_contracts.py
+          python -B lessons/week02/validate_week02_temporal_preprocessing.py
+      - name: Check offline handouts at two widths and download exact notebooks
+        run: python -B lessons/week02/render_week02.py check-browser lessons/week02
