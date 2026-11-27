@@ -1,0 +1,331 @@
+{
+  "schema": "week02_native_course_review_v1",
+  "baseline_commit": "f1a0d527c161c03e1939a11504414e9a4f02e8fb",
+  "candidate_sha256": "f56ec6cef763501ed787cfae8c651755bde48404a9db5972dd0177d5e69bf6db",
+  "first_reviewed_candidate_sha256": "16b02da117e23e51f87f4d53e355b338642e3c32b67c4fda91dc4d372618ae57",
+  "prerequisite_candidate_sha256": "5a0b6f46d7b57de534f9bec8e721e206c02748776ac325a15299ce2af9a91070",
+  "reviewed_manuscripts": {
+    "main": {
+      "student_path": "lessons/week02/week02_prediction_evaluation.ipynb",
+      "teacher_path": "lessons/week02/teacher-notes.md",
+      "notebook_sha256": "7f53f7655818b7fa407dd82cfdaeb9073608bc88d8ca32c3f37390931b4cceef",
+      "guide_sha256": "cb9f8f048862fe86579c67c404c845afdbba0145e8b30ecd132b9c1b696e777d",
+      "normalized_cells_sha256": "368e8bc52acebd67352594e1cff72ea2f049e9fc3edb74875f4cd6e7aa8d8782",
+      "cells": 25,
+      "code_cells": 8
+    },
+    "temporal": {
+      "student_path": "lessons/week02/week02_temporal_preprocessing.ipynb",
+      "teacher_path": "lessons/week02/week02_temporal_preprocessing_teacher.md",
+      "notebook_sha256": "a66251804ebefea4b5649060a584b1f9608ea7384f6a69d459b224619e8c936f",
+      "guide_sha256": "537e83fe1c6e03404d1caf85f42b493c301095b8a42d42979f8816f467c99bfc",
+      "normalized_cells_sha256": "0d4a2b824ca0b188a7f20326a62daa4de00d2d1bbd70e84c2c8417c9a28476be",
+      "cells": 25,
+      "code_cells": 10
+    }
+  },
+  "official_obligations": [
+    "KOAI-19.theory",
+    "KOAI-19.practical",
+    "KOAI-23.theory",
+    "KOAI-23.practical"
+  ],
+  "independent_source_demands": [
+    "score-population",
+    "fit-eligibility",
+    "observation-availability",
+    "ranking-and-decisions",
+    "loss-role"
+  ],
+  "source_digests": {
+    "koai": "5b815d1dc1c940a993602bbb9b5497ded571327943bc09bbe5acfac71049d8dd",
+    "syllabus": "e733774f769de310a9b326ec6574486486d60640e17b1e7c9258bd13c91bdb06",
+    "antique": "c10c999da82636948f9fcf0cfa9ef7d27d105501f3f660c012842cfad34e4994",
+    "val": "78d7587fa92ba3b3e480c9d841b50fedc14ac29d571ccb319d4068235154f0e2",
+    "metrics": "e76a7536ca63139f83e5c70cb2adfe54309988f9b74d41b350f9e45b63835330",
+    "icons": "c4b5675d9ec2eda66bcd71f5b93c2e89df30c655daeda0dc48e37f592d987c95",
+    "robot_chasing": "6a3b9162f7b89adc402cc126cc43157f44bd34aef866fa0d3d8f1d07ab115e6a"
+  },
+  "role_bindings": {
+    "archived_week1_reviewer": "week1-independent-curriculum-reader",
+    "current_week2_reviewer": "independent-course-curriculum-reader",
+    "week2_review_sha256": "d8b6950d713d24a891fe9eecb423be3198fe9f55b2cc025173b80fdd9168b767",
+    "week2_author_sha256": "954b46727a7b42457208489cff8a12ee343afa66d9a0200321f2b151652741e0"
+  },
+  "phases": {
+    "1": [
+      {
+        "id": 1,
+        "kind": "grounded",
+        "context": "7ec2bc96ebc4530b7e08d5cfc3945553daac92e4710eed299ac42e065d418c34",
+        "attempt": 1
+      },
+      {
+        "id": 2,
+        "kind": "invalid_candidate",
+        "context": "7ec2bc96ebc4530b7e08d5cfc3945553daac92e4710eed299ac42e065d418c34",
+        "attempt": 1,
+        "reason": "Premature required tool dependency KOAI-04: sklearn.impute.SimpleImputer at pipeline/1566ce2a line 5. Use an introduced method or move the dependent work."
+      },
+      {
+        "id": 3,
+        "kind": "authored",
+        "context": "7ec2bc96ebc4530b7e08d5cfc3945553daac92e4710eed299ac42e065d418c34",
+        "attempt": 2,
+        "candidate": "5a0b6f46d7b57de534f9bec8e721e206c02748776ac325a15299ce2af9a91070"
+      },
+      {
+        "id": 4,
+        "kind": "executed",
+        "context": "7ec2bc96ebc4530b7e08d5cfc3945553daac92e4710eed299ac42e065d418c34",
+        "attempt": 2,
+        "candidate": "5a0b6f46d7b57de534f9bec8e721e206c02748776ac325a15299ce2af9a91070",
+        "probes": {
+          "transfer": {
+            "passed": 6,
+            "total": 6
+          },
+          "KOAI-01.practical": {
+            "passed": 5,
+            "total": 5
+          },
+          "KOAI-02.practical": {
+            "passed": 6,
+            "total": 6
+          },
+          "KOAI-03.practical": {
+            "passed": 7,
+            "total": 7
+          }
+        }
+      },
+      {
+        "id": 5,
+        "kind": "accepted",
+        "context": "7ec2bc96ebc4530b7e08d5cfc3945553daac92e4710eed299ac42e065d418c34",
+        "attempt": 2,
+        "candidate": "5a0b6f46d7b57de534f9bec8e721e206c02748776ac325a15299ce2af9a91070",
+        "review_criteria": 20
+      }
+    ],
+    "2": [
+      {
+        "id": 6,
+        "kind": "grounded",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 1
+      },
+      {
+        "id": 7,
+        "kind": "authored",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 1,
+        "candidate": "16b02da117e23e51f87f4d53e355b338642e3c32b67c4fda91dc4d372618ae57"
+      },
+      {
+        "id": 8,
+        "kind": "executed",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 1,
+        "candidate": "16b02da117e23e51f87f4d53e355b338642e3c32b67c4fda91dc4d372618ae57",
+        "probes": {
+          "transfer": {
+            "passed": 6,
+            "total": 6
+          },
+          "KOAI-19.practical": {
+            "passed": 7,
+            "total": 7
+          },
+          "KOAI-23.practical": {
+            "passed": 7,
+            "total": 7
+          }
+        }
+      },
+      {
+        "id": 9,
+        "kind": "rejected",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 1,
+        "candidate": "16b02da117e23e51f87f4d53e355b338642e3c32b67c4fda91dc4d372618ae57",
+        "findings": {
+          "KOAI-23.practical": {
+            "cells": [
+              "main/f3e1201e",
+              "main/811dc0d0",
+              "temporal/w02-exercise-3",
+              "temporal/46cc245a",
+              "teacher/ref-roc"
+            ],
+            "finding": "The student can finish the current independent code task by computing four fixed-threshold predictions and F1 values, then answering a qualitative question about AUC. The earlier AUC code and the teacher reference can work while the learner completes no fresh AUC calculation. Require the fresh table's rank calculation checked against a library output and an undefined-class boundary."
+          },
+          "demand.ranking-and-decisions": {
+            "cells": [
+              "main/63987d25",
+              "main/7eadda6c",
+              "temporal/af3d2268",
+              "temporal/w02-exercise-3"
+            ],
+            "finding": "The main examples teach both rank AUC and fixed-threshold performance. The shortened independent companion prompt asks which quantity can change with a new threshold; it never asks the learner to calculate AUC on its new score table or identify the one-class boundary. The provided new table already has an opposite-label tie. Retain one pair-based calculation checked in code and one positive-only denominator question on that data."
+          }
+        }
+      },
+      {
+        "id": 10,
+        "kind": "authored",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 2,
+        "candidate": "f56ec6cef763501ed787cfae8c651755bde48404a9db5972dd0177d5e69bf6db"
+      },
+      {
+        "id": 11,
+        "kind": "executed",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 2,
+        "candidate": "f56ec6cef763501ed787cfae8c651755bde48404a9db5972dd0177d5e69bf6db",
+        "probes": {
+          "transfer": {
+            "passed": 6,
+            "total": 6
+          },
+          "KOAI-19.practical": {
+            "passed": 7,
+            "total": 7
+          },
+          "KOAI-23.practical": {
+            "passed": 7,
+            "total": 7
+          }
+        }
+      },
+      {
+        "id": 12,
+        "kind": "accepted",
+        "context": "ab1869da724a64600dbc77b85de9bf1cb4be2562984d8e3490f4e5796bd63c9d",
+        "attempt": 2,
+        "candidate": "f56ec6cef763501ed787cfae8c651755bde48404a9db5972dd0177d5e69bf6db",
+        "review_criteria": 22
+      }
+    ]
+  },
+  "tool_checks": {
+    "revised_required_blocked": 0,
+    "later_required_mutation": "Premature required tool dependency KOAI-16: sklearn.decomposition.PCA at main/4cfbd70e line 4. Use an introduced method or move the dependent work."
+  },
+  "suite": {
+    "1": {
+      "case_hash": "75b01d273a3a25ea348e6f36922d47a6152707cabc872560e65776bfadad5df1",
+      "answer_hash": "1a1ef5ed5900c28bf85a9c6d7f9684aae25747f0e68cb4bf4af5a6dc18d8a910"
+    },
+    "2": {
+      "case_hash": "d422d1cc3e6df71c44084709a38d61a978a3d09e71c2d3b93ff0109f0bee43ca",
+      "answer_hash": "f4c85fbfc29b4435d74c0f28e6bf409b647404d44deaaede66249e2053c5a891"
+    }
+  },
+  "run": {
+    "status": "incomplete",
+    "completed": [
+      1,
+      2
+    ],
+    "calls": 16,
+    "eligibility": "development_or_partial"
+  },
+  "resume_calls": 0,
+  "status_calls": 0,
+  "export_calls": 0,
+  "observed_role_requests": [
+    {
+      "week": 1,
+      "role": "examiner",
+      "worker": "course-assessment-author"
+    },
+    {
+      "week": 1,
+      "role": "assessor",
+      "worker": "independent-course-curriculum-reader"
+    },
+    {
+      "week": 1,
+      "role": "ground",
+      "worker": "independent-course-curriculum-reader"
+    },
+    {
+      "week": 1,
+      "role": "author",
+      "worker": "course-manuscript-author"
+    },
+    {
+      "week": 1,
+      "role": "author",
+      "worker": "course-manuscript-author"
+    },
+    {
+      "week": 1,
+      "role": "reviewer",
+      "worker": "independent-course-curriculum-reader"
+    },
+    {
+      "week": 2,
+      "role": "examiner",
+      "worker": "course-assessment-author"
+    },
+    {
+      "week": 2,
+      "role": "assessor",
+      "worker": "independent-course-curriculum-reader"
+    },
+    {
+      "week": 2,
+      "role": "ground",
+      "worker": "independent-course-curriculum-reader"
+    },
+    {
+      "week": 2,
+      "role": "author",
+      "worker": "course-manuscript-author"
+    },
+    {
+      "week": 2,
+      "role": "reviewer",
+      "worker": "independent-course-curriculum-reader"
+    },
+    {
+      "week": 2,
+      "role": "author",
+      "worker": "course-manuscript-author"
+    },
+    {
+      "week": 2,
+      "role": "reviewer",
+      "worker": "independent-course-curriculum-reader"
+    }
+  ],
+  "workflow": {
+    "run": null,
+    "commit": null
+  },
+  "limitations": "The actual CLI ran both weeks with recorded source and review responses in the development profile. No live model was served. A new local IPython in-process kernel per notebook or probe substituted for the unavailable ZeroMQ transport. Normal Jupyter subprocess kernels are tested independently by the hosted delivery workflow. Realized cases and answers stayed in private temporary storage. Student outcomes are unmeasured.",
+  "delivered_notebooks": {
+    "main": {
+      "notebook": "lessons/week02/week02_prediction_evaluation.ipynb",
+      "notebook_sha256": "55bd0a74c912075ea3e5edaf82b59b109d3a24f65e8029a641c03e69e1101a77",
+      "normalized_cells_sha256": "368e8bc52acebd67352594e1cff72ea2f049e9fc3edb74875f4cd6e7aa8d8782",
+      "guide": "lessons/week02/teacher-notes.md",
+      "guide_sha256": "cb9f8f048862fe86579c67c404c845afdbba0145e8b30ecd132b9c1b696e777d"
+    },
+    "temporal": {
+      "notebook": "lessons/week02/week02_temporal_preprocessing.ipynb",
+      "notebook_sha256": "658af4422984a900d835fa1cbf23a829a582535941e152876b74ec74f535cf04",
+      "normalized_cells_sha256": "0d4a2b824ca0b188a7f20326a62daa4de00d2d1bbd70e84c2c8417c9a28476be",
+      "guide": "lessons/week02/week02_temporal_preprocessing_teacher.md",
+      "guide_sha256": "537e83fe1c6e03404d1caf85f42b493c301095b8a42d42979f8816f467c99bfc"
+    }
+  },
+  "hosted_notebook_delivery": {
+    "run": "45994317151",
+    "checked_files": "Both published notebooks and the responsive HTML handouts; notebook and authored-cell digests are distinguished."
+  },
+  "scope_note": "The CLI status describes all ten weeks. This run requested Week 2, completed both requested weeks (1 prerequisite and 2), and exported the two Week 2 student notebooks."
+}
