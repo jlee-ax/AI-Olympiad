@@ -9,18 +9,18 @@ from pathlib import Path
 
 notebook_path = Path(__file__).with_name("week02_prediction_evaluation.ipynb")
 book = json.loads(notebook_path.read_text(encoding="utf-8"))
-prompt = "".join(book["cells"][19]["source"])
+prompt = "".join(next(cell["source"] for cell in book["cells"] if cell["id"] == "823ff075"))
 rows = {}
 for line in prompt.splitlines():
     fields = [part.strip() for part in line.strip().strip("|").split("|")]
     if len(fields) == 5 and fields[0] in {
         "a1", "a2", "b1", "b2", "c6", "c7", "d6", "d7",
-        "rX", "rY", "sX", "sY", "tX", "tY", "uX", "uY",
+        "rX", "rY", "rY2", "rY3", "rY4", "rY5", "sX", "sY", "tX", "tY", "uX", "uY",
     }:
         rid, group, third, value, label = fields
         assert rid not in rows
         rows[rid] = (group, third, None if value == "결측" else float(value), int(label))
-assert len(rows) == 16
+assert len(rows) == 20
 
 practice = {}
 for line in prompt.splitlines():
@@ -80,7 +80,7 @@ def evaluate(train_ids, val_ids):
 a_train = ["a1", "a2", "b1", "b2"]
 a_val = ["c6", "c7", "d6", "d7"]
 b_train = ["rX", "sX", "tX", "uX"]
-b_val = ["rY", "sY", "tY", "uY"]
+b_val = ["rY", "rY2", "rY3", "rY4", "rY5", "sY", "tY", "uY"]
 assert set(rows[i][0] for i in a_train).isdisjoint(rows[i][0] for i in a_val)
 assert max(int(rows[i][1]) for i in a_train) <= 5
 assert min(int(rows[i][1]) for i in a_val) >= 6
@@ -91,10 +91,41 @@ a_stats, a_pred, a_scores = evaluate(a_train, a_val)
 b_stats, b_pred, b_scores = evaluate(b_train, b_val)
 assert a_stats[:2] == (2.5, 2.5) and math.isclose(a_stats[2], math.sqrt(19) / 2)
 assert b_stats[:2] == (3, 3) and math.isclose(b_stats[2], math.sqrt(5))
-assert a_pred == b_pred == {"K": [-1] * 4, "R": [1] * 4}
-assert a_scores == b_scores == {"K": (0.75, 0.0), "R": (0.25, 1.0)}
-assert max(a_scores, key=lambda name: a_scores[name][0]) == "K"
-assert max(b_scores, key=lambda name: b_scores[name][1]) == "R"
+assert a_pred == {"K": [-1] * 4, "R": [1] * 4}
+assert b_pred == {"K": [-1] * 8, "R": [1, 1, 1, 1, -1, 1, 1, 1]}
+assert a_scores == {"K": (0.75, 0.0), "R": (0.25, 1.0)}
+assert b_scores == {"K": (0.625, 0.0), "R": (0.5, 1.0)}
+
+
+def group_scores(ids, predictions):
+    groups = {}
+    for rid, pred in zip(ids, predictions, strict=True):
+        group, _, _, actual = rows[rid]
+        groups.setdefault(group, []).append(actual == pred)
+    by_group = {key: sum(values) / len(values) for key, values in groups.items()}
+    return sum(by_group.values()) / len(by_group), by_group
+
+
+b_group = {name: group_scores(b_val, predictions) for name, predictions in b_pred.items()}
+assert b_group == {
+    "K": (0.25, {"R": 1.0, "S": 0, "T": 0, "U": 0}),
+    "R": (0.8, {"R": 0.2, "S": 1.0, "T": 1.0, "U": 1.0}),
+}
+assert "U" not in group_scores(b_val[:-1], b_pred["R"][:-1])[1]
+subset = [0, 5, 6, 7]
+subset_ids = [b_val[i] for i in subset]
+subset_predictions = [b_pred["R"][i] for i in subset]
+assert group_scores(subset_ids, subset_predictions)[0] == metrics(
+    [rows[i][3] for i in subset_ids], subset_predictions)[0]
+assert 1 - a_scores["K"][0] == 0.25
+assert all(token in prompt for token in ("a3", "x=100", "시각 6에 도착"))
+history = [(int(rows[rid][1]), 5, rows[rid]) for rid in a_train]
+late_row = ("A", "3", 100.0, -1)
+def history_at(records, cutoff):
+    return [record for measured, arrived, record in records
+            if measured < cutoff and arrived <= cutoff]
+assert fit_statistics(history_at(history + [(3, 6, late_row)], 5)) == a_stats
+assert fit_statistics(history_at(history + [(3, 5, late_row)], 5))[0] == 22
 assert [-1, -1] == [-1 for rid in ("w8", "v8") if rid in practice]
 assert [rule(practice[rid][3], b_stats) for rid in ("rZ", "sZ")] == [1, -1]
 
@@ -145,7 +176,11 @@ print(json.dumps({
     "result": "passed",
     "a_fit": a_stats, "b_fit": b_stats,
     "a_predictions": a_pred, "b_predictions": b_pred,
-    "a_accuracy_selection": "K", "b_recall_selection": "R",
+    "a_accuracy_selection": "K", "a_zero_one_loss": 0.25,
+    "b_sample_selection": "K", "b_group_selection": "R",
+    "b_sample_scores": {name: item[0] for name, item in b_scores.items()},
+    "b_group_scores": {name: item[0] for name, item in b_group.items()},
+    "late_label_excluded_mean": 2.5, "exact_cutoff_label_included_mean": 22,
     "a_unlabelled": [["w8", -1], ["v8", -1]],
     "b_unlabelled": [["rZ", 1], ["sZ", -1]],
     "zero_positive_recall": "undefined",

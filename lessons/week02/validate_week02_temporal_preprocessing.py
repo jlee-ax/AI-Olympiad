@@ -101,7 +101,7 @@ def main(argv=None):
     assert not re.search(r"\d+\s*(?:분|시간)", text)
     html = inputs[HTML].decode("utf-8")
     assert "data:image/png;base64," in html
-    for marker in ("과거 기록에서 예측까지", "새 입력으로 직접 확인하기",
+    for marker in ("측정 시각과 예측 요청 시각", "새 입력으로 직접 확인하기",
                    "Validation ROC", "OneHotEncoder"):
         assert marker in html
 
@@ -144,20 +144,28 @@ def main(argv=None):
     assert np.allclose(ns["ax"].lines[0].get_ydata(), ns["tpr"])
     passed("worked example, tie, ROC points and plotted axes")
 
+    def synchronous_records(rows):
+        frame = pd.DataFrame(rows, columns=["unit", "observed_at", "reading"])
+        return frame.assign(available_at=frame.observed_at + 1)
+
+    def sequential_targets(rows):
+        frame = pd.DataFrame(rows, columns=["id", "unit", "target_at", "kind", "label"])
+        return frame.assign(request_at=frame.target_at)
+
     # Unsorted records, strict past, group isolation, missing history, duplicates.
-    raw = pd.DataFrame([
+    raw = synchronous_records([
         ("X", 1, 99.), ("Z", 3, 9.), ("Z", 2, np.nan), ("Z", 1, 3.),
         ("W", 2, np.nan),
-    ], columns=["unit", "time", "reading"])
-    targets = pd.DataFrame([
+    ])
+    targets = sequential_targets([
         ("z3", "Z", 3, "red", 1), ("w3", "W", 3, "blue", -1),
-    ], columns=["id", "unit", "time", "kind", "label"])
+    ])
     x = make(raw, targets)
     assert x.loc["z3", "recent"] == 3 and pd.isna(x.loc["z3", "mean3"])
     assert pd.isna(x.loc["w3", "recent"])
     changed = raw.copy()
-    changed.loc[(changed.unit == "Z") & (changed.time == 3), "reading"] = 10000
-    changed.loc[(changed.unit == "X") & (changed.time == 1), "reading"] = -10000
+    changed.loc[(changed.unit == "Z") & (changed.observed_at == 3), "reading"] = 10000
+    changed.loc[(changed.unit == "X") & (changed.observed_at == 1), "reading"] = -10000
     pd.testing.assert_frame_equal(x, make(changed, targets))
     try:
         make(pd.concat([raw, raw.iloc[[0]]], ignore_index=True), targets)
@@ -168,21 +176,21 @@ def main(argv=None):
     passed("unsorted past-only records, cross-group and future mutations, duplicate rejection")
 
     # Independent exercise: all values differ from the worked records.
-    r = pd.DataFrame([
+    r = synchronous_records([
         ("M",1,5.),("M",2,7.),("M",3,9.),("M",4,np.nan),
         ("N",1,np.nan),("N",2,np.nan),("N",3,np.nan),("N",4,1.),
         ("P",1,7.),("P",2,9.),("P",3,11.),("P",4,np.nan),("P",6,17.),
         ("Q",1,np.nan),("Q",2,0.),("Q",3,np.nan),("Q",4,np.nan),("Q",6,11.),
-    ], columns=["unit", "time", "reading"]).sample(frac=1, random_state=9)
-    tr = pd.DataFrame([
+    ]).sample(frac=1, random_state=9)
+    tr = sequential_targets([
         ("m4","M",4,"gold",-1),("m5","M",5,"gold",1),
         ("n4","N",4,"silver",-1),("n5","N",5,"silver",1),
-    ], columns=targets.columns)
-    va = pd.DataFrame([
+    ])
+    va = sequential_targets([
         ("p6","P",6,"bronze",1),("p7","P",7,"bronze",-1),
         ("q6","Q",6,"gold",1),("q7","Q",7,"gold",-1),
-    ], columns=targets.columns)
-    assert set(tr.unit).isdisjoint(va.unit) and tr.time.max() < va.time.min()
+    ])
+    assert set(tr.unit).isdisjoint(va.unit) and tr.target_at.max() < va.target_at.min()
     tx, vx = make(r, tr), make(r, va)
     assert np.allclose(tx.recent, [9,9,np.nan,1], equal_nan=True)
     assert np.allclose(vx.recent, [11,17,0,11])
@@ -204,7 +212,7 @@ def main(argv=None):
     prior = (imputer.statistics_.copy(), scale.data_min_.copy(), scale.data_max_.copy(),
              cat.categories_[0].copy())
     r2 = r.copy()
-    r2.loc[(r2.unit == "P") & (r2.time == 6), "reading"] = 25
+    r2.loc[(r2.unit == "P") & (r2.observed_at == 6), "reading"] = 25
     vx2 = make(r2, va)
     enc2 = encode(vx2)
     assert vx2.loc["p6","recent"] == 11 and vx2.loc["p7","recent"] == 25
@@ -212,6 +220,47 @@ def main(argv=None):
     assert all(np.array_equal(a,b) for a,b in zip(prior,
         (imputer.statistics_, scale.data_min_, scale.data_max_, cat.categories_[0])))
     passed("new exercise: forward-fill, window, median, range, unknown, train-stat invariance")
+
+    # Independent time-apart case: the unit, prediction ID, label and target do not change.
+    delayed = pd.concat([r, pd.DataFrame([
+        ("P", 5, 18., 8), ("P", 7, 19., 7),
+    ], columns=["unit", "observed_at", "reading", "available_at"])], ignore_index=True)
+    requests = sequential_targets([
+        ("p8", "P", 8, "bronze", -1), ("q6", "Q", 6, "gold", 1),
+        ("p6", "P", 6, "bronze", 1), ("p7", "P", 7, "bronze", -1),
+    ]).drop(columns="label")
+    sequenced = make(delayed, requests)
+    batched = make(delayed.iloc[::-1], requests.assign(request_at=6))
+    assert sequenced.index.tolist() == batched.index.tolist() == ["p8", "q6", "p6", "p7"]
+    assert sequenced.recent.tolist() == [19, 0, 11, 17]
+    assert batched.recent.tolist() == [11, 0, 11, 11]
+    assert np.allclose(sequenced.loc["p8", ["mean3", "std3"]].astype(float), [18, np.sqrt(2/3)])
+    perturbed = delayed.copy()
+    late_p5 = (perturbed.unit == "P") & (perturbed.observed_at == 5)
+    perturbed.loc[late_p5, "reading"] = 900
+    changed_seq = make(perturbed, requests)
+    pd.testing.assert_frame_equal(sequenced.loc[["q6", "p6", "p7"]],
+                                  changed_seq.loc[["q6", "p6", "p7"]])
+    pd.testing.assert_frame_equal(batched, make(perturbed, requests.assign(request_at=6)))
+    assert changed_seq.loc["p8", "mean3"] != sequenced.loc["p8", "mean3"]
+    earlier = delayed.copy()
+    earlier.loc[late_p5, "available_at"] = 6
+    assert make(earlier, requests).loc["p6", "recent"] == 18
+    assert make(delayed, requests.iloc[0:0]).empty
+    for wrong_raw, wrong_targets in [
+        (delayed.assign(available_at=np.nan), requests),
+        (delayed.assign(available_at=0), requests),
+        (delayed, requests.assign(request_at=np.nan)),
+        (delayed, requests.assign(request_at=9)),
+        (delayed, requests.assign(id="duplicate")),
+    ]:
+        try:
+            make(wrong_raw, wrong_targets)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid observation, target or request accepted")
+    passed("sequential and batch cutoffs, late ingestion, exact request and target boundaries, row identity and input rejection")
 
     # Fitting separate validation encoders can silently swap semantic columns.
     train_cat = OneHotEncoder(handle_unknown="ignore", sparse_output=False).fit(tx[["kind"]])

@@ -161,6 +161,12 @@
       "locator": "https://github.com/IOAI-official/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Restroom/Restroom.ipynb",
       "provenance": "primary_reading_note"
     },
+    "robot_chasing": {
+      "file": "curriculum/course-task-readings.json",
+      "key": "robot_chasing",
+      "locator": "https://raw.githubusercontent.com/IOAI-official/IOAI-2026/d14eb7f88be370ca7a4c1a2d088f4abad3c1e363/Individual-Contest/2_Robot_Chasing/statement.md",
+      "provenance": "primary_reading_note"
+    },
     "concepts": {
       "file": "curriculum/course-task-readings.json",
       "key": "concepts",
@@ -202,7 +208,8 @@
         "antique",
         "val",
         "metrics",
-        "icons"
+        "icons",
+        "robot_chasing"
       ],
       "decision": "Choose the split, preprocessing and scoring denominator from the prediction target and the information available at prediction time.",
       "minimum": "Identify leakage and compute the requested score when the sample-weighted and equally group-weighted accuracies differ.",

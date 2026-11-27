@@ -1,21 +1,25 @@
 {
   "nbformat_validation": "passed",
   "top_to_bottom_execution": "passed",
-  "execution_method": "fresh in-process IPython kernel",
+  "execution_method": "fresh Jupyter kernel via nbclient",
+  "artifact_mode": "distributed files independently checked in Chromium",
   "total_cells": 25,
   "code_cells": 8,
   "executed_code_cells": 8,
   "error_outputs": 0,
   "assessment_answer_cell_filled": false,
-  "teacher_only_independent_checks": "passed; exact cases documented in teacher notes",
-  "test_labels_and_scores_in_student_notebook": false,
+  "assessment_template_and_saved_outputs": "checked before execution",
+  "teacher_only_independent_checks": "passed; A/B worked-example and historical M/N finite controls; current two-contract answers are not checked, and student performance is not observed",
+  "week04_group_cv_checks": "not performed here; known_train_4w and group-CV feasibility require separate review",
+  "test_labels_and_scores_in_student_notebook": null,
+  "test_labels_and_scores_inspection": "not performed; arbitrary input is not scanned for held-out test content",
+  "teacher_qa_removed_from_artifacts": true,
   "actual_student_performance_observed": false,
   "class_timing_measured": false,
-  "html_visual_inspection": "not performed: organization browser policy blocks local file URLs",
-  "html_math_rendering": "nbconvert uses a remote MathJax CDN; availability not verified",
+  "html_visual_inspection": "not performed by validator",
   "versions": {
-    "numpy": "2.5.4",
-    "pandas": "3.1.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
     "scikit-learn": "1.8.0",
     "nbformat": "5.11.1",
     "nbclient": "0.11.0",
@@ -25,6 +29,126 @@
   "limitations": [
     "finite synthetic examples only",
     "execution does not measure learning",
-    "class timing is proposed"
-  ]
+    "class timing is proposed",
+    "temporary cwd/cache directories are not OS isolation; arbitrary Python may access absolute paths",
+    "week04 extension known_train_4w and group-CV feasibility are not checked by this validator",
+    "self-contained trusted notebooks only; relative files are resolved in a temporary directory"
+  ],
+  "distribution": {
+    "week02_prediction_evaluation.ipynb": {
+      "widths": [
+        390,
+        1280
+      ],
+      "notebook_sha256": "55bd0a74c912075ea3e5edaf82b59b109d3a24f65e8029a641c03e69e1101a77",
+      "html_sha256": "809913c561582b1fc0d22f39ff4ec8597f137153862262639679c8736ef3e9cb"
+    },
+    "week02_temporal_preprocessing.ipynb": {
+      "widths": [
+        390,
+        1280
+      ],
+      "notebook_sha256": "658af4422984a900d835fa1cbf23a829a582535941e152876b74ec74f535cf04",
+      "html_sha256": "896daf25f5e8b8a849f14cef388beace5e53f3c5f009a90c6a4d4a1cf9d98c14"
+    }
+  },
+  "executed_worked_cells": {
+    "week02_prediction_evaluation": [
+      25,
+      7
+    ],
+    "week02_temporal_preprocessing": [
+      25,
+      9
+    ]
+  },
+  "main_source_sha256": "55bd0a74c912075ea3e5edaf82b59b109d3a24f65e8029a641c03e69e1101a77",
+  "two_contracts": {
+    "result": "passed",
+    "a_fit": [
+      2.5,
+      2.5,
+      2.179449471770337
+    ],
+    "b_fit": [
+      3.0,
+      3.0,
+      2.23606797749979
+    ],
+    "a_predictions": {
+      "K": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "R": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "b_predictions": {
+      "K": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "R": [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1
+      ]
+    },
+    "a_accuracy_selection": "K",
+    "a_zero_one_loss": 0.25,
+    "b_sample_selection": "K",
+    "b_group_selection": "R",
+    "b_sample_scores": {
+      "K": 0.625,
+      "R": 0.5
+    },
+    "b_group_scores": {
+      "K": 0.25,
+      "R": 0.8
+    },
+    "late_label_excluded_mean": 2.5,
+    "exact_cutoff_label_included_mean": 22,
+    "a_unlabelled": [
+      [
+        "w8",
+        -1
+      ],
+      [
+        "v8",
+        -1
+      ]
+    ],
+    "b_unlabelled": [
+      [
+        "rZ",
+        1
+      ],
+      [
+        "sZ",
+        -1
+      ]
+    ],
+    "zero_positive_recall": "undefined",
+    "known_zero_and_unknown_none": "checked",
+    "different_observation_and_arrival_times": "checked",
+    "scope": "teacher reference and finite controls; student answers and outcomes not observed"
+  },
+  "run": "45994317151"
 }
