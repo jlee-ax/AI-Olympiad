@@ -69,7 +69,8 @@ def emit(paths):
         destination = TEMP / name
         destination.parent.mkdir(exist_ok=True, parents=True)
         destination.write_bytes(data)
-        print("W2_PUBLIC_BEGIN", name, len(data), hashlib.sha256(data).hexdigest())
+        print("W2_PUBLIC_BEGIN", name, len(data), hashlib.sha256(data).hexdigest(),
+              run("git", "hash-object", "--", name, stdout=subprocess.PIPE).strip(), flush=True)
         for idx, part in enumerate(range(0, len(data), 6144)):
             print("W2_PUBLIC_DATA", name, idx, base64.b64encode(data[part:part+6144]).decode())
         print("W2_PUBLIC_END", name)
