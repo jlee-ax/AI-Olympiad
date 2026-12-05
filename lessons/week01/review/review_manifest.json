@@ -307,13 +307,13 @@
   "files": {
     "student": {
       "name": "week01_review.ipynb",
-      "size_bytes": 23241,
-      "sha256": "c93ad63e833fc5c6cc05f03b029e6fe2e4b6c1184308d734c5ef0b754d974bcb"
+      "size_bytes": 23300,
+      "sha256": "168829ac6435ecc36f229ab6bf3032471006a976af14f6a9edeedd34a957b66f"
     },
     "teacher": {
       "name": "week01_review_teacher.ipynb",
-      "size_bytes": 42263,
-      "sha256": "3e6e4b91af6a6c4e437496fb25c92003ecb765f9366101e0b009797f61a41496"
+      "size_bytes": 42293,
+      "sha256": "69bce5ea6f416a56a451fcbc48cc634c9736f4c0ce5148a39a5018cbce166e81"
     }
   },
   "items": [
@@ -340,7 +340,7 @@
       "wording_revision": {
         "based_on_commit": "568b1dad31427f0c06752bbfd2778812565cfc1e",
         "scope": "Question 1 student prompt, teacher explanation and retry. The measurement values and the decisions assessed remain the same.",
-        "verification": "Validated both notebook schemas and rendered the revised student prompt with two tables and four choices. Recalculated the outputs of all four choices. The recorded independent reviews concern the original prompt and its underlying decision.",
+        "verification": "Validated both notebook schemas and rendered the revised student prompt with two tables and four choices. Checked that choice 3 fixes the reading order. Recalculated the outputs of all four choices. The recorded independent reviews concern the original prompt and its underlying decision.",
         "correct_option": 4,
         "averages_per_table": {
           "A": 5,
