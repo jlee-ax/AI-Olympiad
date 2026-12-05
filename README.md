@@ -10,6 +10,8 @@ Middle-school learners with basic coding; **ten weeks, one 120-minute class each
 
 The [current Korean student plan](curriculum/student-plan.html) and its [curriculum contract](curriculum/contract.json) record the weekly allocations and all 60 official syllabus rows. To use the week-by-week links, download the HTML plan and open it in a browser. Planned coverage does not establish completed material or student mastery.
 
+The [Week 1 review notebook](lessons/week01/review/week01_review.ipynb) contains 15 problems adapted from published contest decisions for the skills taught in Week 1.
+
 ## Start here
 
 - Choose a [skill](skills/README.md).

@@ -1,0 +1,3243 @@
+{
+  "schema_version": 1,
+  "title": "AI Olympiad Week 1 Review",
+  "question_count": 15,
+  "kind_counts": {
+    "selected": 3,
+    "written": 7,
+    "code": 5
+  },
+  "protocol": {
+    "verified_sequence": 2,
+    "title": "Week 1 exam review question bank"
+  },
+  "admission": {
+    "definition": "A Week 1 adaptation preserves an examinable decision from a published competition task or official sample, keeps that decision open, and supplies observable evidence that a shortcut fails when a condition or input changes.",
+    "dimensions": [
+      "published decision and exact role of the source",
+      "usable Week 1 prerequisites",
+      "plausible shortcuts with observable consequences",
+      "independent solution and clear scoring",
+      "distinct contribution to the 15-item bank"
+    ],
+    "demand_bands": "Qualitative descriptors for dependencies, constraints and counterexample work. The adjectives describe the bank only.",
+    "empirical_calibration": "The organizer's 2027 notice establishes the stated formats, and its example link points to the 2026 high-school-level study examples. The IOAI items are international tasks. Difficulty and topic frequency for the actual 2027 middle-school exam are unverified.",
+    "pilot": {
+      "reviewed": 6,
+      "accepted_after_revision": 6,
+      "shallow_controls_rejected": [
+        {
+          "candidate": "Prescribed axis",
+          "reason": "The operation being assessed was given."
+        },
+        {
+          "candidate": "Provided matching solution",
+          "reason": "Starter selected and ordered all matches before the learner responded."
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "repo": "https://github.com/jlee-ax/AI-Olympiad",
+    "source_pin": "8591c36787b47b83a303a719f0b2bbfb3604448e",
+    "class_route_snapshot": "23c8edb9e460a55355c8737144c33721e6bd03fe",
+    "pin_checks": [
+      {
+        "path": "lessons/week01/reference/week01_theory_reference.ipynb",
+        "local_git_object": "98b9ae4b915d4440391429fd54e672345e170ad7",
+        "pinned_public_git_object": "98b9ae4b915d4440391429fd54e672345e170ad7",
+        "matches": true
+      },
+      {
+        "path": "curriculum/student-plan.html",
+        "local_git_object": "eda4ffc65760943a33f0008913c5a1f5e43543f2",
+        "pinned_public_git_object": "eda4ffc65760943a33f0008913c5a1f5e43543f2",
+        "matches": true
+      },
+      {
+        "path": "curriculum/course-harness.json",
+        "local_git_object": "83534aa6e30a715e1a9403f41447f5d6d2b0cb03",
+        "pinned_public_git_object": "83534aa6e30a715e1a9403f41447f5d6d2b0cb03",
+        "matches": true
+      },
+      {
+        "path": "tools/course_kernel.py",
+        "local_git_object": "157ba5c20711658ce24e8af624de5111cb0346eb",
+        "pinned_public_git_object": "157ba5c20711658ce24e8af624de5111cb0346eb",
+        "matches": true
+      },
+      {
+        "path": "tools/course_tool_prerequisites.py",
+        "local_git_object": "1c280c0b4fdbb97be1a975974a7e8413eab52532",
+        "pinned_public_git_object": "1c280c0b4fdbb97be1a975974a7e8413eab52532",
+        "matches": true
+      }
+    ],
+    "current_main_week1_resource_blob_sha_verified": {
+      "week1_theory": "98b9ae4b915d4440391429fd54e672345e170ad7",
+      "student_plan": "eda4ffc65760943a33f0008913c5a1f5e43543f2",
+      "integrated_week1": "01a7e67856b5cc3b262f57dbdb29affd5bf494a5",
+      "lesson_manifest": "eb8679ad5c6c619e0316bb0a3a81581cdfa26dac"
+    },
+    "reference": "https://github.com/jlee-ax/AI-Olympiad/blob/8591c36787b47b83a303a719f0b2bbfb3604448e/lessons/week01/reference/week01_theory_reference.ipynb",
+    "plan": "https://github.com/jlee-ax/AI-Olympiad/blob/8591c36787b47b83a303a719f0b2bbfb3604448e/curriculum/student-plan.html#week-1",
+    "contract": "https://github.com/jlee-ax/AI-Olympiad/blob/8591c36787b47b83a303a719f0b2bbfb3604448e/curriculum/contract.json",
+    "integrated": "https://github.com/jlee-ax/AI-Olympiad/blob/main/lessons/week01/week01_integrated.ipynb",
+    "scope": "Python conditions, loops and lists; string identifiers and table alignment; array index and reductions; observed count, mean and variance; visualization and limited-feature evidence.",
+    "excluded_required_knowledge": [
+      "classifier fitting",
+      "train-test metrics",
+      "matrix products",
+      "embeddings",
+      "cosine similarity",
+      "image inference"
+    ]
+  },
+  "public_anchors": {
+    "organizer_notice": "https://kitpa.org/koai/2027",
+    "organizer_syllabus": "https://kitpa.org/koai/syllabus",
+    "high_school_release": "https://kitpa.org/files/36"
+  },
+  "sources": {
+    "axes": {
+      "title": "KOAI 2026 selected response 2",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf#page=1",
+      "status": "Organizer study sample written at high-school level",
+      "locator": "Section 1, selected-response item 2",
+      "provided": "A non-square array and competing claims about shape, reductions along each axis, and allocation.",
+      "decision": "Test separate claims about exact shape and axis results in a selected-response format. The original false claim is about memory allocation.",
+      "week1": [
+        "axes-idea",
+        "array-means"
+      ],
+      "adaptation": "Keep the comparison of array claims and the need to calculate an observable result. Require the learner to identify the operation and result ordering from the required report unit. Leave the original memory-allocation distractor and view semantics outside the adaptation."
+    },
+    "state": {
+      "title": "KOAI 2026 selected response 1",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf#page=1",
+      "status": "Organizer study sample written at high-school level",
+      "locator": "Section 1, selected-response item 1",
+      "provided": "A function, mutable state and two calls.",
+      "decision": "Trace which state survives a boundary and how it changes the second result.",
+      "week1": [
+        "python-idea",
+        "python-count",
+        "missing-idea"
+      ],
+      "adaptation": "Use a loop accumulator across groups or runs. Leave Python mutable-default semantics outside the response."
+    },
+    "graphics": {
+      "title": "KOAI 2026 selected response 3",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf#page=2",
+      "status": "Organizer study sample written at high-school level",
+      "locator": "Section 1, selected-response item 3",
+      "provided": "Two continuous variables and a goal involving both relationship and distribution.",
+      "decision": "Choose a representation whose marks support the question about the underlying measurements.",
+      "week1": [
+        "report-idea",
+        "draw-plots",
+        "features-idea"
+      ],
+      "adaptation": "Compare a per-observation scatterplot, grouped mean bars or both. No library API trivia and no requirement to reproduce jointplot."
+    },
+    "matching": {
+      "title": "IOAI 2025 Restroom Icon Matching",
+      "url": "https://github.com/IOAI-isc/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Restroom/Restroom.ipynb",
+      "status": "International Individual Contest task",
+      "locator": "Data description, matching task and submission",
+      "provided": "A query and gallery from independently numbered, shuffled evaluation inputs, with one opposite-gender icon from the same restroom per query.",
+      "decision": "Apply the eligibility rule for the match and return the result for the correct query, independent of gallery numbering.",
+      "week1": [
+        "csv-idea",
+        "join-idea",
+        "join-tables",
+        "python-idea"
+      ],
+      "adaptation": "Give known location/category fields and an output contract. These are intentionally supplied metadata the original image-matching model must infer. Make row-number and filename shortcuts fail."
+    },
+    "missing": {
+      "title": "IOAI 2025 Antique Painting Authentication",
+      "url": "https://github.com/IOAI-isc/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Antique/Antique.ipynb",
+      "status": "International Individual Contest task",
+      "locator": "Data Format and Submission",
+      "provided": "Feature columns, a label column with -1/1 and a separate unknown-label code 0, and evaluation files without labels.",
+      "decision": "Read the data dictionary and distinguish values by column, role and availability before selecting records or outputs.",
+      "week1": [
+        "csv-idea",
+        "missing-idea",
+        "report-idea"
+      ],
+      "adaptation": "Use tabular conditions and descriptive statistics. Keep measured zero distinct from an unknown label or missing measurement. Leave training, ZIP packaging, and classification scoring outside."
+    },
+    "selection": {
+      "title": "IOAI 2025 Pixel Efficiency",
+      "url": "https://github.com/IOAI-isc/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Pixel/Pixel.ipynb",
+      "status": "International Individual Contest task",
+      "locator": "Mask constraints and evaluation",
+      "provided": "One rectangular region per image with an area cap, a model that receives information retained by the mask, and per-item classification outcomes.",
+      "decision": "Choose a permitted representation and reason about what distinctions the retained values can support.",
+      "week1": [
+        "axes-idea",
+        "features-idea",
+        "compare-features"
+      ],
+      "adaptation": "Use a specified small set of candidate columns or blocks, concrete observed equivalence and a finite feature budget. No mask optimization or CLIP."
+    },
+    "scoring": {
+      "title": "IOAI 2026 Robot Chasing",
+      "url": "https://github.com/IOAI-isc/IOAI-2026/blob/d14eb7f88be370ca7a4c1a2d088f4abad3c1e363/Individual-Contest/2_Robot_Chasing/statement.md",
+      "status": "International Individual Contest task",
+      "locator": "Output and Scoring",
+      "provided": "A per-row output in input order and a score that averages each robot's accuracy with equal robot weight.",
+      "decision": "Interpret the unit of one output and the relative weight of rows versus groups when applying a stated aggregation rule.",
+      "week1": [
+        "axes-idea",
+        "missing-idea",
+        "report-idea",
+        "group-summary"
+      ],
+      "adaptation": "The aggregation items use the Scoring paragraph. Release-order items use the Output paragraph separately. Reports use observed numeric values or given outcomes. Design an unequal group-size input to reveal the weighting distinction. The original public development split is balanced. Neither actions nor prediction accuracy are required."
+    },
+    "index": {
+      "title": "IOAI 2026 Find the Order",
+      "url": "https://github.com/IOAI-isc/IOAI-2026/blob/d14eb7f88be370ca7a4c1a2d088f4abad3c1e363/Individual-Contest/1_Find_the_Order/statement.md",
+      "status": "International Individual Contest task",
+      "locator": "Output, example and validity rules",
+      "provided": "The element at each chunk index is its predicted chronological position. The vector has each position once.",
+      "decision": "Read index and value roles independently and validate mapping direction, cardinality and structure.",
+      "week1": [
+        "python-idea",
+        "csv-idea",
+        "axes-idea"
+      ],
+      "adaptation": "Give the relevant record order or rank, and ask for a mapping or an output check. Omit audio inference and inversion-based scoring."
+    },
+    "contract": {
+      "title": "KOAI 2026 written item 2",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf#page=17",
+      "status": "Organizer study sample written at high-school level",
+      "locator": "Written item 2, function interface and output constraints",
+      "provided": "Function signature, shape and role of inputs, output shape and concrete rules for ties.",
+      "decision": "Implement a complete contract and verify that results correspond to the input records and satisfy specified constraints.",
+      "week1": [
+        "python-idea",
+        "axes-idea",
+        "join-idea"
+      ],
+      "adaptation": "Use only prerequisite array or table calculations. The classifier algorithm and distance calculation remain outside Week 1."
+    }
+  },
+  "reviewers": {
+    "source": {
+      "role": "Independent source comparison of student prompts, official passages and Week 1 lesson dependencies",
+      "accepted": 15,
+      "affected_prompts_rechecked": [
+        1,
+        4,
+        8,
+        9,
+        11,
+        14
+      ]
+    },
+    "blind": {
+      "role": "Independent solution from student-only material, with a separate implementation and fixtures for code",
+      "solved": 15,
+      "pilot_coding_implementation_executed": [
+        2,
+        5
+      ],
+      "additional_code_calls": 27,
+      "additional_code_items": [
+        8,
+        9,
+        12,
+        13
+      ],
+      "time": "Learner timing unmeasured",
+      "access": "The solution key and author test keys were withheld."
+    }
+  },
+  "revisions": [
+    {
+      "item": 1,
+      "change": "Ask for origin position in each file as well as label, to expose a copied final answer."
+    },
+    {
+      "item": 4,
+      "change": "Make column c alone unable to separate labels, and require an explicit row-pair witness after the new sample."
+    },
+    {
+      "item": 8,
+      "change": "Use the exact inverse-convention solution as the valid, incorrect sample."
+    },
+    {
+      "item": 9,
+      "change": "Make both CSV schema variants visible and preserve string IDs including tokens the default parser would treat as missing."
+    },
+    {
+      "item": 11,
+      "change": "Remove the word for a plotted point in the instruction before the student chooses a chart."
+    },
+    {
+      "item": 12,
+      "change": "Credit alignment and chart evidence separately. The prompt gives the chart type."
+    },
+    {
+      "item": 13,
+      "change": "Credit Robot Chasing Output only."
+    },
+    {
+      "item": 14,
+      "change": "Remove Robot Chasing scoring credit. Use identity alignment and eligible observations as the supported transfer."
+    },
+    {
+      "item": 1,
+      "change": "After asking for origin positions, removed wording that revealed which layout used rows or columns. Both reviewers confirmed the neutral requirement."
+    },
+    {
+      "item": 15,
+      "change": "Explicitly require distinct gallery entries, allowing two admissible assignments while leaving true correspondence undefined."
+    }
+  ],
+  "files": {
+    "student": {
+      "name": "week01_review.ipynb",
+      "size_bytes": 23267,
+      "sha256": "d12237a779027344d0bc8ac4f29a31b030e22cfe7ddce2c64f78a2951d2a026c"
+    },
+    "teacher": {
+      "name": "week01_review_teacher.ipynb",
+      "size_bytes": 42198,
+      "sha256": "c6513f15057c3f6dc692054c150ca493e30f594de7fae4dab4df39daf2de74d4"
+    }
+  },
+  "items": [
+    {
+      "n": 1,
+      "primary": "axes",
+      "week1": [
+        "axes-idea",
+        "array-means"
+      ],
+      "retained": "Evaluate a non-square array claim by selecting a reduction direction and checking where each result belongs.",
+      "scope": "Removed reshape and memory allocation. Original task supplies axes to evaluate. This adaptation derives them from the named output unit.",
+      "quality": "Row reduction then name order differs from column reduction then name order. Option 3 reverses the second file's labels despite the correct result length.",
+      "expected": "Option 4. A=5 from row 1 / column 2; B=6 from row 2 / column 1.",
+      "band": "linked decisions",
+      "reason": "Use orientation and result identity in both layouts. Correct final numbers alone are insufficient.",
+      "retry": "Change the column order.",
+      "kind": "selected",
+      "demand": "Infer the retained axis from the report unit and preserve field identity after layout and order change.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 2,
+      "primary": "state",
+      "week1": [
+        "python-idea",
+        "python-count"
+      ],
+      "retained": "Trace whether accumulation persists across a boundary and distinguish a normal trace from unintended carryover.",
+      "scope": "Moved mutable function default behavior to two nested Week 1 loops. The original default-argument rule is outside the question.",
+      "quality": "One batch cannot expose carryover. A second batch makes the buggy and correct state visibly diverge.",
+      "expected": "B buggy count=3, mean=4. B required count=1, mean=8. Reset both before each inner scan. A single batch masks the error.",
+      "band": "linked decisions",
+      "reason": "Trace, identify the first failing state boundary, and explain why checking one batch is inconclusive.",
+      "retry": "Follow the first batch with an all-missing batch.",
+      "kind": "written",
+      "demand": "Locate the lifetime of the sum and count from the required aggregation unit, and identify a fixture that reveals an incorrect reset.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 3,
+      "primary": "missing",
+      "week1": [
+        "csv-idea",
+        "missing-idea",
+        "group-summary"
+      ],
+      "integrated": [
+        "records-challenge"
+      ],
+      "retained": "Interpret a value using its column and codebook before deciding eligibility.",
+      "scope": "Provided a tiny table. Removed image authenticity modeling and used a local class convention.",
+      "quality": "Blank skipping and retaining measured zero affect denominators differently. A new codebook admits previously unknown rows into a class.",
+      "expected": "Class +1=(2,4), −1=(2,4). Dropping zero rows makes +1=(1,8). New class 0=(2,10).",
+      "band": "linked decisions",
+      "reason": "Apply different rules to the same numeral, then recompute with a new data dictionary.",
+      "retry": "Add a missing observation to a known class.",
+      "kind": "written",
+      "demand": "Apply column-specific missing and label rules before aggregation, and change a decision when the label dictionary changes.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 4,
+      "primary": "selection",
+      "week1": [
+        "features-idea",
+        "compare-features"
+      ],
+      "retained": "Reason about whether the limited retained representation distinguishes required cases.",
+      "scope": "Replaced image region and learned model with two candidate column pairs and observed conflicts.",
+      "quality": "Both single-feature shortcuts fail. Adding a new row makes the previously feasible pair inadequate.",
+      "expected": "(a,c) initially. Rows 0 and 1 conflict for (a,b). Rows 0 and 3 conflict for c alone. Rows 1 and 5 conflict for (a,c) after the addition.",
+      "band": "counterexample",
+      "reason": "Support feasibility with actual pairwise evidence and revise the decision when a new row is supplied.",
+      "retry": "Change the incoming row's true label.",
+      "kind": "written",
+      "demand": "Compare feasible representations with a class-conflict counterexample and reconsider the choice on genuinely new data.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 5,
+      "primary": "matching",
+      "supplement": [
+        "contract"
+      ],
+      "week1": [
+        "python-idea",
+        "join-idea",
+        "join-tables"
+      ],
+      "retained": "Match the same location and different category, preserving each query's requested result.",
+      "scope": "Supplied known metadata in place of image inference. Local contract explicitly permits reuse and includes an unmatched case.",
+      "quality": "Reordered inputs with a reused eligible gallery ID defeat position-based matching, same-category selection and deletion of missing results.",
+      "expected": "[k9,x1], [k1,x2], [k7,None], [k0,x6], in that order.",
+      "band": "multi-constraint implementation",
+      "reason": "Match two eligibility conditions and translate each query into its required output row.",
+      "retry": "Reverse gallery rows and add the sole eligible match for an unmatched request.",
+      "kind": "code",
+      "demand": "Derive a row-independent match from two eligibility conditions and preserve the query-to-output mapping including a valid unmatched query.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": [
+        "supplied_shuffled",
+        "reordered_queries_gallery_reuse",
+        "unmatched_but_keep_requests",
+        "empty_query_input",
+        "empty_gallery"
+      ]
+    },
+    {
+      "n": 6,
+      "primary": "scoring",
+      "locator": "Scoring (equal macro weight for each robot); Dataset (public development data described as balanced)",
+      "week1": [
+        "missing-idea",
+        "report-idea",
+        "group-summary"
+      ],
+      "retained": "Work out which entity gets equal weight and apply that weighting to compare two methods.",
+      "scope": "Used observed numeric results and deliberately unequal group sizes to make the choice visible. Removed robot predictions and accuracy.",
+      "quality": "The preferred method reverses between equal-record and equal-device reports. Exact weights reveal the denominator even when another error leaves the winner alone.",
+      "expected": "Record report A=6, B=5.75, A wins. Device report A=4, B=5.5, B wins. Weights K,L: (3/4,1/4) and (1/2,1/2).",
+      "band": "linked decisions",
+      "reason": "Connect weights to the aggregation unit and account for a ranking reversal.",
+      "retry": "Make observed counts equal across the two groups.",
+      "kind": "written",
+      "demand": "Distinguish equal weighting of observations from equal weighting of groups and detect a substantive ranking reversal.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 7,
+      "primary": "matching",
+      "week1": [
+        "csv-idea",
+        "read-csv",
+        "join-idea"
+      ],
+      "retained": "Use identity independent of input position and numbering.",
+      "scope": "The discriminating test and string-ID collision are original fixtures. The published task supplies independent numbering and ordering.",
+      "quality": "Only one of four inputs exposes both faulty implementations; same values would hide the errors.",
+      "expected": "Option 3. Correct [10,70], positional [70,10], coerced [70,70].",
+      "band": "counterexample",
+      "reason": "Distinguish an input that fails one shortcut from one that fails both.",
+      "retry": "Make the two measurements equal despite different identifiers.",
+      "kind": "selected",
+      "demand": "Choose an input that discriminates independent positional and coercion shortcuts.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 8,
+      "primary": "index",
+      "locator": "Output and example, lines 55–79",
+      "week1": [
+        "python-idea",
+        "axes-idea"
+      ],
+      "integrated": [
+        "rectangle-followup-tail"
+      ],
+      "retained": "Apply the direction of the published index-to-position mapping and separate legal permutations from correct ones.",
+      "scope": "Gave the true order. Removed audio inference and inversion-based scoring.",
+      "quality": "The inverse mapping is a valid permutation, so size and uniqueness alone cannot certify the semantic answer.",
+      "expected": "[1,2,3,0]. Third slot is r3, position 3. Validator results [True,False,False]. [3,0,1,2] encodes the inverse.",
+      "band": "counterexample and implementation",
+      "reason": "Trace both directions and show that validation needs more evidence than a legal vector.",
+      "retry": "Try n=1 with empty, in-range and out-of-range candidates.",
+      "kind": "code",
+      "demand": "Infer mapping direction from an output contract, then implement validity and exhibit a valid, incorrect candidate.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": [
+        "valid_inverse_convention",
+        "duplicate_with_valid_range",
+        "too_large",
+        "one_item_valid",
+        "zero_length_nonempty_problem",
+        "negative_position",
+        "correct_mapping",
+        "new_permutation",
+        "extra_duplicate",
+        "independent_negative",
+        "one_item_out_of_range"
+      ]
+    },
+    {
+      "n": 9,
+      "primary": "missing",
+      "locator": "Dataset (training labels and evaluation schema)",
+      "supplement": [
+        "axes",
+        "contract"
+      ],
+      "week1": [
+        "read-csv",
+        "axes-idea",
+        "array-means",
+        "missing-value"
+      ],
+      "retained": "Determine which fields are available and which numbers are observations before producing a constrained report.",
+      "scope": "Original model training and accuracy are omitted. Derived two axis-specific report modes from the stated output unit.",
+      "quality": "Visible label-free CSV with reordered columns must preserve the same result. Independent no-label schema and all-blank field tests expose positional, numeric-ID and missing-value shortcuts.",
+      "expected": "Both files. sample [[002,2,2],[2,2,5]] with string IDs. field [[mC,1,2],[mA,1,0],[mB,2,6]].",
+      "band": "multi-constraint implementation",
+      "reason": "Assemble schema, selected columns, types, requested grouping and missing observations in one submission.",
+      "retry": "Reverse input row order and predict which output moves.",
+      "kind": "code",
+      "demand": "Identify usable fields despite a missing label column, and implement both reduction units with order and empty-slice behavior.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": [
+        "labeled_sample",
+        "unlabeled_reordered_sample",
+        "labeled_field",
+        "unlabeled_reordered_field",
+        "all_missing_row_and_identifiers",
+        "all_missing_field_reordered",
+        "changed_rows_and_header_sample",
+        "changed_rows_and_header_field",
+        "header_only_sample",
+        "header_only_field"
+      ]
+    },
+    {
+      "n": 10,
+      "primary": "contract",
+      "locator": "Page 17, written item 2, output rule 3 (majority vote and smaller-label tie-break)",
+      "week1": [
+        "missing-idea",
+        "report-idea",
+        "group-summary"
+      ],
+      "retained": "Apply an explicitly ordered first decision and secondary tie rule.",
+      "scope": "The original K-NN voting problem supplies the order of tie handling. Mean and descriptive variance come from Week 1.",
+      "quality": "Filling the blank with invented zero changes the primary comparison and switches the result before the tie rule applies.",
+      "expected": "Means 3 and 3. Variances 0 and 6. A wins the tie. After fill A mean=2, so B wins on mean.",
+      "band": "linked decisions",
+      "reason": "The tie rule matters only after correct observed means are found.",
+      "retry": "Observe a value of 4 in the formerly empty cell.",
+      "kind": "written",
+      "demand": "Apply a stated tie rule using descriptive variance and see how an invented zero changes the selected option.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 11,
+      "primary": "graphics",
+      "locator": "Section 1, selected-response item 3, page 2",
+      "week1": [
+        "report-idea",
+        "draw-plots"
+      ],
+      "retained": "Choose a representation that enables the requested comparison of two measurements.",
+      "scope": "Only the relationship objective is assessed. Removed the original simultaneous pair-relationship and marginal-distribution goal and API recall.",
+      "quality": "Both tables have equal one-variable summaries. Independent sorting destroys pairing and creates a spurious matching relationship.",
+      "expected": "Option 1. Sample A pairs (1,2)/(1,8). Increasing from the first table and decreasing from the second.",
+      "band": "counterexample",
+      "reason": "Use a same-sample witness to distinguish marginal summaries from joint evidence.",
+      "retry": "Reorder whole rows while preserving each pair.",
+      "kind": "selected",
+      "demand": "Distinguish information about paired measurements from summaries of marginal values and reject an independent-sorting shortcut.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 12,
+      "primary": "matching",
+      "supplement": [
+        "graphics",
+        "contract"
+      ],
+      "week1": [
+        "join-tables",
+        "missing-value",
+        "draw-plots"
+      ],
+      "integrated": [
+        "7591b8af"
+      ],
+      "retained": "Keep a measurement pair tied to the original sample through input reordering.",
+      "scope": "The prompt supplies the chart type. Published identity and ordering rules ground the transfer. The adaptation uses numeric table measurements.",
+      "quality": "Check both unit names, actual coordinates and the reporting sequence. A zero is plotted and a missing counterpart gives no point, including when no pair qualifies.",
+      "expected": "IDs ['s3','s1'], points (9,3) and (0,4), x=length_cm and y=mass_g.",
+      "band": "multi-constraint implementation",
+      "reason": "Align both sources, filter the eligible pairs, and produce a verifiable representation.",
+      "retry": "Reverse the mass table and check invariance.",
+      "kind": "code",
+      "demand": "Build paired visual evidence using the right observed records, keep valid zero, and verify linkage for marks and reported identities.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": [
+        "supplied_with_unmatched_and_zero",
+        "coordinate_multiplicity",
+        "no_eligible_pairs",
+        "blinded_left_and_right_zero",
+        "each_match_missing_one_value",
+        "empty_lengths"
+      ]
+    },
+    {
+      "n": 13,
+      "primary": "scoring",
+      "locator": "Output, lines 89–100 (one result per observation, in input order)",
+      "supplement": [
+        "contract"
+      ],
+      "week1": [
+        "python-count",
+        "join-tables",
+        "missing-idea"
+      ],
+      "retained": "Preserve exactly one output per input row in the specified order.",
+      "scope": "The published Output clause supplies row cardinality and order. Per-request counts replace action prediction.",
+      "quality": "Repeated group IDs have different thresholds. A single group result, strict threshold, sorted output and dropping unknown groups give observable errors.",
+      "expected": "[1,3,2,0,1]. Repeated group rows use their own threshold.",
+      "band": "multi-constraint implementation",
+      "reason": "Two request-specific eligibility conditions and order apply even when the group has no match.",
+      "retry": "Swap the second and fourth request rows.",
+      "kind": "code",
+      "demand": "Implement one aligned output per query despite repeated group IDs, distinct per-query conditions, and missing observations.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": [
+        "supplied_conditions",
+        "empty_records",
+        "empty_requests",
+        "different_groups_and_thresholds",
+        "blinded_request_reordering",
+        "blinded_empty_records",
+        "blinded_empty_requests"
+      ]
+    },
+    {
+      "n": 14,
+      "primary": "matching",
+      "locator": "Restroom, dataset and task (matching item identity before interpreting paired attributes)",
+      "supplement": [
+        "missing"
+      ],
+      "week1": [
+        "join-idea",
+        "missing-value",
+        "report-idea"
+      ],
+      "retained": "Establish identity and eligible paired observations before comparing measurements.",
+      "scope": "The paired mean is introduced by the Week 1 adaptation. Different unmatched observations expose an error in using marginal averages.",
+      "quality": "Separate means use different sets and give 7.5 instead of 8/3. Subtracting means on the same paired subset is equivalent.",
+      "expected": "s2,s9,s4 with differences 5,−1,4. Mean=8/3. Separate observed means are 4 and 11.5, with difference 7.5.",
+      "band": "linked decisions",
+      "reason": "Choose common eligibility, compute the paired differences and explain when an alternate algebraic method is valid.",
+      "retry": "Supply the missing B measurement for s8 with paired difference zero.",
+      "kind": "written",
+      "demand": "Read the unit of a pairwise comparison, align editions by identity, and derive why independent means answer a different question.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    },
+    {
+      "n": 15,
+      "primary": "matching",
+      "locator": "Restroom, dataset, matching and submission (independent numbering and unique counterpart per query)",
+      "week1": [
+        "join-idea",
+        "features-idea"
+      ],
+      "retained": "Separate actual correspondence from the apparent pairing induced by the order of independent inputs.",
+      "scope": "Changed the source guarantee of one eligible counterpart to two possible one-to-one assignments. The ambiguity proof is original.",
+      "quality": "Construct two witness assignments; pairing by order returns one admissible assignment without establishing its truth.",
+      "expected": "Both [q8→m2,q3→m5] and [q8→m5,q3→m2]. A verified association for either request disambiguates.",
+      "band": "counterexample",
+      "reason": "Show insufficiency through constructive alternatives and identify evidence that resolves it.",
+      "retry": "Supply a verified pair and derive the remaining assignment.",
+      "kind": "written",
+      "demand": "Prove an underdetermined match by constructing two assignments that meet every visible constraint, then state the evidence needed.",
+      "source_verdict": "accepted",
+      "blind_verdict": "accepted",
+      "status": "accepted",
+      "kernel_case_ids": []
+    }
+  ],
+  "validation": {
+    "transport": "Repository course_kernel.py orchestration with fresh process-isolated in-process Jupyter kernels in place of restricted local ZeroMQ sockets. Teacher notebook executed separately with the inline plotting backend.",
+    "comparison": "Expected outputs were held in the controller. The kernel received the case inputs and returned observations.",
+    "rendering": "Student and teacher HTML render generated and checked for code visibility. The rendered teacher figure was visually inspected. The chart cases compare axis labels, point coordinates as a multiset and the order of the returned identifiers.",
+    "counts": {
+      "kernel_cases": 39,
+      "independently_supplied_kernel_cases": 21,
+      "wrong_implementations_exposed": 13
+    },
+    "student_questions": 15,
+    "student_code_cells": 16,
+    "prerequisites": {
+      "rules": 6,
+      "student": {
+        "findings": [],
+        "blocked": [],
+        "review_cells": []
+      },
+      "negative_control": {
+        "findings": [
+          {
+            "cell": "main/scope-negative-control",
+            "topic": "KOAI-04",
+            "api": "sklearn.preprocessing.StandardScaler",
+            "kind": "premature",
+            "tier": "class",
+            "line": 2,
+            "origin": "main/scope-negative-control"
+          }
+        ],
+        "blocked": [
+          {
+            "cell": "main/scope-negative-control",
+            "topic": "KOAI-04",
+            "api": "sklearn.preprocessing.StandardScaler",
+            "kind": "premature",
+            "tier": "class",
+            "line": 2,
+            "origin": "main/scope-negative-control"
+          }
+        ],
+        "review_cells": []
+      }
+    },
+    "teacher_rendering": {
+      "code_cells": 16,
+      "pngs": 1,
+      "html_templates_verified": 2
+    },
+    "cases": [
+      {
+        "n": 5,
+        "name": "supplied_shuffled",
+        "origin": "student",
+        "args": [
+          [
+            [
+              "k9",
+              "r2",
+              "B"
+            ],
+            [
+              "k1",
+              "r1",
+              "A"
+            ],
+            [
+              "k7",
+              "r3",
+              "B"
+            ],
+            [
+              "k0",
+              "r1",
+              "B"
+            ]
+          ],
+          [
+            [
+              "x6",
+              "r1",
+              "A"
+            ],
+            [
+              "x9",
+              "r2",
+              "B"
+            ],
+            [
+              "x2",
+              "r1",
+              "B"
+            ],
+            [
+              "x1",
+              "r2",
+              "A"
+            ],
+            [
+              "x0",
+              "r3",
+              "B"
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            "k9",
+            "x1"
+          ],
+          [
+            "k1",
+            "x2"
+          ],
+          [
+            "k7",
+            null
+          ],
+          [
+            "k0",
+            "x6"
+          ]
+        ],
+        "actual": [
+          [
+            "k9",
+            "x1"
+          ],
+          [
+            "k1",
+            "x2"
+          ],
+          [
+            "k7",
+            null
+          ],
+          [
+            "k0",
+            "x6"
+          ]
+        ],
+        "wrong_variant_results": {
+          "05_pair_by_position": [
+            [
+              "k9",
+              "x6"
+            ],
+            [
+              "k1",
+              "x9"
+            ],
+            [
+              "k7",
+              "x2"
+            ],
+            [
+              "k0",
+              "x1"
+            ]
+          ],
+          "05_use_same_kind": [
+            [
+              "k9",
+              "x9"
+            ],
+            [
+              "k1",
+              "x6"
+            ],
+            [
+              "k7",
+              "x0"
+            ],
+            [
+              "k0",
+              "x2"
+            ]
+          ],
+          "05_drop_unmatched": [
+            [
+              "k9",
+              "x1"
+            ],
+            [
+              "k1",
+              "x2"
+            ],
+            [
+              "k0",
+              "x6"
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 5,
+        "name": "reordered_queries_gallery_reuse",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "q1",
+              "dock",
+              "B"
+            ],
+            [
+              "q3",
+              "dock",
+              "A"
+            ],
+            [
+              "q2",
+              "dock",
+              "A"
+            ],
+            [
+              "q8",
+              "yard",
+              "B"
+            ]
+          ],
+          [
+            [
+              "m6",
+              "dock",
+              "A"
+            ],
+            [
+              "m1",
+              "yard",
+              "A"
+            ],
+            [
+              "m8",
+              "dock",
+              "B"
+            ],
+            [
+              "m4",
+              "yard",
+              "B"
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            "q1",
+            "m6"
+          ],
+          [
+            "q3",
+            "m8"
+          ],
+          [
+            "q2",
+            "m8"
+          ],
+          [
+            "q8",
+            "m1"
+          ]
+        ],
+        "actual": [
+          [
+            "q1",
+            "m6"
+          ],
+          [
+            "q3",
+            "m8"
+          ],
+          [
+            "q2",
+            "m8"
+          ],
+          [
+            "q8",
+            "m1"
+          ]
+        ],
+        "wrong_variant_results": {
+          "05_pair_by_position": [
+            [
+              "q1",
+              "m6"
+            ],
+            [
+              "q3",
+              "m1"
+            ],
+            [
+              "q2",
+              "m8"
+            ],
+            [
+              "q8",
+              "m4"
+            ]
+          ],
+          "05_use_same_kind": [
+            [
+              "q1",
+              "m8"
+            ],
+            [
+              "q3",
+              "m6"
+            ],
+            [
+              "q2",
+              "m6"
+            ],
+            [
+              "q8",
+              "m4"
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 5,
+        "name": "unmatched_but_keep_requests",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "n2",
+              "hall",
+              "A"
+            ],
+            [
+              "n0",
+              "roof",
+              "B"
+            ],
+            [
+              "n1",
+              "yard",
+              "B"
+            ]
+          ],
+          [
+            [
+              "z4",
+              "hall",
+              "A"
+            ],
+            [
+              "z1",
+              "yard",
+              "A"
+            ],
+            [
+              "z3",
+              "street",
+              "A"
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            "n2",
+            null
+          ],
+          [
+            "n0",
+            null
+          ],
+          [
+            "n1",
+            "z1"
+          ]
+        ],
+        "actual": [
+          [
+            "n2",
+            null
+          ],
+          [
+            "n0",
+            null
+          ],
+          [
+            "n1",
+            "z1"
+          ]
+        ],
+        "wrong_variant_results": {
+          "05_pair_by_position": [
+            [
+              "n2",
+              "z4"
+            ],
+            [
+              "n0",
+              "z1"
+            ],
+            [
+              "n1",
+              "z3"
+            ]
+          ],
+          "05_use_same_kind": [
+            [
+              "n2",
+              "z4"
+            ],
+            [
+              "n0",
+              null
+            ],
+            [
+              "n1",
+              null
+            ]
+          ],
+          "05_drop_unmatched": [
+            [
+              "n1",
+              "z1"
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 5,
+        "name": "empty_query_input",
+        "origin": "independent blind solver",
+        "args": [
+          [],
+          [
+            [
+              "z4",
+              "hall",
+              "A"
+            ]
+          ]
+        ],
+        "expected": [],
+        "actual": [],
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 5,
+        "name": "empty_gallery",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "n2",
+              "hall",
+              "A"
+            ],
+            [
+              "n0",
+              "roof",
+              "B"
+            ]
+          ],
+          []
+        ],
+        "expected": [
+          [
+            "n2",
+            null
+          ],
+          [
+            "n0",
+            null
+          ]
+        ],
+        "actual": [
+          [
+            "n2",
+            null
+          ],
+          [
+            "n0",
+            null
+          ]
+        ],
+        "wrong_variant_results": {
+          "05_pair_by_position": [],
+          "05_drop_unmatched": []
+        },
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "valid_inverse_convention",
+        "args": [
+          4,
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ],
+        "expected": true,
+        "origin": "student",
+        "actual": true,
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "duplicate_with_valid_range",
+        "args": [
+          4,
+          [
+            1,
+            3,
+            0,
+            0
+          ]
+        ],
+        "expected": false,
+        "origin": "student",
+        "actual": false,
+        "wrong_variant_results": {
+          "08_check_length_only": true,
+          "08_skip_duplicates": true
+        },
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "too_large",
+        "args": [
+          4,
+          [
+            1,
+            3,
+            0,
+            4
+          ]
+        ],
+        "expected": false,
+        "origin": "student",
+        "actual": false,
+        "wrong_variant_results": {
+          "08_check_length_only": true,
+          "08_skip_range": true
+        },
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "one_item_valid",
+        "args": [
+          1,
+          [
+            0
+          ]
+        ],
+        "expected": true,
+        "origin": "independent blind solver",
+        "actual": true,
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "zero_length_nonempty_problem",
+        "args": [
+          1,
+          []
+        ],
+        "expected": false,
+        "origin": "independent blind solver",
+        "actual": false,
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "negative_position",
+        "args": [
+          4,
+          [
+            -1,
+            0,
+            1,
+            2
+          ]
+        ],
+        "expected": false,
+        "origin": "author boundary",
+        "actual": false,
+        "wrong_variant_results": {
+          "08_check_length_only": true,
+          "08_skip_range": true
+        },
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "correct_mapping",
+        "args": [
+          4,
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ],
+        "expected": true,
+        "origin": "teacher cross-check",
+        "actual": true,
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "new_permutation",
+        "origin": "independent blind solver",
+        "args": [
+          5,
+          [
+            4,
+            1,
+            3,
+            0,
+            2
+          ]
+        ],
+        "expected": true,
+        "actual": true,
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "extra_duplicate",
+        "origin": "independent blind solver",
+        "args": [
+          5,
+          [
+            4,
+            1,
+            3,
+            0,
+            2,
+            2
+          ]
+        ],
+        "expected": false,
+        "actual": false,
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "independent_negative",
+        "origin": "independent blind solver",
+        "args": [
+          5,
+          [
+            4,
+            1,
+            3,
+            0,
+            -1
+          ]
+        ],
+        "expected": false,
+        "actual": false,
+        "wrong_variant_results": {
+          "08_check_length_only": true,
+          "08_skip_range": true
+        },
+        "pass": true
+      },
+      {
+        "n": 8,
+        "name": "one_item_out_of_range",
+        "origin": "independent blind solver",
+        "args": [
+          1,
+          [
+            1
+          ]
+        ],
+        "expected": false,
+        "actual": false,
+        "wrong_variant_results": {
+          "08_check_length_only": true,
+          "08_skip_range": true
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "labeled_sample",
+        "origin": "student",
+        "args": [
+          "mB,sample_id,label,mA,mC\n4,002,1,0,\n8,2,0,,2\n",
+          [
+            "mC",
+            "mA",
+            "mB"
+          ],
+          "sample"
+        ],
+        "expected": [
+          [
+            "002",
+            2,
+            2
+          ],
+          [
+            "2",
+            2,
+            5
+          ]
+        ],
+        "actual": [
+          [
+            "002",
+            2,
+            2.0
+          ],
+          [
+            "2",
+            2,
+            5.0
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_infer_id_type": [
+            [
+              "2",
+              2,
+              2.0
+            ],
+            [
+              "2",
+              2,
+              5.0
+            ]
+          ],
+          "09_force_field_axis": [
+            [
+              "mC",
+              1,
+              2.0
+            ],
+            [
+              "mA",
+              1,
+              0.0
+            ],
+            [
+              "mB",
+              2,
+              6.0
+            ]
+          ],
+          "09_fill_missing_with_zero": [
+            [
+              "002",
+              3,
+              1.3333333333333333
+            ],
+            [
+              "2",
+              3,
+              3.3333333333333335
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "unlabeled_reordered_sample",
+        "origin": "student",
+        "args": [
+          "mA,mC,sample_id,mB\n0,,002,4\n,2,2,8\n",
+          [
+            "mC",
+            "mA",
+            "mB"
+          ],
+          "sample"
+        ],
+        "expected": [
+          [
+            "002",
+            2,
+            2
+          ],
+          [
+            "2",
+            2,
+            5
+          ]
+        ],
+        "actual": [
+          [
+            "002",
+            2,
+            2.0
+          ],
+          [
+            "2",
+            2,
+            5.0
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_infer_id_type": [
+            [
+              "2",
+              2,
+              2.0
+            ],
+            [
+              "2",
+              2,
+              5.0
+            ]
+          ],
+          "09_force_field_axis": [
+            [
+              "mC",
+              1,
+              2.0
+            ],
+            [
+              "mA",
+              1,
+              0.0
+            ],
+            [
+              "mB",
+              2,
+              6.0
+            ]
+          ],
+          "09_fill_missing_with_zero": [
+            [
+              "002",
+              3,
+              1.3333333333333333
+            ],
+            [
+              "2",
+              3,
+              3.3333333333333335
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "labeled_field",
+        "origin": "student",
+        "args": [
+          "mB,sample_id,label,mA,mC\n4,002,1,0,\n8,2,0,,2\n",
+          [
+            "mC",
+            "mA",
+            "mB"
+          ],
+          "field"
+        ],
+        "expected": [
+          [
+            "mC",
+            1,
+            2
+          ],
+          [
+            "mA",
+            1,
+            0
+          ],
+          [
+            "mB",
+            2,
+            6
+          ]
+        ],
+        "actual": [
+          [
+            "mC",
+            1,
+            2.0
+          ],
+          [
+            "mA",
+            1,
+            0.0
+          ],
+          [
+            "mB",
+            2,
+            6.0
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_fill_missing_with_zero": [
+            [
+              "mC",
+              2,
+              1.0
+            ],
+            [
+              "mA",
+              2,
+              0.0
+            ],
+            [
+              "mB",
+              2,
+              6.0
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "unlabeled_reordered_field",
+        "origin": "student",
+        "args": [
+          "mA,mC,sample_id,mB\n0,,002,4\n,2,2,8\n",
+          [
+            "mC",
+            "mA",
+            "mB"
+          ],
+          "field"
+        ],
+        "expected": [
+          [
+            "mC",
+            1,
+            2
+          ],
+          [
+            "mA",
+            1,
+            0
+          ],
+          [
+            "mB",
+            2,
+            6
+          ]
+        ],
+        "actual": [
+          [
+            "mC",
+            1,
+            2.0
+          ],
+          [
+            "mA",
+            1,
+            0.0
+          ],
+          [
+            "mB",
+            2,
+            6.0
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_fill_missing_with_zero": [
+            [
+              "mC",
+              2,
+              1.0
+            ],
+            [
+              "mA",
+              2,
+              0.0
+            ],
+            [
+              "mB",
+              2,
+              6.0
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "all_missing_row_and_identifiers",
+        "origin": "author boundary",
+        "args": [
+          "mY,sample_id,mX,mZ\n0,NA,3,\n,000,,\n4,0,-1,\n",
+          [
+            "mZ",
+            "mY",
+            "mX"
+          ],
+          "sample"
+        ],
+        "expected": [
+          [
+            "NA",
+            2,
+            1.5
+          ],
+          [
+            "000",
+            0,
+            null
+          ],
+          [
+            "0",
+            2,
+            1.5
+          ]
+        ],
+        "actual": [
+          [
+            "NA",
+            2,
+            1.5
+          ],
+          [
+            "000",
+            0,
+            null
+          ],
+          [
+            "0",
+            2,
+            1.5
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_infer_id_type": [
+            [
+              "nan",
+              2,
+              1.5
+            ],
+            [
+              "0.0",
+              0,
+              null
+            ],
+            [
+              "0.0",
+              2,
+              1.5
+            ]
+          ],
+          "09_force_field_axis": [
+            [
+              "mZ",
+              0,
+              null
+            ],
+            [
+              "mY",
+              2,
+              2.0
+            ],
+            [
+              "mX",
+              2,
+              1.0
+            ]
+          ],
+          "09_fill_missing_with_zero": [
+            [
+              "NA",
+              3,
+              1.0
+            ],
+            [
+              "000",
+              3,
+              0.0
+            ],
+            [
+              "0",
+              3,
+              1.0
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "all_missing_field_reordered",
+        "origin": "author boundary",
+        "args": [
+          "mY,sample_id,mX,mZ\n0,NA,3,\n,000,,\n4,0,-1,\n",
+          [
+            "mZ",
+            "mY",
+            "mX"
+          ],
+          "field"
+        ],
+        "expected": [
+          [
+            "mZ",
+            0,
+            null
+          ],
+          [
+            "mY",
+            2,
+            2
+          ],
+          [
+            "mX",
+            2,
+            1
+          ]
+        ],
+        "actual": [
+          [
+            "mZ",
+            0,
+            null
+          ],
+          [
+            "mY",
+            2,
+            2.0
+          ],
+          [
+            "mX",
+            2,
+            1.0
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_fill_missing_with_zero": [
+            [
+              "mZ",
+              3,
+              0.0
+            ],
+            [
+              "mY",
+              3,
+              1.3333333333333333
+            ],
+            [
+              "mX",
+              3,
+              0.6666666666666666
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "changed_rows_and_header_sample",
+        "origin": "independent blind solver",
+        "args": [
+          "junk,mA,sample_id,mB,mC\n99,2.5,010,,0\n98,,10,3,\n97,,001,,\n",
+          [
+            "mB",
+            "mC",
+            "mA"
+          ],
+          "sample"
+        ],
+        "expected": [
+          [
+            "010",
+            2,
+            1.25
+          ],
+          [
+            "10",
+            1,
+            3
+          ],
+          [
+            "001",
+            0,
+            null
+          ]
+        ],
+        "actual": [
+          [
+            "010",
+            2,
+            1.25
+          ],
+          [
+            "10",
+            1,
+            3.0
+          ],
+          [
+            "001",
+            0,
+            null
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_infer_id_type": [
+            [
+              "10",
+              2,
+              1.25
+            ],
+            [
+              "10",
+              1,
+              3.0
+            ],
+            [
+              "1",
+              0,
+              null
+            ]
+          ],
+          "09_force_field_axis": [
+            [
+              "mB",
+              1,
+              3.0
+            ],
+            [
+              "mC",
+              1,
+              0.0
+            ],
+            [
+              "mA",
+              1,
+              2.5
+            ]
+          ],
+          "09_fill_missing_with_zero": [
+            [
+              "010",
+              3,
+              0.8333333333333334
+            ],
+            [
+              "10",
+              3,
+              1.0
+            ],
+            [
+              "001",
+              3,
+              0.0
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "changed_rows_and_header_field",
+        "origin": "independent blind solver",
+        "args": [
+          "junk,mA,sample_id,mB,mC\n99,2.5,010,,0\n98,,10,3,\n97,,001,,\n",
+          [
+            "mB",
+            "mC",
+            "mA"
+          ],
+          "field"
+        ],
+        "expected": [
+          [
+            "mB",
+            1,
+            3
+          ],
+          [
+            "mC",
+            1,
+            0
+          ],
+          [
+            "mA",
+            1,
+            2.5
+          ]
+        ],
+        "actual": [
+          [
+            "mB",
+            1,
+            3.0
+          ],
+          [
+            "mC",
+            1,
+            0.0
+          ],
+          [
+            "mA",
+            1,
+            2.5
+          ]
+        ],
+        "wrong_variant_results": {
+          "09_fill_missing_with_zero": [
+            [
+              "mB",
+              3,
+              1.0
+            ],
+            [
+              "mC",
+              3,
+              0.0
+            ],
+            [
+              "mA",
+              3,
+              0.8333333333333334
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "header_only_sample",
+        "origin": "independent blind solver",
+        "args": [
+          "sample_id,mA,mB\n",
+          [
+            "mB",
+            "mA"
+          ],
+          "sample"
+        ],
+        "expected": [],
+        "actual": [],
+        "wrong_variant_results": {
+          "09_force_field_axis": [
+            [
+              "mB",
+              0,
+              null
+            ],
+            [
+              "mA",
+              0,
+              null
+            ]
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 9,
+        "name": "header_only_field",
+        "origin": "independent blind solver",
+        "args": [
+          "sample_id,mA,mB\n",
+          [
+            "mB",
+            "mA"
+          ],
+          "field"
+        ],
+        "expected": [
+          [
+            "mB",
+            0,
+            null
+          ],
+          [
+            "mA",
+            0,
+            null
+          ]
+        ],
+        "actual": [
+          [
+            "mB",
+            0,
+            null
+          ],
+          [
+            "mA",
+            0,
+            null
+          ]
+        ],
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 12,
+        "name": "supplied_with_unmatched_and_zero",
+        "origin": "student",
+        "args": [
+          [
+            [
+              "s3",
+              9
+            ],
+            [
+              "s7",
+              2
+            ],
+            [
+              "s1",
+              0
+            ],
+            [
+              "s0",
+              null
+            ]
+          ],
+          [
+            [
+              "s1",
+              4
+            ],
+            [
+              "s2",
+              50
+            ],
+            [
+              "s3",
+              3
+            ],
+            [
+              "s0",
+              8
+            ]
+          ]
+        ],
+        "expected": {
+          "used": [
+            "s3",
+            "s1"
+          ],
+          "points": [
+            [
+              0,
+              4
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "actual": {
+          "used": [
+            "s3",
+            "s1"
+          ],
+          "points": [
+            [
+              0.0,
+              4.0
+            ],
+            [
+              9.0,
+              3.0
+            ]
+          ],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "wrong_variant_results": {
+          "12_pair_by_position": {
+            "used": [
+              "s3",
+              "s7",
+              "s1"
+            ],
+            "points": [
+              [
+                0.0,
+                3.0
+              ],
+              [
+                2.0,
+                50.0
+              ],
+              [
+                9.0,
+                4.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          },
+          "12_drop_measured_zero": {
+            "used": [
+              "s3"
+            ],
+            "points": [
+              [
+                9.0,
+                3.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "n": 12,
+        "name": "coordinate_multiplicity",
+        "origin": "author boundary",
+        "args": [
+          [
+            [
+              "a",
+              2
+            ],
+            [
+              "b",
+              2
+            ],
+            [
+              "c",
+              4
+            ]
+          ],
+          [
+            [
+              "c",
+              -1
+            ],
+            [
+              "b",
+              6
+            ],
+            [
+              "a",
+              6
+            ]
+          ]
+        ],
+        "expected": {
+          "used": [
+            "a",
+            "b",
+            "c"
+          ],
+          "points": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              -1
+            ]
+          ],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "actual": {
+          "used": [
+            "a",
+            "b",
+            "c"
+          ],
+          "points": [
+            [
+              2.0,
+              6.0
+            ],
+            [
+              2.0,
+              6.0
+            ],
+            [
+              4.0,
+              -1.0
+            ]
+          ],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "wrong_variant_results": {
+          "12_pair_by_position": {
+            "used": [
+              "a",
+              "b",
+              "c"
+            ],
+            "points": [
+              [
+                2.0,
+                -1.0
+              ],
+              [
+                2.0,
+                6.0
+              ],
+              [
+                4.0,
+                6.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "n": 12,
+        "name": "no_eligible_pairs",
+        "origin": "author boundary",
+        "args": [
+          [
+            [
+              "a",
+              3
+            ],
+            [
+              "b",
+              null
+            ]
+          ],
+          [
+            [
+              "b",
+              4
+            ],
+            [
+              "c",
+              0
+            ]
+          ]
+        ],
+        "expected": {
+          "used": [],
+          "points": [],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "actual": {
+          "used": [],
+          "points": [],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "wrong_variant_results": {
+          "12_pair_by_position": {
+            "used": [
+              "a"
+            ],
+            "points": [
+              [
+                3.0,
+                4.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "n": 12,
+        "name": "blinded_left_and_right_zero",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "p4",
+              7
+            ],
+            [
+              "009",
+              0
+            ],
+            [
+              "p7",
+              5
+            ],
+            [
+              "9",
+              8
+            ],
+            [
+              "p2",
+              null
+            ],
+            [
+              "p5",
+              11
+            ]
+          ],
+          [
+            [
+              "9",
+              0
+            ],
+            [
+              "p5",
+              null
+            ],
+            [
+              "p2",
+              4
+            ],
+            [
+              "009",
+              3
+            ],
+            [
+              "p4",
+              2
+            ],
+            [
+              "foreign",
+              50
+            ]
+          ]
+        ],
+        "expected": {
+          "used": [
+            "p4",
+            "009",
+            "9"
+          ],
+          "points": [
+            [
+              0,
+              3
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "actual": {
+          "used": [
+            "p4",
+            "009",
+            "9"
+          ],
+          "points": [
+            [
+              0.0,
+              3.0
+            ],
+            [
+              7.0,
+              2.0
+            ],
+            [
+              8.0,
+              0.0
+            ]
+          ],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "wrong_variant_results": {
+          "12_pair_by_position": {
+            "used": [
+              "p4",
+              "p7",
+              "9",
+              "p5"
+            ],
+            "points": [
+              [
+                5.0,
+                4.0
+              ],
+              [
+                7.0,
+                0.0
+              ],
+              [
+                8.0,
+                3.0
+              ],
+              [
+                11.0,
+                50.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          },
+          "12_drop_measured_zero": {
+            "used": [
+              "p4"
+            ],
+            "points": [
+              [
+                7.0,
+                2.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "n": 12,
+        "name": "each_match_missing_one_value",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "only_l",
+              0
+            ],
+            [
+              "common_m",
+              null
+            ],
+            [
+              "common_l",
+              5
+            ]
+          ],
+          [
+            [
+              "common_l",
+              null
+            ],
+            [
+              "common_m",
+              0
+            ],
+            [
+              "only_m",
+              7
+            ]
+          ]
+        ],
+        "expected": {
+          "used": [],
+          "points": [],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "actual": {
+          "used": [],
+          "points": [],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "wrong_variant_results": {
+          "12_pair_by_position": {
+            "used": [
+              "common_l"
+            ],
+            "points": [
+              [
+                5.0,
+                7.0
+              ]
+            ],
+            "labels": [
+              "length_cm",
+              "mass_g"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "n": 12,
+        "name": "empty_lengths",
+        "origin": "independent blind solver",
+        "args": [
+          [],
+          [
+            [
+              "9",
+              0
+            ],
+            [
+              "p5",
+              null
+            ],
+            [
+              "p2",
+              4
+            ],
+            [
+              "009",
+              3
+            ],
+            [
+              "p4",
+              2
+            ],
+            [
+              "foreign",
+              50
+            ]
+          ]
+        ],
+        "expected": {
+          "used": [],
+          "points": [],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "actual": {
+          "used": [],
+          "points": [],
+          "labels": [
+            "length_cm",
+            "mass_g"
+          ]
+        },
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "supplied_conditions",
+        "origin": "student",
+        "args": [
+          [
+            [
+              "B",
+              0
+            ],
+            [
+              "A",
+              4
+            ],
+            [
+              "B",
+              2
+            ],
+            [
+              "A",
+              null
+            ],
+            [
+              "B",
+              6
+            ],
+            [
+              "A",
+              5
+            ]
+          ],
+          [
+            [
+              "r3",
+              "A",
+              5
+            ],
+            [
+              "r1",
+              "B",
+              0
+            ],
+            [
+              "r7",
+              "A",
+              4
+            ],
+            [
+              "r2",
+              "C",
+              0
+            ],
+            [
+              "r4",
+              "B",
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          3,
+          2,
+          0,
+          1
+        ],
+        "actual": [
+          1,
+          3,
+          2,
+          0,
+          1
+        ],
+        "wrong_variant_results": {
+          "13_use_strict_cutoff": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "13_sort_by_batch": [
+            1,
+            2,
+            3,
+            1,
+            0
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "empty_records",
+        "origin": "author boundary",
+        "args": [
+          [],
+          [
+            [
+              "r7",
+              "A",
+              0
+            ],
+            [
+              "r8",
+              "A",
+              -1
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ],
+        "actual": [
+          0,
+          0
+        ],
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "empty_requests",
+        "origin": "author boundary",
+        "args": [
+          [
+            [
+              "A",
+              0
+            ]
+          ],
+          []
+        ],
+        "expected": [],
+        "actual": [],
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "different_groups_and_thresholds",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "z",
+              0
+            ],
+            [
+              "y",
+              -1
+            ],
+            [
+              "z",
+              -2
+            ],
+            [
+              "z",
+              0
+            ],
+            [
+              "y",
+              null
+            ],
+            [
+              "w",
+              null
+            ],
+            [
+              "y",
+              3
+            ],
+            [
+              "z",
+              9
+            ]
+          ],
+          [
+            [
+              "v8",
+              "z",
+              0
+            ],
+            [
+              "v2",
+              "y",
+              -1
+            ],
+            [
+              "v9",
+              "z",
+              9
+            ],
+            [
+              "v0",
+              "w",
+              -100
+            ],
+            [
+              "v7",
+              "missing",
+              0
+            ],
+            [
+              "v5",
+              "z",
+              -2
+            ]
+          ]
+        ],
+        "expected": [
+          3,
+          2,
+          1,
+          0,
+          0,
+          4
+        ],
+        "actual": [
+          3,
+          2,
+          1,
+          0,
+          0,
+          4
+        ],
+        "wrong_variant_results": {
+          "13_use_strict_cutoff": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          "13_sort_by_batch": [
+            0,
+            0,
+            2,
+            3,
+            1,
+            4
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "blinded_request_reordering",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "z",
+              0
+            ],
+            [
+              "y",
+              -1
+            ],
+            [
+              "z",
+              -2
+            ],
+            [
+              "z",
+              0
+            ],
+            [
+              "y",
+              null
+            ],
+            [
+              "w",
+              null
+            ],
+            [
+              "y",
+              3
+            ],
+            [
+              "z",
+              9
+            ]
+          ],
+          [
+            [
+              "v5",
+              "z",
+              -2
+            ],
+            [
+              "v8",
+              "z",
+              0
+            ],
+            [
+              "v9",
+              "z",
+              9
+            ],
+            [
+              "v2",
+              "y",
+              -1
+            ],
+            [
+              "v7",
+              "missing",
+              0
+            ],
+            [
+              "v0",
+              "w",
+              -100
+            ]
+          ]
+        ],
+        "expected": [
+          4,
+          3,
+          1,
+          2,
+          0,
+          0
+        ],
+        "actual": [
+          4,
+          3,
+          1,
+          2,
+          0,
+          0
+        ],
+        "wrong_variant_results": {
+          "13_use_strict_cutoff": [
+            3,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "13_sort_by_batch": [
+            0,
+            0,
+            2,
+            4,
+            3,
+            1
+          ]
+        },
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "blinded_empty_records",
+        "origin": "independent blind solver",
+        "args": [
+          [],
+          [
+            [
+              "v8",
+              "z",
+              0
+            ],
+            [
+              "v2",
+              "y",
+              -1
+            ],
+            [
+              "v9",
+              "z",
+              9
+            ],
+            [
+              "v0",
+              "w",
+              -100
+            ],
+            [
+              "v7",
+              "missing",
+              0
+            ],
+            [
+              "v5",
+              "z",
+              -2
+            ]
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "actual": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wrong_variant_results": {},
+        "pass": true
+      },
+      {
+        "n": 13,
+        "name": "blinded_empty_requests",
+        "origin": "independent blind solver",
+        "args": [
+          [
+            [
+              "z",
+              0
+            ],
+            [
+              "y",
+              -1
+            ],
+            [
+              "z",
+              -2
+            ],
+            [
+              "z",
+              0
+            ],
+            [
+              "y",
+              null
+            ],
+            [
+              "w",
+              null
+            ],
+            [
+              "y",
+              3
+            ],
+            [
+              "z",
+              9
+            ]
+          ],
+          []
+        ],
+        "expected": [],
+        "actual": [],
+        "wrong_variant_results": {},
+        "pass": true
+      }
+    ],
+    "rejected_wrong_approaches": {
+      "05_pair_by_position": [
+        "supplied_shuffled",
+        "reordered_queries_gallery_reuse",
+        "unmatched_but_keep_requests",
+        "empty_gallery"
+      ],
+      "05_use_same_kind": [
+        "supplied_shuffled",
+        "reordered_queries_gallery_reuse",
+        "unmatched_but_keep_requests"
+      ],
+      "05_drop_unmatched": [
+        "supplied_shuffled",
+        "unmatched_but_keep_requests",
+        "empty_gallery"
+      ],
+      "08_check_length_only": [
+        "duplicate_with_valid_range",
+        "too_large",
+        "negative_position",
+        "independent_negative",
+        "one_item_out_of_range"
+      ],
+      "08_skip_duplicates": [
+        "duplicate_with_valid_range"
+      ],
+      "08_skip_range": [
+        "too_large",
+        "negative_position",
+        "independent_negative",
+        "one_item_out_of_range"
+      ],
+      "09_infer_id_type": [
+        "labeled_sample",
+        "unlabeled_reordered_sample",
+        "all_missing_row_and_identifiers",
+        "changed_rows_and_header_sample"
+      ],
+      "09_force_field_axis": [
+        "labeled_sample",
+        "unlabeled_reordered_sample",
+        "all_missing_row_and_identifiers",
+        "changed_rows_and_header_sample",
+        "header_only_sample"
+      ],
+      "09_fill_missing_with_zero": [
+        "labeled_sample",
+        "unlabeled_reordered_sample",
+        "labeled_field",
+        "unlabeled_reordered_field",
+        "all_missing_row_and_identifiers",
+        "all_missing_field_reordered",
+        "changed_rows_and_header_sample",
+        "changed_rows_and_header_field"
+      ],
+      "12_pair_by_position": [
+        "supplied_with_unmatched_and_zero",
+        "coordinate_multiplicity",
+        "no_eligible_pairs",
+        "blinded_left_and_right_zero",
+        "each_match_missing_one_value"
+      ],
+      "12_drop_measured_zero": [
+        "supplied_with_unmatched_and_zero",
+        "blinded_left_and_right_zero"
+      ],
+      "13_use_strict_cutoff": [
+        "supplied_conditions",
+        "different_groups_and_thresholds",
+        "blinded_request_reordering"
+      ],
+      "13_sort_by_batch": [
+        "supplied_conditions",
+        "different_groups_and_thresholds",
+        "blinded_request_reordering"
+      ]
+    }
+  }
+}
