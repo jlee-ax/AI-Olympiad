@@ -298,18 +298,22 @@
     {
       "item": 15,
       "change": "Explicitly require distinct gallery entries, allowing two admissible assignments while leaving true correspondence undefined."
+    },
+    {
+      "item": 1,
+      "change": "State the measurement context and the requested averages before the tables. Use named tables and measurements throughout the prompt and teacher explanation."
     }
   ],
   "files": {
     "student": {
       "name": "week01_review.ipynb",
-      "size_bytes": 23267,
-      "sha256": "d12237a779027344d0bc8ac4f29a31b030e22cfe7ddce2c64f78a2951d2a026c"
+      "size_bytes": 23300,
+      "sha256": "168829ac6435ecc36f229ab6bf3032471006a976af14f6a9edeedd34a957b66f"
     },
     "teacher": {
       "name": "week01_review_teacher.ipynb",
-      "size_bytes": 42198,
-      "sha256": "c6513f15057c3f6dc692054c150ca493e30f594de7fae4dab4df39daf2de74d4"
+      "size_bytes": 42293,
+      "sha256": "69bce5ea6f416a56a451fcbc48cc634c9736f4c0ce5148a39a5018cbce166e81"
     }
   },
   "items": [
@@ -322,7 +326,7 @@
       ],
       "retained": "Evaluate a non-square array claim by selecting a reduction direction and checking where each result belongs.",
       "scope": "Removed reshape and memory allocation. Original task supplies axes to evaluate. This adaptation derives them from the named output unit.",
-      "quality": "Row reduction then name order differs from column reduction then name order. Option 3 reverses the second file's labels despite the correct result length.",
+      "quality": "The first table groups measurements in rows. The second groups them in columns and puts B first. Option 3 assigns the two correct averages to the wrong items in the second table.",
       "expected": "Option 4. A=5 from row 1 / column 2; B=6 from row 2 / column 1.",
       "band": "linked decisions",
       "reason": "Use orientation and result identity in both layouts. Correct final numbers alone are insufficient.",
@@ -332,7 +336,21 @@
       "source_verdict": "accepted",
       "blind_verdict": "accepted",
       "status": "accepted",
-      "kernel_case_ids": []
+      "kernel_case_ids": [],
+      "wording_revision": {
+        "based_on_commit": "568b1dad31427f0c06752bbfd2778812565cfc1e",
+        "scope": "Question 1 student prompt, teacher explanation and retry. The measurement values and the decisions assessed remain the same.",
+        "verification": "Validated both notebook schemas and rendered the revised student prompt with two tables and four choices. Checked that choice 3 fixes the reading order. Recalculated the outputs of all four choices. The recorded independent reviews concern the original prompt and its underlying decision.",
+        "correct_option": 4,
+        "averages_per_table": {
+          "A": 5,
+          "B": 6
+        },
+        "option_3_second_table": {
+          "A": 6,
+          "B": 5
+        }
+      }
     },
     {
       "n": 2,
@@ -1443,12 +1461,12 @@
           [
             "002",
             2,
-            2.0
+            2
           ],
           [
             "2",
             2,
-            5.0
+            5
           ]
         ],
         "wrong_variant_results": {
@@ -1456,29 +1474,29 @@
             [
               "2",
               2,
-              2.0
+              2
             ],
             [
               "2",
               2,
-              5.0
+              5
             ]
           ],
           "09_force_field_axis": [
             [
               "mC",
               1,
-              2.0
+              2
             ],
             [
               "mA",
               1,
-              0.0
+              0
             ],
             [
               "mB",
               2,
-              6.0
+              6
             ]
           ],
           "09_fill_missing_with_zero": [
@@ -1525,12 +1543,12 @@
           [
             "002",
             2,
-            2.0
+            2
           ],
           [
             "2",
             2,
-            5.0
+            5
           ]
         ],
         "wrong_variant_results": {
@@ -1538,29 +1556,29 @@
             [
               "2",
               2,
-              2.0
+              2
             ],
             [
               "2",
               2,
-              5.0
+              5
             ]
           ],
           "09_force_field_axis": [
             [
               "mC",
               1,
-              2.0
+              2
             ],
             [
               "mA",
               1,
-              0.0
+              0
             ],
             [
               "mB",
               2,
-              6.0
+              6
             ]
           ],
           "09_fill_missing_with_zero": [
@@ -1612,17 +1630,17 @@
           [
             "mC",
             1,
-            2.0
+            2
           ],
           [
             "mA",
             1,
-            0.0
+            0
           ],
           [
             "mB",
             2,
-            6.0
+            6
           ]
         ],
         "wrong_variant_results": {
@@ -1630,17 +1648,17 @@
             [
               "mC",
               2,
-              1.0
+              1
             ],
             [
               "mA",
               2,
-              0.0
+              0
             ],
             [
               "mB",
               2,
-              6.0
+              6
             ]
           ]
         },
@@ -1680,17 +1698,17 @@
           [
             "mC",
             1,
-            2.0
+            2
           ],
           [
             "mA",
             1,
-            0.0
+            0
           ],
           [
             "mB",
             2,
-            6.0
+            6
           ]
         ],
         "wrong_variant_results": {
@@ -1698,17 +1716,17 @@
             [
               "mC",
               2,
-              1.0
+              1
             ],
             [
               "mA",
               2,
-              0.0
+              0
             ],
             [
               "mB",
               2,
-              6.0
+              6
             ]
           ]
         },
@@ -1788,29 +1806,29 @@
             [
               "mY",
               2,
-              2.0
+              2
             ],
             [
               "mX",
               2,
-              1.0
+              1
             ]
           ],
           "09_fill_missing_with_zero": [
             [
               "NA",
               3,
-              1.0
+              1
             ],
             [
               "000",
               3,
-              0.0
+              0
             ],
             [
               "0",
               3,
-              1.0
+              1
             ]
           ]
         },
@@ -1855,12 +1873,12 @@
           [
             "mY",
             2,
-            2.0
+            2
           ],
           [
             "mX",
             2,
-            1.0
+            1
           ]
         ],
         "wrong_variant_results": {
@@ -1868,7 +1886,7 @@
             [
               "mZ",
               3,
-              0.0
+              0
             ],
             [
               "mY",
@@ -1923,7 +1941,7 @@
           [
             "10",
             1,
-            3.0
+            3
           ],
           [
             "001",
@@ -1941,7 +1959,7 @@
             [
               "10",
               1,
-              3.0
+              3
             ],
             [
               "1",
@@ -1953,12 +1971,12 @@
             [
               "mB",
               1,
-              3.0
+              3
             ],
             [
               "mC",
               1,
-              0.0
+              0
             ],
             [
               "mA",
@@ -1975,12 +1993,12 @@
             [
               "10",
               3,
-              1.0
+              1
             ],
             [
               "001",
               3,
-              0.0
+              0
             ]
           ]
         },
@@ -2020,12 +2038,12 @@
           [
             "mB",
             1,
-            3.0
+            3
           ],
           [
             "mC",
             1,
-            0.0
+            0
           ],
           [
             "mA",
@@ -2038,12 +2056,12 @@
             [
               "mB",
               3,
-              1.0
+              1
             ],
             [
               "mC",
               3,
-              0.0
+              0
             ],
             [
               "mA",
@@ -2192,12 +2210,12 @@
           ],
           "points": [
             [
-              0.0,
-              4.0
+              0,
+              4
             ],
             [
-              9.0,
-              3.0
+              9,
+              3
             ]
           ],
           "labels": [
@@ -2214,16 +2232,16 @@
             ],
             "points": [
               [
-                0.0,
-                3.0
+                0,
+                3
               ],
               [
-                2.0,
-                50.0
+                2,
+                50
               ],
               [
-                9.0,
-                4.0
+                9,
+                4
               ]
             ],
             "labels": [
@@ -2237,8 +2255,8 @@
             ],
             "points": [
               [
-                9.0,
-                3.0
+                9,
+                3
               ]
             ],
             "labels": [
@@ -2316,16 +2334,16 @@
           ],
           "points": [
             [
-              2.0,
-              6.0
+              2,
+              6
             ],
             [
-              2.0,
-              6.0
+              2,
+              6
             ],
             [
-              4.0,
-              -1.0
+              4,
+              -1
             ]
           ],
           "labels": [
@@ -2342,16 +2360,16 @@
             ],
             "points": [
               [
-                2.0,
-                -1.0
+                2,
+                -1
               ],
               [
-                2.0,
-                6.0
+                2,
+                6
               ],
               [
-                4.0,
-                6.0
+                4,
+                6
               ]
             ],
             "labels": [
@@ -2411,8 +2429,8 @@
             ],
             "points": [
               [
-                3.0,
-                4.0
+                3,
+                4
               ]
             ],
             "labels": [
@@ -2514,16 +2532,16 @@
           ],
           "points": [
             [
-              0.0,
-              3.0
+              0,
+              3
             ],
             [
-              7.0,
-              2.0
+              7,
+              2
             ],
             [
-              8.0,
-              0.0
+              8,
+              0
             ]
           ],
           "labels": [
@@ -2541,20 +2559,20 @@
             ],
             "points": [
               [
-                5.0,
-                4.0
+                5,
+                4
               ],
               [
-                7.0,
-                0.0
+                7,
+                0
               ],
               [
-                8.0,
-                3.0
+                8,
+                3
               ],
               [
-                11.0,
-                50.0
+                11,
+                50
               ]
             ],
             "labels": [
@@ -2568,8 +2586,8 @@
             ],
             "points": [
               [
-                7.0,
-                2.0
+                7,
+                2
               ]
             ],
             "labels": [
@@ -2637,8 +2655,8 @@
             ],
             "points": [
               [
-                5.0,
-                7.0
+                5,
+                7
               ]
             ],
             "labels": [
