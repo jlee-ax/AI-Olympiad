@@ -322,18 +322,38 @@
         15
       ],
       "change": "Rewrite the student prompts, teacher explanations, and retry instructions after a complete reading-order review. Verify the corresponding results against the revised tables and executable examples."
+    },
+    {
+      "items": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "change": "Clarify the decisions, data roles and meanings of the requested results in all 15 prompts. Match the teacher explanations to the revised questions and recheck the existing scores, examples and cases."
     }
   ],
   "files": {
     "student": {
       "name": "week01_review.ipynb",
-      "size_bytes": 27751,
-      "sha256": "d80f943152387d44e6bebb961257cf93f162a87c6bcbcfb5bdf0de17221d580a"
+      "size_bytes": 29868,
+      "sha256": "992fce93b295805e4174b763c201c9c35a01fe5d8cb878864df3af95b87218d6"
     },
     "teacher": {
       "name": "week01_review_teacher.ipynb",
-      "size_bytes": 44853,
-      "sha256": "4f3f3d4ca1983f627a3ae62165aba78a8187df7ffd4c03ca843071fa19e02b3e"
+      "size_bytes": 47244,
+      "sha256": "9f2508990cefbc58978aba488ff055199b117325620c5119d8af66c1108a9d3f"
     }
   },
   "items": [
@@ -3279,96 +3299,102 @@
     }
   },
   "editorial_review": {
-    "based_on_commit": "408009be81e3b80407cf214987ee7095afa0b731",
-    "readership_check": "Author read the full student notebook in problem order and matched every prompt to its teacher answer and retry. The opening of each prompt introduces the task and its data. Prompts define the symbols and data markers where the student first needs them.",
+    "based_on_commit": "0b2cef3fe4270440e90cb53229515aa50113415c",
+    "readership_check": "Read each student prompt in context and checked the matching teacher explanation and retry. Reviewed the task, the values or records used, and what a successful answer demonstrates. Checked the complete wording without changing the problem data, choices' correct answers or code interfaces.",
     "questions": [
       {
         "item": 1,
-        "finding": "Abstract labels in choices obscured what to average.",
-        "revision": "Ask for A and B's averages first and describe the visible row and column order in the choices."
+        "finding": "Averaging methods did not consistently specify operation order or say what a reported result represented.",
+        "revision": "Require A and B in a named result order and state the direction for the positional distractor."
       },
       {
         "item": 2,
-        "finding": "The task began with a rule about batches and observations.",
-        "revision": "Introduce the two sensor records and explain the Python missing marker before the code."
+        "finding": "The prompt mixed the intended sensor report with the program trace.",
+        "revision": "Define all three output fields and ask separately what the code prints and what B's records require."
       },
       {
         "item": 3,
-        "finding": "The code 0 and the counted quantity were undefined.",
-        "revision": "Label both columns, distinguish zero degrees from an unrecorded group, and ask for the number and mean of recorded temperatures."
+        "finding": "The counted quantity and the two meanings of zero can be conflated.",
+        "revision": "Name the two temperature statistics and put the zero filter and alternate group definition in separate tasks."
       },
       {
         "item": 4,
-        "finding": "A storage limit preceded any explanation of the numbers or objective.",
-        "revision": "Describe the three sensor values and given groups, and ask which pair can reproduce the groups."
+        "finding": "Choosing a sensor pair could be read as identifying individual samples or predicting future cases.",
+        "revision": "Define a rule's input and output and ask for conflicts in the supplied samples before and after adding one sample."
       },
       {
         "item": 5,
-        "finding": "The function arguments appeared before the matching task.",
-        "revision": "State the photo lookup goal before describing each list and the returned pairs."
+        "finding": "The meaning of a returned pair and the role of the request's kind could be missed.",
+        "revision": "Define the reference kind, both eligibility conditions, and the result for every request including missing matches."
       },
       {
         "item": 6,
-        "finding": "The two weighting rules appeared without a clear score comparison.",
-        "revision": "Describe one trial per row, then ask how the preferred method changes under the two averaging rules."
+        "finding": "Device weight could be read as a device's observed share of the numerical score.",
+        "revision": "Define weight as the sum of trial weights and state both ways of computing the comparison."
       },
       {
         "item": 7,
-        "finding": "The correct association and faulty implementations were introduced together.",
-        "revision": "Describe the lookup first, preserve exact string IDs, and explain each faulty lookup separately."
+        "finding": "The test could be mistaken for a request merely to run two erroneous functions.",
+        "revision": "Define the correct result and ask for a case that falsifies each function against that result."
       },
       {
         "item": 8,
-        "finding": "Array positions were described with indices before their purpose.",
-        "revision": "Show receipt and processing orders side by side and separate position recording from shape validation."
+        "finding": "The list slot and the number stored there use distinct orders.",
+        "revision": "Identify the first slot by receipt and define the 0-based processing number. Ask for one actual discrepancy in a valid list."
       },
       {
         "item": 9,
-        "finding": "The CSV schema preceded the reason for two modes.",
-        "revision": "Name the two reports and show exactly what one result contains and in what order."
+        "finding": "The fields in a report entry could be read without connecting them to the source values.",
+        "revision": "Ask for one row from each report to be traced to its numbers and identify the role of the optional label."
       },
       {
         "item": 10,
-        "finding": "A tie rule and variance denominator lacked a decision context.",
-        "revision": "State why the methods are compared and put the mean and variance rules in their evaluation order."
+        "finding": "The role of the average and the tiebreaking statistic could blur across the two cases.",
+        "revision": "Ask which stage selects the method and request the values that support each decision."
       },
       {
         "item": 11,
-        "finding": "A single combined table was described as two tables.",
-        "revision": "Show the two actual tables and name the relationship the figure should reveal."
+        "finding": "The requested chart could be read as a comparison of the separate x and y lists.",
+        "revision": "Ask how the y value of the same sample changes across larger x values in each table."
       },
       {
         "item": 12,
-        "finding": "Column names and Matplotlib types appeared before the plotting task.",
-        "revision": "Begin with pairing a sample's two measurements and specify the axes and return value after describing the tables."
+        "finding": "The output object and identifier list did not directly say what a point stands for.",
+        "revision": "Specify the source pair, coordinate units and the two returned values with their meanings."
       },
       {
         "item": 13,
-        "finding": "Request and record field names preceded the counting task.",
-        "revision": "Begin with the question asked by each request, then specify the record fields and output order."
+        "finding": "A count could be read as a total for an entire device or as a numbered request result.",
+        "revision": "Name the device and threshold for each request and tie each returned count to its request position."
       },
       {
         "item": 14,
-        "finding": "Paired differences and independent means were described as report requirements.",
-        "revision": "Introduce two temperatures for the same sample and separate the two computations."
+        "finding": "The two numerical differences could be read as estimates of the same quantity.",
+        "revision": "Ask for the signed paired difference and compare the exact sets of samples behind both reported numbers."
       },
       {
         "item": 15,
-        "finding": "Two tables were referenced without being shown.",
-        "revision": "Show both lists as tables and explain the allowed pairs before asking whether the answer is unique."
+        "finding": "An admissible assignment could be read as a recovered historical match.",
+        "revision": "State the reconstruction goal and ask what additional evidence would establish the actual match."
       }
     ],
     "verification": {
       "rendered_prompts": 15,
       "noncoding_solution_checks": 10,
+      "item_08_order_mapping": "pass",
       "jupyter_cases": 39,
       "wrong_implementations_exposed": 13,
       "student_markdown_cells": 16,
-      "teacher_markdown_cells": 31,
+      "teacher_markdown_cells": 22,
       "both_notebook_schemas": "pass",
       "both_html_renders": "pass",
+      "executed_jupyter_code_cells": {
+        "student": 16,
+        "teacher": 16
+      },
+      "teacher_plot_rendered": "pass",
       "code_cells_match_the_published_version": "pass"
     },
-    "original_independent_review": "Source comparison and blind solutions for the problem bank predate this wording revision."
+    "original_independent_review": "The independent source comparison and blind solutions recorded above apply to the earlier reviewed question bank. The checks here record the current editorial review, calculation and execution."
   }
 }
