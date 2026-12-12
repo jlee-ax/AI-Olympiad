@@ -52,12 +52,6 @@ For real readiness, seed and maintain the [external requirement discovery loop](
 
 Compare the entire student route against external requirements, including capabilities absent from existing headings. Test both a useful addition and whether removing or merging an activity would break a prerequisite, answer key or later exercise. Review the candidate itself and its new-input results using the [material revision procedure](../../tools/material-revision.md).
 
-## Check whether the question exposes the error
-
-Before drafting, record which decision should change under a realistic mistake and which result should stay fixed under an irrelevant change. Include a case where a shortcut succeeds by accident. Test the same rule on the original task and on an independently solved revision. Where a proposed change adds no new decision, keep the shorter activity. Recheck the prompt, teacher answer and feedback together after a revision.
-
-For notebook lessons, use [the recorded contrast check](../../tools/lesson_contrasts.py) with a frozen requirements file and a separate review. The [worked comparison](../../reviews/week04-revision-20261212/README.md) shows how to reproduce both a blocked baseline and a revised record. Inspect every unresolved result before the joined review. The checker tests the recorded outcomes and file bindings. The reviewer must verify the calculations, explanations, acceptable alternatives and workload assumptions directly.
-
 ## Examples
 
 Compare the same historical graph with two repository tools:

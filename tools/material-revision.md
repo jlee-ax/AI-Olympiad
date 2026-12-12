@@ -36,6 +36,14 @@ A review needs `candidate_sha256`, `work_key`, `reviewer` and `checks`. The revi
 
 An `advance_lesson` event includes the common `reason` and `workflow_path`, `quality_path`, `patch_path`, `candidate_path`, `review_path` and `revision`. Only a reverified candidate becomes the next baseline. Keep the original and event history. The new artifact still needs source comparison and final review. Before distribution, use `decide` to confirm that the independent review matches the current material. Save command output to a new history file.
 
+## Check whether the question exposes the error
+
+For revisions with a separate contrast review, apply the following checks to the candidate. Keep prior reviews tied to their original requirements.
+
+Before drafting, record which decision should change under a realistic mistake and which result should stay fixed under an irrelevant change. Include a case where a shortcut succeeds by accident. Test the same rule on the original task and on an independently solved revision. Where a proposed change adds no new decision, keep the shorter activity. Recheck the prompt, teacher answer and feedback together after a revision.
+
+For notebook lessons, use [the recorded contrast check](lesson_contrasts.py) with a frozen requirements file and a separate review. The [worked comparison](../reviews/week04-revision-20261212/README.md) shows how to reproduce both a blocked baseline and a revised record. Inspect every unresolved result before the joined review. The checker tests the recorded outcomes and file bindings. The reviewer must verify the calculations, explanations, acceptable alternatives and workload assumptions directly.
+
 ## Findings by review purpose
 
 - For a scoped introductory unit, K02 checks the later week, unit, task and all practical topic IDs. Bind the subsequent week's `continuation.plan_locator` to the unit's plan dependencies. Full-scope completion requires current practical evidence. A lesson containing actual code cells also needs execution checks.
