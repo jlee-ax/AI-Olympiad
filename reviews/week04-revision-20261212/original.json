@@ -1,0 +1,234 @@
+{
+  "author": "w4-author",
+  "reviewer": "revision_reader",
+  "requirements_sha256": "3011d3c186f40675f7077d5328f8f564f27f0bfa377867ebbe175d0297781ef6",
+  "sha256": {
+    "main": "e0eace9bddbb77f5617e5e256e341f63f055c1a1c0d5976349691ed129b0516c",
+    "study": "1d1d9ff2998bad312e026fdc05915c77eaaba59d22a483080f9bd41fc9f38972",
+    "teacher": "1488e6987e06dbb6b5093a7126370fa94f79d6d2e441191faf9ede66a8064136"
+  },
+  "reviews": {
+    "reason": {
+      "student": [
+        "main/q02",
+        "study/q05"
+      ],
+      "solution": [
+        "teacher/explain02",
+        "teacher/explain05"
+      ],
+      "decision": "revise",
+      "evidence": "The written part asks about equality at a threshold. The next task compares just two selected thresholds."
+    },
+    "learning": {
+      "student": [
+        "study/boost",
+        "study/q09"
+      ],
+      "solution": [
+        "teacher/explain09",
+        "teacher/answer09"
+      ],
+      "decision": "revise",
+      "evidence": "The only correction is for one negative label at probability 0.9. A class-count shortcut also says to decrease the score.",
+      "cases": [
+        {
+          "id": "update-sign-at-[0.9]",
+          "sound": -1,
+          "wrong": -1
+        }
+      ]
+    },
+    "neighbors": {
+      "student": [
+        "study/q06"
+      ],
+      "solution": [
+        "teacher/explain06",
+        "teacher/answer06"
+      ],
+      "decision": "revise",
+      "evidence": "A tie already exposes the first-row error. The last part repeats the single-coordinate rescaling in the classroom task.",
+      "cases": [
+        {
+          "id": "specified-ID-vs-first-tied-row",
+          "sound": -1,
+          "wrong": 1
+        }
+      ]
+    },
+    "kernel": {
+      "student": [
+        "study/kernel",
+        "study/q08"
+      ],
+      "solution": [
+        "teacher/explain08",
+        "teacher/answer08"
+      ],
+      "decision": "revise",
+      "evidence": "c1 supplies a score obtained from a library. Omitting the intercept would affect this number. The problem does not require an explanation of the limit or a calculation on a new distant point.",
+      "cases": [
+        {
+          "id": "existing-c1-score",
+          "sound": 0.24497639,
+          "wrong": 0.0
+        }
+      ]
+    },
+    "measurement": {
+      "student": [
+        "study/q12"
+      ],
+      "solution": [
+        "teacher/explain12",
+        "teacher/answer12"
+      ],
+      "decision": "revise",
+      "evidence": "The only measured zero is on unlabelled f7. Removing all rows containing a zero leaves both cuts unchanged.",
+      "cases": [
+        {
+          "id": "thresholds-A-and-B",
+          "sound": [
+            4.0,
+            4.0
+          ],
+          "wrong": [
+            4.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "student": [
+        "study/q12"
+      ],
+      "solution": [
+        "teacher/explain12",
+        "teacher/answer12"
+      ],
+      "decision": "revise",
+      "evidence": "All new observations are strictly away from the cut, so both inequalities yield the same answer.",
+      "cases": [
+        {
+          "id": "ordered-predictions-1",
+          "sound": [
+            -1,
+            1,
+            1
+          ],
+          "wrong": [
+            -1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ordered-predictions-2",
+          "sound": [
+            1,
+            -1,
+            1
+          ],
+          "wrong": [
+            1,
+            -1,
+            1
+          ]
+        }
+      ]
+    },
+    "selection": {
+      "student": [
+        "study/pool",
+        "study/q15"
+      ],
+      "solution": [
+        "teacher/explain15",
+        "teacher/answer15"
+      ],
+      "decision": "revise",
+      "evidence": "The first model with the highest primary score already wins the secondary comparison. An incomplete selector succeeds by accident.",
+      "cases": [
+        {
+          "id": "chosen-model",
+          "sound": "logistic",
+          "wrong": "logistic"
+        }
+      ]
+    },
+    "meaning": {
+      "student": [
+        "study/q05",
+        "study/q10",
+        "study/q14",
+        "study/match"
+      ],
+      "solution": [
+        "teacher/answer05",
+        "teacher/explain10",
+        "teacher/explain14"
+      ],
+      "decision": "revise",
+      "evidence": "The stated inputs and key leave the calling convention unclear. The matching direction needs a clearer description of the requested output."
+    },
+    "load": {
+      "student": [
+        "main/q03",
+        "main/q04",
+        "study/q09",
+        "study/q14",
+        "study/q15"
+      ],
+      "solution": [
+        "teacher/explain04",
+        "teacher/explain09",
+        "teacher/explain15",
+        "teacher/notes"
+      ],
+      "decision": "revise",
+      "evidence": "The comparison, tree path and final ranking require substantial assembly before a student can check intermediate work."
+    },
+    "transfer": {
+      "student": [
+        "study/q15",
+        "study/freeze"
+      ],
+      "solution": [
+        "teacher/explain15",
+        "teacher/answer15"
+      ],
+      "decision": "revise",
+      "evidence": "The final task ends with familiar device selection. It leaves both the representation and the validation unit unchanged."
+    },
+    "scale": {
+      "student": [
+        "main/q01",
+        "main/scale-principle"
+      ],
+      "solution": [
+        "teacher/explain01"
+      ],
+      "decision": "pass",
+      "evidence": "The closest point remains P if both axes and the query use the same positive scale.",
+      "cases": [
+        {
+          "id": "both-coordinates-times-0.25",
+          "sound": "P",
+          "wrong": "P"
+        },
+        {
+          "id": "both-coordinates-times-3",
+          "sound": "P",
+          "wrong": "P"
+        },
+        {
+          "id": "both-coordinates-times-10",
+          "sound": "P",
+          "wrong": "P"
+        }
+      ]
+    }
+  }
+}

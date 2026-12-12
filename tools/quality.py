@@ -629,9 +629,163 @@ def _review(bundle, criterion, object_id, root):
     return review['status']
 
 
+# Local course supplement for bounded, deterministic classification reference checks.
+# This branch evaluates declared numbers, never student code, source quality, or outcomes.
+WEEK4_ORACLES = {
+    'channel_rule', 'input_ceiling', 'logistic_loss', 'distance_vote',
+    'gini_threshold', 'probability_vote', 'linear_margin', 'fold_means',
+    'select_candidate', 'eligible_query', 'cost_comparison'
+}
+ORACLE_KINDS.update(WEEK4_ORACLES)
+
+
+def classification_reference(spec):
+    """Recompute explicit supervised-learning subproblems with independent arithmetic."""
+    from fractions import Fraction
+    from collections import Counter
+    def must(ok):
+        if not ok:
+            raise ValueError('Invalid classification reference input')
+    def number(x):
+        return type(x) in (float, int) and math.isfinite(x)
+    def valid(v):
+        return isinstance(v, list) and v and all(number(x) for x in v)
+    def matrix(a):
+        return isinstance(a, list) and a and all(valid(v) and len(v) == len(a[0]) for v in a)
+    def signs(y):
+        return valid(y) and set(y) <= {-1, 1}
+    def mean(values):
+        return math.fsum(values) / len(values)
+
+    kind = spec['kind']
+    if kind == 'channel_rule':
+        train, queries, truth = spec['training'], spec['validation'], spec['truth']
+        must(matrix(train) and len(train[0]) == 3 and matrix(queries) and len(queries[0]) == 2)
+        must(all(r[2] in (-1, 0, 1) for r in train) and signs(truth) and len(queries) == len(truth))
+        known = [row for row in train if row[2] != 0]
+        must({r[2] for r in known} == {-1, 1})
+        result = []
+        for j in range(2):
+            values = sorted({r[j] for r in known})
+            must(len(values) > 1)
+            options = []
+            for i in range(1, len(values)):
+                cut = (values[i-1] + values[i])/2
+                for left in (-1, 1):
+                    err = sum(y[2] != (left if y[j] <= cut else -left) for y in known)
+                    options.append((err, cut, left))
+            wrong, threshold, lower = min(options)
+            predicted = [lower if row[j] <= threshold else -lower for row in queries]
+            result.append([threshold, lower, sum(a == b for a, b in zip(predicted, truth)),
+                           sum(a == -1 and b == 1 for a, b in zip(predicted, truth)),
+                           sum(a == 1 and b == -1 for a, b in zip(predicted, truth))])
+        return result
+    if kind == 'input_ceiling':
+        y, readings = spec['y'], spec['readings']
+        must(signs(y) and isinstance(readings, list) and len(y) == len(readings))
+        observed = [v for v in readings if v is not None]
+        must(valid(observed))
+        mu = mean(observed)
+        result = []
+        for flag in (False, True):
+            counts = Counter(((x if x is not None else mu, flag and x is None), z)
+                             for x, z in zip(readings, y))
+            result.append(sum(max(counts[(x, -1)], counts[(x, 1)]) for x in {k[0] for k in counts}))
+        return result
+    if kind == 'logistic_loss':
+        scores, y, cutoff = spec['z'], spec['y'], spec['threshold']
+        must(valid(scores) and signs(y) and len(y) == len(scores) and number(cutoff) and 0 <= cutoff <= 1)
+        result = []
+        for z, label in zip(scores, y):
+            p = (1.0 / (1.0 + math.exp(-z))) if z >= 0 else math.exp(z) / (1 + math.exp(z))
+            # Stable softplus, even for confident incorrect predictions.
+            loss = max(0.0, -label*z) + math.log1p(math.exp(-abs(z)))
+            result.append([p, 1 if p >= cutoff else -1, loss])
+        return result
+    if kind == 'distance_vote':
+        pts, ids, y, q, k = (spec[f] for f in ('X', 'ids', 'y', 'query', 'k'))
+        must(matrix(pts) and valid(q) and len(pts[0]) == len(q))
+        must(valid(ids) and len(set(ids)) == len(pts) == len(ids) == len(y) and signs(y))
+        must(type(k) is int and 1 <= k <= len(y))
+        ordered = sorted((sum((x-z)**2 for x, z in zip(row, q)), code, target)
+                         for row, code, target in zip(pts, ids, y))
+        return [[code for _, code, _ in ordered[:k]], 1 if sum(v[2] for v in ordered[:k]) > 0 else -1]
+    if kind == 'gini_threshold':
+        values, y, cuts = spec['x'], spec['y'], spec['cuts']
+        must(valid(values) and signs(y) and len(values) == len(y) and valid(cuts))
+        pairs = []
+        for a in cuts:
+            left = [s for x, s in zip(values, y) if x <= a]
+            right = [s for x, s in zip(values, y) if x > a]
+            must(left and right)
+            impurity = sum(Fraction(2*g.count(-1)*g.count(1), len(g)*len(y)) for g in (left, right))
+            pairs.append((impurity, a))
+        best, cut = min(pairs)
+        return [cut, float(best)]
+    if kind == 'probability_vote':
+        table = spec['p']
+        must(matrix(table) and all(0 <= p <= 1 for row in table for p in row))
+        def vote(vec):
+            p = sum(Fraction(str(x)) for x in vec) / len(vec)
+            return [float(p), 1 if p > Fraction(1, 2) else -1, 1 if sum(x > 0.5 for x in vec)*2 > len(vec) else -1]
+        return [vote(col) for col in zip(*table)]
+    if kind == 'linear_margin':
+        pts, w, b, y = spec['X'], spec['w'], spec['b'], spec['y']
+        must(matrix(pts) and valid(w) and len(w) == len(pts[0]) and number(b) and signs(y) and len(y) == len(pts))
+        length = math.hypot(*w)
+        must(length > 0)
+        result = []
+        for row, label in zip(pts, y):
+            z = math.fsum(a*u for a, u in zip(w, row)) + b
+            result.append([z, z/length, label*z/length, max(0, 1-label*z)])
+        return result
+    if kind == 'fold_means':
+        names, obs, folds = spec['groups'], spec['readings'], spec['held_out']
+        must(isinstance(names, list) and all(isinstance(n, str) and n for n in names) and len(obs) == len(names))
+        must(isinstance(folds, list) and len(folds) > 1)
+        must(all(isinstance(g, list) and g and all(isinstance(s, str) for s in g) for g in folds))
+        must(sorted(name for group in folds for name in group) == sorted(set(names)))
+        must(valid([v for v in obs if v is not None]))
+        result = []
+        for held in folds:
+            train = [x for name, x in zip(names, obs) if name not in held and x is not None]
+            must(train)
+            mu = mean(train)
+            result.append([mu, [mu if x is None else x for name, x in zip(names, obs) if name in held]])
+        return result
+    if kind == 'select_candidate':
+        ks, scores, size = spec['ks'], spec['scores'], spec['train_sizes']
+        must(valid(size) and all(type(v) is int and v > 0 for v in size))
+        must(valid(ks) and all(type(k) is int and 1 <= k <= min(size) for k in ks))
+        must(len(set(ks)) == len(ks) == len(scores) and matrix(scores) and len(scores[0]) == len(size))
+        must(all(0 <= v <= 1 for row in scores for v in row))
+        means = [sum(Fraction(str(v)) for v in row)/len(row) for row in scores]
+        return [min(k for k, score in zip(ks, means) if score == max(means)), float(max(means)), len(size)*len(ks)+1]
+    if kind == 'eligible_query':
+        names, view, table, q, v = (spec[k] for k in ['ids','views','X','query','view'])
+        must(valid(names) and len(set(names)) == len(names) == len(view) == len(table))
+        must(all(isinstance(x, str) and x for x in view) and isinstance(v, str) and v)
+        must(matrix(table) and valid(q) and len(q) == len(table[0]))
+        weights = spec.get('weights', [1]*len(q))
+        must(valid(weights) and len(weights) == len(q) and min(weights) > 0)
+        usable = [(sum(t*(a-b)**2 for a,b,t in zip(row, q, weights)), code)
+                  for row, direction, code in zip(table, view, names) if direction != v]
+        must(usable)
+        return min(usable)[1]
+    if kind == 'cost_comparison':
+        n, counts, costs = spec['n'], spec['errors'], spec['costs']
+        must(type(n) is int and n > 0 and matrix(counts) and len(counts[0]) == 2)
+        must(all(all(type(x) is int and x >= 0 for x in item) and sum(item) <= n for item in counts))
+        must(valid(costs) and len(costs) == 2 and min(costs) >= 0)
+        return [[n-fn-fp, fn*costs[0] + fp*costs[1]] for fn, fp in counts]
+    raise ValueError('Unsupported classification reference')
+
+
 def oracle(spec):
     """Finite two-dimensional math/reference cases; no eval or submitted-code execution."""
     kind = spec.get('kind')
+    if kind in WEEK4_ORACLES:
+        return classification_reference(spec)
     if kind == 'axis_mean':
         matrix, axis = spec['input'], spec['axis']
         if type(axis) is not int or axis not in (0, 1) or not matrix or not matrix[0] or any(len(row) != len(matrix[0]) for row in matrix):
@@ -809,9 +963,25 @@ def evaluate(bundle, root=ROOT):
         allocation_states.append('passed' if valid else 'failed')
         allocation_details.append({'week': week, 'totals': totals, 'written_minutes_inside_blocks': written})
     for unit in selected:
-        activity_ids = [unit['chain'].get(role, {}).get('activity_id') for role in roles_for(unit)]
-        if unit.get('week') not in by_week or any(a not in by_week.get(unit.get('week'), set()) for a in activity_ids):
-            allocation_states.append('not_run')
+        # A required outside task must cite its own ledger entry and exact cell.
+        # Never charge its minutes to the classroom block or accept optional work.
+        week_number = unit.get('week')
+        ledger = next((x for x in bundle['lesson_allocations'] if x['week'] == week_number), {})
+        for role in roles_for(unit):
+            link = unit['chain'].get(role, {})
+            activity = link.get('activity_id')
+            if link.get('phase') == 'required_outside':
+                outside = ledger.get('outside_work')
+                assignments = [a for a in outside if isinstance(a, dict) and
+                               a.get('id') == activity] if isinstance(outside, list) else []
+                referenced = assignments[0] if len(assignments) == 1 else {}
+                if (activity in by_week.get(week_number, set()) or referenced.get('required') is not True or
+                        type(referenced.get('minutes')) is not int or referenced['minutes'] <= 0 or
+                        not isinstance(referenced.get('locators'), list) or
+                        not link.get('locator') or link['locator'] not in referenced['locators']):
+                    allocation_states.append('not_run')
+            elif link.get('phase', 'class') != 'class' or activity not in by_week.get(week_number, set()):
+                allocation_states.append('not_run')
     homework_details = []
     cap = bundle['policy'].get('maximum_required_homework_minutes')
     allocations = {x['week']: x for x in bundle['lesson_allocations']}

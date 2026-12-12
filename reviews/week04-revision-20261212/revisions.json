@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-12",
+  "parent": "edc78f70fdd15e711b21979635cfef6d09eed576",
+  "candidate": "38f6f5ed7932ae31f4ef5a11cf30d0db3a0735cc97591c1b426fb5cdafedc172",
+  "budget": {
+    "class_minutes": 120,
+    "estimated_required_minutes_range": [
+      480,
+      600
+    ],
+    "ceiling_minutes_for_edition": 600,
+    "checkpoint_minutes": 30,
+    "candidate_limit": 3,
+    "nonimproving_limit": 2,
+    "scope_time_limit_minutes": 240,
+    "controller_call_limit": 90
+  },
+  "scope": "Three editorial stages for this Week 4 revision. The first snapshot was retained for development. Only the third was evaluated in the course controller.",
+  "stages": [
+    {
+      "stage": "theory",
+      "outcome": "accepted",
+      "digest": "494927845f399a08138c5cb6bf1312a36e9ac95cd5974af9d40863eb166d3dea",
+      "basis": "editorial snapshot",
+      "reason": "Theory stage retained for development only. Loss, score, scale and kernel reasoning were revised. Transfer and independent review still outstanding."
+    },
+    {
+      "stage": "transfer",
+      "outcome": "rejected",
+      "digest": "9348e67feed6fa5c29e95a4f9cec5f442dddd72bd9df673bdbdec7f2829f1b81",
+      "basis": "editorial snapshot",
+      "reason": "Withheld for corrections. The voting explanation overstated hard majorities, the SVC return structure was unclear and the feature choice was hardcoded."
+    },
+    {
+      "stage": "corrections",
+      "outcome": "accepted",
+      "digest": "38f6f5ed7932ae31f4ef5a11cf30d0db3a0735cc97591c1b426fb5cdafedc172",
+      "basis": "development controller",
+      "reason": "Final corrections and one native acceptance. Aggregate verification remains independent."
+    }
+  ],
+  "work_log": [
+    "Retain working prerequisites. Derive the loss, score, update, scale and margin claims before asking for new decisions.",
+    "Replace repeated rescaling, repeated model fitting and a fully specified concluding task. Add two executable cells for the loss update and the ensemble dataset. Keep fifteen question numbers.",
+    "Correct the averaging claim, unpack the SVC output, clarify total column counts and the mistaken sample, and compute the selected audio feature from fold scores. Add partial loops to protect the reasoning time.",
+    "Q1 has an additional non-nearest tie at scale 1.5. P is closer than Q and R then. This does not affect the answer. Q4, Q14 and Q15 need a classroom pace check."
+  ],
+  "changes": {
+    "main": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "intro",
+        "logit",
+        "boundary",
+        "neighbors",
+        "scale-principle",
+        "q01",
+        "work01",
+        "tree",
+        "q02",
+        "work02",
+        "sensor",
+        "fit",
+        "scale-check",
+        "fit-compare",
+        "q03",
+        "work03",
+        "information",
+        "q04",
+        "work04",
+        "next"
+      ],
+      "moved": [],
+      "routes_checked": [
+        "main-all"
+      ]
+    },
+    "study": {
+      "added": [
+        "loss-step",
+        "points-view"
+      ],
+      "removed": [],
+      "modified": [
+        "start",
+        "loss",
+        "loss-read",
+        "q05",
+        "work05",
+        "vote",
+        "position",
+        "q06",
+        "work06",
+        "impurity",
+        "depth-principle",
+        "q07",
+        "work07",
+        "svm",
+        "distance",
+        "kernel",
+        "second-data",
+        "evaluation",
+        "svc-read",
+        "q08",
+        "work08",
+        "ensemble",
+        "boost",
+        "train-ensembles",
+        "ensemble-check",
+        "q09",
+        "work09",
+        "folds",
+        "estimate",
+        "q10",
+        "work10",
+        "tuning",
+        "select-read",
+        "q11",
+        "decisions",
+        "q12",
+        "work12",
+        "pixels",
+        "pixel-limit",
+        "q13",
+        "match",
+        "q14",
+        "work14",
+        "freeze",
+        "pool",
+        "q15",
+        "work15",
+        "end"
+      ],
+      "moved": [],
+      "routes_checked": [
+        "study-all"
+      ]
+    },
+    "teacher": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "task01",
+        "explain01",
+        "answer01",
+        "feedback01",
+        "task02",
+        "explain02",
+        "feedback02",
+        "data-guide",
+        "task03",
+        "explain03",
+        "answer03",
+        "task04",
+        "explain04",
+        "task05",
+        "explain05",
+        "answer05",
+        "feedback05",
+        "task06",
+        "explain06",
+        "answer06",
+        "feedback06",
+        "task07",
+        "explain07",
+        "answer07",
+        "evaluate",
+        "task08",
+        "explain08",
+        "answer08",
+        "feedback08",
+        "teacher-ensemble",
+        "task09",
+        "explain09",
+        "answer09",
+        "feedback09",
+        "task10",
+        "explain10",
+        "answer10",
+        "feedback10",
+        "task11",
+        "explain11",
+        "task12",
+        "explain12",
+        "answer12",
+        "feedback12",
+        "task13",
+        "explain13",
+        "answer13",
+        "task14",
+        "feedback14",
+        "pool-terms",
+        "teacher-pool",
+        "task15",
+        "explain15",
+        "answer15",
+        "feedback15",
+        "notes"
+      ],
+      "moved": [],
+      "routes_checked": [
+        "teacher-all"
+      ]
+    }
+  },
+  "control": "Protected foundation changed",
+  "stage_timing": [
+    {
+      "at": "2026-12-12T10:33:31.477218+00:00",
+      "stage": "Second pass executed, third pass open",
+      "elapsed_minutes": 25.97,
+      "controller_steps": 21
+    },
+    {
+      "at": "2026-12-12T10:49:48.271628+00:00",
+      "stage": "Three editorial stages complete, frozen candidate accepted by the local development controller",
+      "elapsed_minutes": 42.25,
+      "controller_steps": 24
+    }
+  ],
+  "final": {
+    "remaining_editorial_stages": 0,
+    "review_count": 1,
+    "pre_close": "verified_completion_claim",
+    "post_close": "iteration_budget_exhausted",
+    "attempts_stop": "finite_budget_exhausted",
+    "usage_at_close": {
+      "iterations_used": 1,
+      "elapsed_minutes": 50,
+      "no_progress_count": 0,
+      "minutes_since_checkpoint": 8
+    },
+    "repeat_call_count": 0
+  }
+}

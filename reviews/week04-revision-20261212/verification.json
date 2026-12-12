@@ -1,0 +1,570 @@
+{
+  "date": "2026-12-12",
+  "parent": "edc78f70fdd15e711b21979635cfef6d09eed576",
+  "revision": "38f6f5ed7932ae31f4ef5a11cf30d0db3a0735cc97591c1b426fb5cdafedc172",
+  "scope": "Development evidence for the six lesson files. The artifact digest of the joined evaluator is for an internal cell index. Use the raw SHA-256 values below for individual notebook and HTML files.",
+  "changes": {
+    "lessons/week04/week04_classification.html": {
+      "before": "53b579d7a55b3197669574b005f811fe4f494891152aa96764738ff0285346a3",
+      "after": "50e89c0bfe186e03b50cbf404fa75d768268edf830e3d130ecd9d573f80a9405"
+    },
+    "lessons/week04/week04_classification.ipynb": {
+      "before": "e0eace9bddbb77f5617e5e256e341f63f055c1a1c0d5976349691ed129b0516c",
+      "after": "2a39f49e6a569d03969c941c48e7b941ec638062496bcc90501272dfe8adce06"
+    },
+    "lessons/week04/week04_model_selection.html": {
+      "before": "d7a9c192ac9fa9907a5c2752a072b1ddaeb32c9aac8c034b06de42b4a8252fc9",
+      "after": "b23c184183c271ff80a82dab7c7fc99fffef43e7d5ec74b4f46f568a1d39ae76"
+    },
+    "lessons/week04/week04_model_selection.ipynb": {
+      "before": "1d1d9ff2998bad312e026fdc05915c77eaaba59d22a483080f9bd41fc9f38972",
+      "after": "1d960000c5bbf61cc4a24b80f6fec452651d38535e9d0c3cf08e56ec544aa9d2"
+    },
+    "lessons/week04/week04_teacher.html": {
+      "before": "df5019454c86e760fab1a6ebeb494393b607fff60b02718fc60ff4f006268a93",
+      "after": "0498ba40f31050461314cead84d59ad8ee0564b47e923bd36b52512f13ce28a9"
+    },
+    "lessons/week04/week04_teacher.ipynb": {
+      "before": "1488e6987e06dbb6b5093a7126370fa94f79d6d2e441191faf9ede66a8064136",
+      "after": "d235a0e3b9b342934fc4266ad6abfbb9aef03145f235bf86f9be03a92259faea"
+    }
+  },
+  "other_lesson_files_unchanged": 53,
+  "cells": {
+    "main": {
+      "cells": 27,
+      "code": 11,
+      "math": 99,
+      "tables": 10,
+      "responses": 4,
+      "question_cells": 4,
+      "errors": 0
+    },
+    "study": {
+      "cells": 62,
+      "code": 26,
+      "math": 250,
+      "tables": 16,
+      "responses": 11,
+      "question_cells": 11,
+      "errors": 0
+    },
+    "teacher": {
+      "cells": 74,
+      "code": 24,
+      "math": 254,
+      "tables": 25,
+      "responses": 0,
+      "question_cells": 15,
+      "errors": 0
+    }
+  },
+  "execution": {
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "sklearn": "1.8.0"
+    },
+    "notebooks": 3,
+    "clean_response_books": 2,
+    "completed_student_copies": 2,
+    "questions": 15,
+    "numbered_parts": 54,
+    "kernel": "One child Python process per notebook, running ipykernel in process for trusted development material. No external Jupyter connection.",
+    "browser": {
+      "offline_probes": 9,
+      "viewport_widths": [
+        390,
+        768,
+        1280
+      ],
+      "plots": 5,
+      "byte_identical_downloads": 3
+    }
+  },
+  "course": {
+    "replayed_prerequisite_weeks": [
+      1,
+      2,
+      3
+    ],
+    "actual_week": 4,
+    "recorded_responses": true,
+    "attempts": 1,
+    "probes": 51,
+    "review_observations": {
+      "pass": 36
+    },
+    "separate_scoped_observations": 132,
+    "pending_calls": 0,
+    "zero_call_resume": true,
+    "controller_steps": 24,
+    "limits": "Development replay with previously fixed assessment inputs and a new candidate review. The exercise solutions were checked separately. No live generation or private Docker deployment. The internal registration and checkpoint extensions are outside the work branch."
+  },
+  "judgments": {
+    "independent_solver": "A separate solver used only the student books. The solver reran the solution on the corrected statements.",
+    "reviewers": "Separate agents in the same model family. The native reviewer also read the final joined record. No classroom observation.",
+    "decisions": {
+      "delivery": "passed",
+      "depth": "passed",
+      "content": "passed",
+      "execution": "passed",
+      "allocation": "passed",
+      "iteration": "passed"
+    },
+    "pre_review": "verification_required",
+    "joined": "consistent_recorded_context",
+    "closed": "iteration_budget_exhausted",
+    "stops": [
+      "stale_verification",
+      "checkpoint_due",
+      "elapsed_budget_exhausted",
+      "no_progress_limit",
+      "iteration_budget_exhausted"
+    ],
+    "bindings": 93
+  },
+  "references": {
+    "antique": {
+      "url": "https://raw.githubusercontent.com/IOAI-isc/IOAI-2025/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Antique/Antique.ipynb",
+      "original_sha256": "c10c999da82636948f9fcf0cfa9ef7d27d105501f3f660c012842cfad34e4994"
+    },
+    "digits": {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+      "original_sha256": "fa375c092e0cc07a58148f50a59937fce0572edf8ab1bf91f82ea88cb22a1265"
+    },
+    "ensemble": {
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+      "original_sha256": "4fb8314fda897b9b3680edf6eacf89e6f5cc02785c24fe3d1d368d5fe1977b0d"
+    },
+    "grid": {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html",
+      "original_sha256": "15af3036ddf77c9b3a55794ef8a28288a5af9874f3e167ba7abfa6d725b06ed6"
+    },
+    "icons": {
+      "url": "https://github.com/IOAI-official/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Restroom/Restroom.ipynb",
+      "original_sha256": "c4b5675d9ec2eda66bcd71f5b93c2e89df30c655daeda0dc48e37f592d987c95"
+    },
+    "koai": {
+      "url": "https://kitpa.org/koai/2027",
+      "original_sha256": "15f13cde5c3715c43542c0527de267888934c765a2672dd9a3ba750ad2da121a"
+    },
+    "linear": {
+      "url": "https://cs229.stanford.edu/notes2020spring/cs229-notes1.pdf",
+      "original_sha256": "87a792d41c81ab125b7d55bf64f587384f739363d4480ffa98240020071624cd"
+    },
+    "neighbors": {
+      "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+      "original_sha256": "07e21bfe9d4a270947fec7cd5a6318047e09f12f740a60a66e1f896c92ce3e36"
+    },
+    "rules": {
+      "url": "https://kitpa.org/storage/e5dbe414-607d-4d7d-ae10-eb19697303c8.pdf",
+      "original_sha256": "d29288fbcfc964f036a00fda916501a1a9de40d615533db326f14273106fcdac"
+    },
+    "samples": {
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "original_sha256": "c5e50b088f5a665add50b8f8470eb8fd34eede5671b0d03ef85eeeb7d47e39fa"
+    },
+    "sklearn": {
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "original_sha256": "ea2c23218469cbe08b1af350e2411dcf812f01749416e2cb62d2efe810e6afec"
+    },
+    "svm": {
+      "url": "https://scikit-learn.org/stable/modules/svm.html",
+      "original_sha256": "5c35c06ca5a051e0c17a34e5a477c7e87984ea8122af2f3ab976f35519ef42be"
+    },
+    "syllabus": {
+      "url": "https://kitpa.org/koai/syllabus",
+      "original_sha256": "fa1c208c046c1003183c261b437ee24a7960ee3b5e68844f33211c8c86594c80"
+    },
+    "trees": {
+      "url": "https://scikit-learn.org/stable/modules/tree.html",
+      "original_sha256": "0fce98694daef152f8b1f2bc3908b5b35abdac59d372ff4ff532d5fc4c8634d4"
+    },
+    "val": {
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "original_sha256": "bc75efd814de5de92ac300c08eed2d9c3a8b5f1ef836d87350c20d51f769c78d"
+    }
+  },
+  "curriculum": {
+    "paths": 12,
+    "nodes": 84,
+    "edges": 72,
+    "checks": {
+      "contest_depth": "recorded_met",
+      "graph_paths": "declared_path_complete",
+      "semantic_review": "recorded_design_met",
+      "quality": "passed",
+      "discovery": "recorded_ready"
+    },
+    "unchanged_plan_sha256": "f5cd9381bfe4a8c3e6744172a634e8e5efddcf94df315ecf8b4cafdf7271fe19",
+    "allocation_minutes": {
+      "classification": 240,
+      "ensemble": 125,
+      "selection": 145,
+      "independent": 60
+    },
+    "fresh_learner_observations": 0
+  },
+  "review_tools": {
+    "previous_checker_on_same_candidate": {
+      "K01": "passed",
+      "K02": "passed",
+      "K03": "not_run",
+      "K04": "failed",
+      "K05": "passed",
+      "K06": "passed",
+      "K07": "uncertain",
+      "K08": "passed",
+      "K09": "passed",
+      "K10": "passed",
+      "K11": "passed",
+      "K12": "passed",
+      "K13": "passed",
+      "K14": "passed",
+      "K15": "passed",
+      "K16": "uncertain"
+    },
+    "revised_checker_on_same_candidate": {
+      "K01": "passed",
+      "K02": "passed",
+      "K03": "passed",
+      "K04": "passed",
+      "K05": "passed",
+      "K06": "passed",
+      "K07": "passed",
+      "K08": "passed",
+      "K09": "passed",
+      "K10": "passed",
+      "K11": "passed",
+      "K12": "passed",
+      "K13": "passed",
+      "K14": "passed",
+      "K15": "passed",
+      "K16": "passed"
+    },
+    "evaluator_sha256": "7d4e20fafb094a0d26548200718c55525bc83a50efee0797ff8ab9892aab2df0",
+    "independent_numeric_references": 12,
+    "control_cases": 77,
+    "all_control_results_matched": true,
+    "reviewed_inputs": 72
+  },
+  "contrasts": {
+    "requirements_sha256": "3011d3c186f40675f7077d5328f8f564f27f0bfa377867ebbe175d0297781ef6",
+    "baseline": {
+      "boundary": {
+        "case_count": 2,
+        "decision": "revise",
+        "different_cases": [],
+        "mode": "distinguish"
+      },
+      "kernel": {
+        "case_count": 1,
+        "decision": "revise",
+        "different_cases": [
+          "existing-c1-score"
+        ],
+        "mode": "distinguish"
+      },
+      "learning": {
+        "case_count": 1,
+        "decision": "revise",
+        "different_cases": [],
+        "mode": "distinguish"
+      },
+      "load": {
+        "decision": "revise",
+        "mode": "review"
+      },
+      "meaning": {
+        "decision": "revise",
+        "mode": "review"
+      },
+      "measurement": {
+        "case_count": 1,
+        "decision": "revise",
+        "different_cases": [],
+        "mode": "distinguish"
+      },
+      "neighbors": {
+        "case_count": 1,
+        "decision": "revise",
+        "different_cases": [
+          "specified-ID-vs-first-tied-row"
+        ],
+        "mode": "distinguish"
+      },
+      "reason": {
+        "decision": "revise",
+        "mode": "review"
+      },
+      "scale": {
+        "case_count": 3,
+        "decision": "pass",
+        "different_cases": [],
+        "mode": "invariant"
+      },
+      "selection": {
+        "case_count": 1,
+        "decision": "revise",
+        "different_cases": [],
+        "mode": "distinguish"
+      },
+      "transfer": {
+        "decision": "revise",
+        "mode": "review"
+      }
+    },
+    "candidate": {
+      "boundary": {
+        "case_count": 2,
+        "decision": "pass",
+        "different_cases": [
+          "ordered-predictions-1",
+          "ordered-predictions-2"
+        ],
+        "mode": "distinguish"
+      },
+      "kernel": {
+        "case_count": 1,
+        "decision": "pass",
+        "different_cases": [
+          "remote-reading-60"
+        ],
+        "mode": "distinguish"
+      },
+      "learning": {
+        "case_count": 2,
+        "decision": "pass",
+        "different_cases": [
+          "update-sign-at-[0.9, 0.8]",
+          "update-sign-at-[0.2, 0.1]"
+        ],
+        "mode": "distinguish"
+      },
+      "load": {
+        "decision": "pass",
+        "mode": "review"
+      },
+      "meaning": {
+        "decision": "pass",
+        "mode": "review"
+      },
+      "measurement": {
+        "case_count": 1,
+        "decision": "pass",
+        "different_cases": [
+          "thresholds-A-and-B"
+        ],
+        "mode": "distinguish"
+      },
+      "neighbors": {
+        "case_count": 3,
+        "decision": "pass",
+        "different_cases": [
+          "specified-ID-vs-first-tied-row",
+          "copies-vs-multiplier-4"
+        ],
+        "mode": "distinguish"
+      },
+      "reason": {
+        "decision": "pass",
+        "mode": "review"
+      },
+      "scale": {
+        "case_count": 3,
+        "decision": "pass",
+        "different_cases": [],
+        "mode": "invariant"
+      },
+      "selection": {
+        "case_count": 1,
+        "decision": "pass",
+        "different_cases": [
+          "chosen-model"
+        ],
+        "mode": "distinguish"
+      },
+      "transfer": {
+        "decision": "pass",
+        "mode": "review"
+      }
+    },
+    "baseline_flags": [
+      "reason: revise",
+      "learning: revise",
+      "learning: wrong method matches every supplied case",
+      "neighbors: revise",
+      "kernel: revise",
+      "measurement: revise",
+      "measurement: wrong method matches every supplied case",
+      "boundary: revise",
+      "boundary: wrong method matches every supplied case",
+      "selection: revise",
+      "selection: wrong method matches every supplied case",
+      "meaning: revise",
+      "load: revise",
+      "transfer: revise"
+    ],
+    "after_flags": [],
+    "stale_original_on_revision": [
+      "main: missing, extra or stale notebook digest",
+      "study: missing, extra or stale notebook digest",
+      "teacher: missing, extra or stale notebook digest"
+    ]
+  },
+  "actual_cases": {
+    "groups": {
+      "full_key_coverage": 16,
+      "two_choices_and_written": 2,
+      "unbalanced_cost": 4,
+      "available_at_fit": 5,
+      "signed_selection": 10,
+      "ordered_predictions": 724,
+      "collision_bound": 2,
+      "fixed_learner": 4,
+      "leaf_trace": 5,
+      "library_tie": 2,
+      "sigmoid": 57,
+      "decision_cost": 2,
+      "vote_and_id_order": 144,
+      "rescale": 64,
+      "gini": 80,
+      "margin_rescaling": 36,
+      "changed_kernel": 13,
+      "soft_vote": 6,
+      "ensemble_change": 29,
+      "forest_setting": 4,
+      "fold_fit": 3,
+      "group_impute": 2,
+      "fold_controls": 3,
+      "decision_time": 2,
+      "grid_limits": 4,
+      "grid_refit": 12,
+      "grid_tie": 7,
+      "gallery": 73,
+      "weights": 100,
+      "digits": 4,
+      "alternative_feature": 26,
+      "finalist": 42,
+      "holdout_protocol": 14
+    },
+    "assertions": 1501,
+    "counterexamples": [
+      "same_accuracy_implies_same_cost",
+      "include_unknown_in_fit",
+      "sort_labels_without_ids",
+      "complexity_overcomes_duplicates",
+      "fixed_vote_despite_cutoff_tie",
+      "strict_when_equal",
+      "first_row_cutoff",
+      "equal_child_weight",
+      "absolute_margin",
+      "majority_for_probability",
+      "global_imputation",
+      "rowwise_split",
+      "use_delayed_label",
+      "test_size_as_limit",
+      "best_single_fold",
+      "ineligible_gallery",
+      "position_for_id",
+      "horizontal_split_violates_reflection",
+      "highest_accuracy_always_lowest_cost",
+      "score_missing_id",
+      "score_duplicate_id",
+      "score_changed_order",
+      "score_unconfirmed",
+      "score_duplicate_expected",
+      "score_empty",
+      "score_boolean_label",
+      "score_invalid_sign",
+      "class_balance_zero_gradient",
+      "more_trees_never_worse",
+      "copy_is_coordinate_multiplier",
+      "remote_means_zero_score",
+      "never_fitted_means_never_observed",
+      "discard_any_zero",
+      "strict_cut_instead_of_inclusive",
+      "first_best_primary",
+      "hardcoded_voice_feature",
+      "mean_is_shift_invariant"
+    ],
+    "note": "Unrounded comparisons, refits, counterexamples, independent calculations and validation guards. Counts include permutations and are not unique student problems or independent learning outcomes. Synthetic controls for the protocol do not open the final holdout."
+  },
+  "unresolved": [
+    "Independent device evaluation was not repeated.",
+    "The published examples do not certify domestic middle-school difficulty.",
+    "Actual study time, learner performance and instructor effort remain unobserved.",
+    "Library tie behavior can differ by version. Accept reasoned equivalent features and implementations."
+  ],
+  "regression": {
+    "local_development_only": {
+      "python": 331,
+      "node": 11,
+      "failed": 0,
+      "skipped": 0,
+      "nvidia": {
+        "version": "1.0.1",
+        "upstream": "e3ede733f4d57578a1630b0579ea236b8cf8a727",
+        "skills": {
+          "koai-evaluate": {
+            "cases": 3,
+            "evidence": "input_validation",
+            "status": "provisional",
+            "live_runs": 0
+          },
+          "koai-ground": {
+            "cases": 3,
+            "evidence": "input_validation",
+            "status": "provisional",
+            "live_runs": 0
+          },
+          "koai-orchestrate": {
+            "cases": 3,
+            "evidence": "input_validation",
+            "status": "provisional",
+            "live_runs": 0
+          },
+          "koai-recall": {
+            "cases": 3,
+            "evidence": "input_validation",
+            "status": "provisional",
+            "live_runs": 0
+          },
+          "koai-reflect": {
+            "cases": 3,
+            "evidence": "input_validation",
+            "status": "provisional",
+            "live_runs": 0
+          }
+        },
+        "limit": "Strict public pilot inputs only. Three cases per skill fall below the ten-case sufficiency threshold. No comparative skill-effect estimate."
+      }
+    },
+    "branch_scope": "The local execution option and its tests are outside the branch. Three standard Jupyter transport tests cannot run on this cloud host. A separate branch run is reported below.",
+    "work_branch": {
+      "python": {
+        "run": 328,
+        "passed": 326,
+        "errors": 2,
+        "skipped": 0,
+        "errors_in": [
+          "test_fresh_jupyter_executes_unseen_inputs",
+          "test_student_cannot_depend_on_teacher_kernel_state"
+        ]
+      },
+      "node": {
+        "run": 10,
+        "passed": 9,
+        "failed": 1,
+        "skipped": 0,
+        "failed_in": [
+          "all ten weeks through CLI, real SQLite, HTTP workers and fresh Jupyter kernels"
+        ]
+      },
+      "reason": "The host rejected Jupyter socket creation. The three tests use unchanged course execution code. All 20 new classification and contrast tests passed. The same 16 material checks and the recorded comparison matched the development audit.",
+      "docker": "Unavailable. No private Docker verification."
+    }
+  }
+}

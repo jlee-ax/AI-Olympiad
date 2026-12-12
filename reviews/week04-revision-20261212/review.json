@@ -1,0 +1,253 @@
+{
+  "author": "w4-author",
+  "reviewer": "revision_reader",
+  "requirements_sha256": "3011d3c186f40675f7077d5328f8f564f27f0bfa377867ebbe175d0297781ef6",
+  "sha256": {
+    "main": "2a39f49e6a569d03969c941c48e7b941ec638062496bcc90501272dfe8adce06",
+    "study": "1d960000c5bbf61cc4a24b80f6fec452651d38535e9d0c3cf08e56ec544aa9d2",
+    "teacher": "d235a0e3b9b342934fc4266ad6abfbb9aef03145f235bf86f9be03a92259faea"
+  },
+  "reviews": {
+    "reason": {
+      "student": [
+        "main/q02",
+        "study/q05"
+      ],
+      "solution": [
+        "teacher/explain02",
+        "teacher/explain05"
+      ],
+      "decision": "pass",
+      "evidence": "The count stays fixed exactly when no probabilities lie in [0.5, 0.8). A boundary counterexample and two complete cost-minimizing intervals are required."
+    },
+    "learning": {
+      "student": [
+        "study/boost",
+        "study/q09"
+      ],
+      "solution": [
+        "teacher/explain09",
+        "teacher/answer09"
+      ],
+      "decision": "pass",
+      "evidence": "The loss and its slope lead to opposite corrections for the same pair of labels. Sums of the slopes are +0.7 and -0.7. A class-count shortcut gives zero twice.",
+      "cases": [
+        {
+          "id": "update-sign-at-[0.9, 0.8]",
+          "sound": -1,
+          "wrong": 0
+        },
+        {
+          "id": "update-sign-at-[0.2, 0.1]",
+          "sound": 1,
+          "wrong": 0
+        }
+      ]
+    },
+    "neighbors": {
+      "student": [
+        "study/q06"
+      ],
+      "solution": [
+        "teacher/explain06",
+        "teacher/answer06"
+      ],
+      "decision": "pass",
+      "evidence": "The ID rule is still required. Four total copies put three points at equal squared distance, with ID 2 first. A fifth copy makes ID 5 nearest. Multiplying a coordinate by four incorrectly changes the earlier decision.",
+      "cases": [
+        {
+          "id": "specified-ID-vs-first-tied-row",
+          "sound": -1,
+          "wrong": 1
+        },
+        {
+          "id": "copies-vs-multiplier-4",
+          "sound": -1,
+          "wrong": 1
+        },
+        {
+          "id": "copies-vs-multiplier-5",
+          "sound": 1,
+          "wrong": 1
+        }
+      ]
+    },
+    "kernel": {
+      "student": [
+        "study/kernel",
+        "study/q08"
+      ],
+      "solution": [
+        "teacher/explain08",
+        "teacher/answer08"
+      ],
+      "decision": "pass",
+      "evidence": "The signed weighted sum of similarities tends to zero for the distant input. The total score approaches the intercept, approximately 0.24498. Dropping the intercept loses this term.",
+      "cases": [
+        {
+          "id": "remote-reading-60",
+          "sound": 0.24497639,
+          "wrong": 0.0
+        }
+      ]
+    },
+    "measurement": {
+      "student": [
+        "study/q12"
+      ],
+      "solution": [
+        "teacher/explain12",
+        "teacher/answer12"
+      ],
+      "decision": "pass",
+      "evidence": "f8 is labelled and has a zero measurement. Its inclusion changes the first cut to 4.5. The other cut is a control and remains 4.",
+      "cases": [
+        {
+          "id": "thresholds-A-and-B",
+          "sound": [
+            4.5,
+            4.0
+          ],
+          "wrong": [
+            4.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    "boundary": {
+      "student": [
+        "study/q12"
+      ],
+      "solution": [
+        "teacher/explain12",
+        "teacher/answer12"
+      ],
+      "decision": "pass",
+      "evidence": "p4 is exactly on both original cuts. Using a strict comparison changes each prediction from negative to positive.",
+      "cases": [
+        {
+          "id": "ordered-predictions-1",
+          "sound": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "wrong": [
+            -1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ordered-predictions-2",
+          "sound": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "wrong": [
+            1,
+            -1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "selection": {
+      "student": [
+        "study/pool",
+        "study/q15"
+      ],
+      "solution": [
+        "teacher/explain15",
+        "teacher/answer15"
+      ],
+      "decision": "pass",
+      "evidence": "Eight candidates tie at 2/4. The first candidate scores 0.25 on the second criterion and the winner scores 0.75. Reversing the same table preserves the full decision.",
+      "cases": [
+        {
+          "id": "chosen-model",
+          "sound": "logistic",
+          "wrong": "majority"
+        }
+      ]
+    },
+    "meaning": {
+      "student": [
+        "study/q05",
+        "study/q10",
+        "study/q14",
+        "study/match"
+      ],
+      "solution": [
+        "teacher/answer05",
+        "teacher/explain10",
+        "teacher/explain14"
+      ],
+      "decision": "pass",
+      "evidence": "The call, nested outputs, label arrival, admissible gallery items and query order are explicit. The delayed-label example now isolates a repair that breaks the evaluation list."
+    },
+    "load": {
+      "student": [
+        "main/q03",
+        "main/q04",
+        "study/q09",
+        "study/q14",
+        "study/q15"
+      ],
+      "solution": [
+        "teacher/explain04",
+        "teacher/explain09",
+        "teacher/explain15",
+        "teacher/notes"
+      ],
+      "decision": "pass",
+      "evidence": "Tables, partial loops and a reusable comparison result leave the central choices open. The estimate includes feedback and retries. Actual pace at Q4, Q14 and Q15 is unknown."
+    },
+    "transfer": {
+      "student": [
+        "study/q15",
+        "study/freeze"
+      ],
+      "solution": [
+        "teacher/explain15",
+        "teacher/answer15"
+      ],
+      "decision": "pass",
+      "evidence": "A new problem requires a feature unaffected by a common shift and a speaker-level split. A future recording from a known speaker instead requires timing information. Alternative valid features are accepted."
+    },
+    "scale": {
+      "student": [
+        "main/q01",
+        "main/scale-principle"
+      ],
+      "solution": [
+        "teacher/explain01"
+      ],
+      "decision": "pass",
+      "evidence": "Uniform rescaling remains a control. With just the first axis rescaled, P wins the tie at three and R becomes closest for factors greater than three.",
+      "cases": [
+        {
+          "id": "both-coordinates-times-0.25",
+          "sound": "P",
+          "wrong": "P"
+        },
+        {
+          "id": "both-coordinates-times-3",
+          "sound": "P",
+          "wrong": "P"
+        },
+        {
+          "id": "both-coordinates-times-10",
+          "sound": "P",
+          "wrong": "P"
+        }
+      ]
+    }
+  }
+}

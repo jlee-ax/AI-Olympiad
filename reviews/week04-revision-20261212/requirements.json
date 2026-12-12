@@ -1,0 +1,63 @@
+{
+  "week": 4,
+  "notebooks": {
+    "main": {
+      "path": "lessons/week04/week04_classification.ipynb",
+      "role": "student"
+    },
+    "study": {
+      "path": "lessons/week04/week04_model_selection.ipynb",
+      "role": "student"
+    },
+    "teacher": {
+      "path": "lessons/week04/week04_teacher.ipynb",
+      "role": "solution"
+    }
+  },
+  "required": {
+    "reason": {
+      "criterion": "Defend a classification when the premise changes. Justify a written choice by giving a counterexample or a necessary and sufficient condition.",
+      "mode": "review"
+    },
+    "learning": {
+      "criterion": "Explain a direction from the loss, including a shared correction where opposed labels alone cannot determine its sign.",
+      "mode": "distinguish"
+    },
+    "neighbors": {
+      "criterion": "Do new work with distance in the second application. Distinguish a stated tie rule from taking the current row order.",
+      "mode": "distinguish"
+    },
+    "kernel": {
+      "criterion": "Connect a similarity calculation to the classifier output and justify the remote-input limit using a nonzero intercept.",
+      "mode": "distinguish"
+    },
+    "measurement": {
+      "criterion": "Catch a faulty zero-value filter on labelled data, not just on a row with unknown label.",
+      "mode": "distinguish"
+    },
+    "boundary": {
+      "criterion": "A prediction exactly on a fitted boundary must be evaluated under the stated inequality.",
+      "mode": "distinguish"
+    },
+    "selection": {
+      "criterion": "Include competing primary-score ties for which taking the first highest-scoring entry is wrong. Justify and test the secondary rule.",
+      "mode": "distinguish"
+    },
+    "meaning": {
+      "criterion": "Specify input, output, timing and direction, with matching calls and solution. Distinguish the query from the item being sought.",
+      "mode": "review"
+    },
+    "load": {
+      "criterion": "Require checkable intermediate work at the longer tasks, including leaf evidence, model comparison and final selection, within the frozen route budget.",
+      "mode": "review"
+    },
+    "transfer": {
+      "criterion": "Require a new choice of validation or representation under a changed specification in the final task, beyond ranking a supplied table.",
+      "mode": "review"
+    },
+    "scale": {
+      "criterion": "Uniform positive rescaling of all physical coordinates preserves the nearest identity absent distance ties.",
+      "mode": "invariant"
+    }
+  }
+}

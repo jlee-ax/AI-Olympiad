@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "unit-specifications-v2",
+  "revision": "unit-specifications-v2-week04-classification",
   "status": "production_specifications_not_completed_lessons",
   "constraints": {
     "weeks": 10,
@@ -44,6 +44,54 @@
     "ARRAY-AXIS": {
       "task": "Predict the output shape of a 2D reduction over each axis.",
       "expected": "Distinguish the removed axis from the retained output dimensions."
+    },
+    "W4-ENTRY-SCOPE-AND-EVIDENCE": {
+      "task": "Read one row of actual and predicted signs.",
+      "expected": "Count each correct sign once."
+    },
+    "W4-ENTRY-KNOWN-LABELS-AND-NEW-GROUPS": {
+      "task": "Distinguish a missing input from an unknown outcome.",
+      "expected": "Retain the missing input with a known label. Omit the unknown target from fitting."
+    },
+    "W4-ENTRY-SAME-VALIDATION-EVIDENCE": {
+      "task": "Identify a permitted sensor feature.",
+      "expected": "Use measurements available at prediction time."
+    },
+    "W4-ENTRY-SCORE-PROBABILITY-ACTION": {
+      "task": "Read a signed linear score.",
+      "expected": "Apply weights to the actual transformed coordinates."
+    },
+    "W4-ENTRY-NEIGHBOR-GEOMETRY-AND-VOTE": {
+      "task": "Compare two squared distances.",
+      "expected": "Sum over feature coordinates within a sample."
+    },
+    "W4-ENTRY-TREE-SPLIT-AND-PATH": {
+      "task": "Count class shares in a node.",
+      "expected": "Divide by the number in that child."
+    },
+    "W4-ENTRY-ENSEMBLE-COMPARISON": {
+      "task": "Read leaf counts as proportions.",
+      "expected": "Use the total count in that leaf."
+    },
+    "W4-ENTRY-MARGIN-AND-KERNEL": {
+      "task": "Compute an inner product.",
+      "expected": "Align coefficients and coordinates."
+    },
+    "W4-ENTRY-FOLDS-AND-INFORMATION-TIME": {
+      "task": "Define the new-device prediction time.",
+      "expected": "The sign is unknown when measurement ends."
+    },
+    "W4-ENTRY-SEARCH-FREEZE-AND-TEST": {
+      "task": "Separate inner and outer comparisons.",
+      "expected": "Use grouped training subsets for tuning."
+    },
+    "W4-ENTRY-MATCHING-AND-OUTPUT-UNIT": {
+      "task": "Map an array position back to the identifier.",
+      "expected": "Index the original ID column."
+    },
+    "W4-ENTRY-PUBLIC-TRANSFER-AND-INDEPENDENT-CHOICE": {
+      "task": "Explain when different rows share an input.",
+      "expected": "A deterministic classifier must agree at equal input."
     }
   },
   "units": [
@@ -284,6 +332,347 @@
       "explanation_checks": [
         "T01",
         "T02",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-scope-and-evidence",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-09"
+      ],
+      "concept_ids": [
+        "scope_and_evidence"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-SCOPE-AND-EVIDENCE"
+      ],
+      "theory": "Relate predictions to errors and to what validation establishes.",
+      "noncoding": "Trace a threshold equality and impurity by hand.",
+      "coding": "Reconcile true and predicted labels by ID.",
+      "assessment": "Compare equal-accuracy predictors with different cost and reject a universal claim.",
+      "oracle_kinds": [
+        "binary_metrics"
+      ],
+      "time_location": "Two selections (3 minutes), explanation (4) and feedback (3) / Set up, fit on available information, compare equal scores and trace an error",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-known-labels-and-new-groups",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-12",
+        "KOAI-22"
+      ],
+      "concept_ids": [
+        "known_labels_and_new_groups"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-KNOWN-LABELS-AND-NEW-GROUPS"
+      ],
+      "theory": "Separate eligibility from ID alignment and scoring.",
+      "noncoding": "Determine feasible channel cuts.",
+      "coding": "Fit on signed labels and return the predictions in the task order.",
+      "assessment": "Select one of two channels under two cost rules. Distinguish a measured zero and a missing label.",
+      "oracle_kinds": [
+        "channel_rule"
+      ],
+      "time_location": "Choose a measurement and test boundary counterexamples",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-same-validation-evidence",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-09",
+        "KOAI-11",
+        "KOAI-12"
+      ],
+      "concept_ids": [
+        "same_validation_evidence"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-SAME-VALIDATION-EVIDENCE"
+      ],
+      "theory": "Explain indistinguishable rows.",
+      "noncoding": "Calculate training ceilings from equal inputs.",
+      "coding": "Add a missing indicator while keeping the model fixed.",
+      "assessment": "Compare on the same C/D rows and trace an error under controlled changes.",
+      "oracle_kinds": [
+        "input_ceiling"
+      ],
+      "time_location": "Derive attainable training bounds, test one change and debrief",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-score-probability-action",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-09"
+      ],
+      "concept_ids": [
+        "score_probability_action"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-SCORE-PROBABILITY-ACTION"
+      ],
+      "theory": "Derive log odds and the loss of a stated class.",
+      "noncoding": "Check loss and equality at the threshold.",
+      "coding": "Calculate each example probability and its sign.",
+      "assessment": "Explain an error cost reversal without changing the fitted coefficients.",
+      "oracle_kinds": [
+        "logistic_loss"
+      ],
+      "time_location": "Log odds, binary loss and decision costs, including one weight update and correction",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-neighbor-geometry-and-vote",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-11"
+      ],
+      "concept_ids": [
+        "neighbor_geometry_and_vote"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-NEIGHBOR-GEOMETRY-AND-VOTE"
+      ],
+      "theory": "Resolve separate cutoff and majority ties.",
+      "noncoding": "Trace a nearest-neighbor reversal after a change of units.",
+      "coding": "Sort by distance then numeric ID, then vote.",
+      "assessment": "Handle a new multi-query input including invalid sizes, a library tie and a repeated feature.",
+      "oracle_kinds": [
+        "distance_vote"
+      ],
+      "time_location": "Find the complete range of coordinate scalings that reverse a vote / Vectorized neighbors, distinct ties and duplicated columns",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-tree-split-and-path",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-12"
+      ],
+      "concept_ids": [
+        "tree_split_and_path"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-TREE-SPLIT-AND-PATH"
+      ],
+      "theory": "Derive weighted impurity from conditional class proportions.",
+      "noncoding": "Calculate two alternatives and a threshold equality.",
+      "coding": "Compute a mask and score the children.",
+      "assessment": "Select a split, defend the weighting and follow the changed fitted path.",
+      "oracle_kinds": [
+        "gini_threshold"
+      ],
+      "time_location": "Gini computations, training errors and a boundary sample",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-ensemble-comparison",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-13"
+      ],
+      "concept_ids": [
+        "ensemble_comparison"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-ENSEMBLE-COMPARISON"
+      ],
+      "theory": "Distinguish independent trees from sequential correction.",
+      "noncoding": "Compute the two aggregated probabilities and hard votes.",
+      "coding": "Fit a common tree control and three ensembles on a shared split.",
+      "assessment": "Trace a changed class and probability. Explain opposite loss slopes for equal class counts.",
+      "oracle_kinds": [
+        "probability_vote"
+      ],
+      "time_location": "Inspect and compare tree families, implement a vote and retry",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-margin-and-kernel",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-14"
+      ],
+      "concept_ids": [
+        "margin_and_kernel"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-MARGIN-AND-KERNEL"
+      ],
+      "theory": "Derive a signed distance and distinguish the margin from a label error.",
+      "noncoding": "Identify support points and evaluate a margin penalty.",
+      "coding": "Fit a scaled SVC and inspect its decision function.",
+      "assessment": "Explain a rescaling and a changed kernel on fresh points. Relate remote similarities to the fitted intercept.",
+      "oracle_kinds": [
+        "linear_margin"
+      ],
+      "time_location": "Linear margin, kernel and support vector classification",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-folds-and-information-time",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-22"
+      ],
+      "concept_ids": [
+        "folds_and_information_time"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-FOLDS-AND-INFORMATION-TIME"
+      ],
+      "theory": "Explain why fitting crosses a boundary when validation contributes to imputation.",
+      "noncoding": "Calculate both training means and compare fold weights.",
+      "coding": "Fit a fresh pipeline in every split.",
+      "assessment": "Fill a different held-out group and change a time-based evaluation population.",
+      "oracle_kinds": [
+        "fold_means"
+      ],
+      "time_location": "Check group and time boundaries, then refit on new folds",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-search-freeze-and-test",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-21",
+        "KOAI-22"
+      ],
+      "concept_ids": [
+        "search_freeze_and_test"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-SEARCH-FREEZE-AND-TEST"
+      ],
+      "theory": "Distinguish an estimator parameter, grid, refit and held-out assessment.",
+      "noncoding": "Count fits and compare mean and pooled scores.",
+      "coding": "Fit the full preprocessing and search pipeline.",
+      "assessment": "Choose on a valid new grid and altered fold scores. Save the final choice before scoring.",
+      "oracle_kinds": [
+        "select_candidate"
+      ],
+      "time_location": "Search, invalid choices and aggregation",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-matching-and-output-unit",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-11"
+      ],
+      "concept_ids": [
+        "matching_and_output_unit"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-MATCHING-AND-OUTPUT-UNIT"
+      ],
+      "theory": "Differentiate class prediction and gallery selection.",
+      "noncoding": "Trace a closer ineligible and an equal-distance candidate.",
+      "coding": "Compare candidate vectors over feature coordinates.",
+      "assessment": "Return IDs after a permutation and a changed eligibility condition.",
+      "oracle_kinds": [
+        "eligible_query"
+      ],
+      "time_location": "Adapt the distance rule to constrained matching",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "W4-public-transfer-and-independent-choice",
+      "week": 4,
+      "syllabus_ids": [
+        "KOAI-09",
+        "KOAI-11"
+      ],
+      "concept_ids": [
+        "public_transfer_and_independent_choice"
+      ],
+      "prerequisite_ids": [
+        "W4-ENTRY-PUBLIC-TRANSFER-AND-INDEPENDENT-CHOICE"
+      ],
+      "theory": "Compare a fixed estimator under information loss and nuisance transformations.",
+      "noncoding": "Identify a collision, count errors and weight costs.",
+      "coding": "Reduce spatial axes while preserving the sample axis.",
+      "assessment": "Design a reflection-invariant representation, justify gallery weights and plan a new-speaker evaluation.",
+      "oracle_kinds": [
+        "cost_comparison"
+      ],
+      "time_location": "Compare two feature representations and defend a choice",
+      "explanation_checks": [
+        "T01",
+        "T02",
+        "T03",
         "T04",
         "T05"
       ]

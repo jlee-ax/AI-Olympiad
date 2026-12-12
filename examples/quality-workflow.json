@@ -23,7 +23,7 @@
       {
         "id": "quality:bundle",
         "revision": "synthetic-v6-week01-main-entry",
-        "sha256": "0501c2c78b08245fcaae976cfde0adf7b939c309f290bf1637900fa2ee7ce09a"
+        "sha256": "99707a0ae9cfc7f0272cd304c65eab75f356c2de2ea295c07171b6a47654ff85"
       },
       {
         "id": "quality:criteria",
@@ -33,7 +33,7 @@
       {
         "id": "quality:evaluator",
         "revision": "quality-v1",
-        "sha256": "16e46effec41e1600a8d55ec91e5002d8b0f46cda5ad25fc55d1f7c5bcf3687b"
+        "sha256": "7d4e20fafb094a0d26548200718c55525bc83a50efee0797ff8ab9892aab2df0"
       }
     ],
     "skills": [
@@ -257,6 +257,26 @@
       ],
       "conclusion": "accepted",
       "reason": "Synthetic structural control for the Week 1 main-branch entry."
+    },
+    {
+      "id": "review:synthetic-week04-build",
+      "context_fingerprint": "8730887dfee1548e5952e7caca0b9ebd685e4e5c2697467e7806663bd4eb10e8",
+      "author_id": "synthetic-author",
+      "reviewer": {
+        "id": "synthetic-reviewer",
+        "model_family": "synthetic-family-b"
+      },
+      "checks": [
+        {
+          "id": "synthetic-reference-integrity",
+          "status": "passed",
+          "evidence_record_ids": [
+            "evidence:synthetic-fixture"
+          ]
+        }
+      ],
+      "conclusion": "accepted",
+      "reason": "Synthetic control for the extended evaluator. This has no authority over a real delivery."
     }
   ],
   "history": []

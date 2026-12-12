@@ -21,7 +21,7 @@
   "policy": {
     "agreed": true,
     "decision_ref": "synthetic decision, not user consent",
-    "agreement_fingerprint": "06aa74b6a1b3b441219d1954d74ef225d6b1698b23f60e30ac7bfe9d44e77ecf",
+    "agreement_fingerprint": "303cf85bbf0cb7647ed584b089852f9f469d0a4dcb609897b37d73cbcecf6150",
     "stop_requested": false,
     "diagnostic_cutoff": null,
     "maximum_required_homework_minutes": 420,
