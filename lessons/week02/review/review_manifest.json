@@ -1,0 +1,3834 @@
+{
+  "schema_version": 1,
+  "title": "Week 2 review questions on preprocessing and model evaluation",
+  "question_count": 15,
+  "kind_counts": {
+    "selected": 5,
+    "written": 5,
+    "code": 5
+  },
+  "protocol": {
+    "prd": "AI Olympiad Week 2 Review Question Bank PRD",
+    "prd_saved_utc": "2026-12-12T01:16:55Z",
+    "requirements_markdown_sha256": "1055ad3531923c9ffb56eec2e5caae24e22bb5993731282362d96f1b044bdefa",
+    "language": "Korean student and teacher notebooks. English author record. Original Korean input literals retained.",
+    "purpose": "Decide what a model can know, test it under the intended conditions and interpret how the decision changes with the evaluation rule.",
+    "assignment": "Five single-answer items with reasons, five written items and five Python functions with interpretation. Count each variation within its parent item. Each area occurs once in each format.",
+    "release": "Give students week02_review.ipynb alone. The teacher notebook, this record and the bundle contain answers.",
+    "review_boundary": "Local file creation and verification only. No edits to the original lessons or to the public repository.",
+    "execution": "Run the notebook in Python 3. Student stubs have pass bodies. The teacher code uses the standard library. Third-party packages support verification only."
+  },
+  "files": {
+    "week02_review.ipynb": {
+      "path": "lessons/week02/review/week02_review.ipynb",
+      "sha256": "39fa7ab6b49e198b9a78f7fd9f54e4edc64831648749056d9b3e912bbac4c34e",
+      "bytes": 30758,
+      "cells": 47,
+      "code_cells": 16,
+      "contains_answers": false
+    },
+    "week02_review_teacher.ipynb": {
+      "path": "lessons/week02/review/week02_review_teacher.ipynb",
+      "sha256": "94ee9bfd6ae2062ec145b102e8117881b8dec5643016a4ec39c7b26ccfce0bcf",
+      "bytes": 62141,
+      "cells": 61,
+      "code_cells": 10,
+      "contains_answers": true
+    }
+  },
+  "coverage": {
+    "validation": {
+      "goal": "Availability, prediction context and validation",
+      "items": [
+        1,
+        6,
+        11
+      ]
+    },
+    "representation": {
+      "goal": "Preserving information and fitting preprocessing rules",
+      "items": [
+        2,
+        7,
+        12
+      ]
+    },
+    "errors": {
+      "goal": "Class-specific errors and unavailable labels",
+      "items": [
+        3,
+        8,
+        13
+      ]
+    },
+    "ranking": {
+      "goal": "Scores, thresholds and ROC curves",
+      "items": [
+        4,
+        9,
+        14
+      ]
+    },
+    "selection": {
+      "goal": "Selecting and evaluating a model",
+      "items": [
+        5,
+        10,
+        15
+      ]
+    }
+  },
+  "baseline": {
+    "repository": "jlee-ax/AI-Olympiad",
+    "branch": "main",
+    "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+    "version_policy": "The plan still links earlier branch copies. Resolve disagreements against the pinned main notebooks. Compare topics in the older contract to the 2027 syllabus.",
+    "lesson_keys": {
+      "W": "lessons/week01/reference/week01_theory_reference.ipynb",
+      "M": "lessons/week02/week02_prediction_evaluation.ipynb",
+      "S": "lessons/week02/week02_temporal_preprocessing.ipynb"
+    },
+    "lesson_cells": {
+      "M:01bda10d": {
+        "cell_type": "code",
+        "source_sha256": "c7fa8ccb49b48c09ca3b801db8a599cc6008a1807c6b0aaf67d33e5f434f9c7b"
+      },
+      "M:0c805316": {
+        "cell_type": "markdown",
+        "source_sha256": "d659279f09982feaf932a2917a74d88c3f9b1044b2f09e5d20fb3d0b8cbe889d"
+      },
+      "M:0e7bf648": {
+        "cell_type": "code",
+        "source_sha256": "8777b2943df8cd25d4774f3938d649be6fa84d4db5e10ab8f73210967252a030"
+      },
+      "M:34ad0b72": {
+        "cell_type": "code",
+        "source_sha256": "dbdc82cc9e2874657a597f18fcbe61b11602c4b3633d05ada66bc9c34db74dcf"
+      },
+      "M:4e3b494b": {
+        "cell_type": "markdown",
+        "source_sha256": "d9c25874b0cdbc2fbd15d72cd2d49b339630aedc2f9397e7e844a00ce261883b"
+      },
+      "M:629f49f8": {
+        "cell_type": "code",
+        "source_sha256": "969a9235c89e39d18407fa74fe300359ee6bec4ef200919cc4d5c008ed4456c8"
+      },
+      "M:63987d25": {
+        "cell_type": "markdown",
+        "source_sha256": "73fe074ce8fd13393bc3fe540f42a5fb533a93fb48ba0b68bb75646886d5df2b"
+      },
+      "M:66895ce1": {
+        "cell_type": "markdown",
+        "source_sha256": "b564dcf1d5da64e8e9656a5ac3313706fcc13134e8ae01143d63dbc8d85eebc1"
+      },
+      "M:767b2e69": {
+        "cell_type": "markdown",
+        "source_sha256": "65f739cf6356af2afbf2c72b3771b45a707d4352316db5a2a5b950b9bd5b307e"
+      },
+      "M:7eadda6c": {
+        "cell_type": "markdown",
+        "source_sha256": "0155b63cdfdfe64a365863845bf1d423d52e76986989466e0d2f260cc1ecdc37"
+      },
+      "M:811dc0d0": {
+        "cell_type": "code",
+        "source_sha256": "cc728c2813568dea01117acef2caf662cb40295a634ea00fc8a9bf7f9a0856c6"
+      },
+      "M:823ff075": {
+        "cell_type": "markdown",
+        "source_sha256": "18fc463692c50073ca4a7aca546265513ec14a84cc54f3d05c81541bc3668aeb"
+      },
+      "M:a99596fe": {
+        "cell_type": "markdown",
+        "source_sha256": "04dd759eadee29301d4f11b53e7bee32f62b4490812bbfa52742ca76ea598542"
+      },
+      "M:dc5957ae": {
+        "cell_type": "markdown",
+        "source_sha256": "12e2288a3c9ffa2193e1840af370084ea9b1764bdcba3d2e37e8431531707d69"
+      },
+      "M:e7ed9434": {
+        "cell_type": "markdown",
+        "source_sha256": "eee9e40ebc5422cb3fc512aa8901302010b3c0f0b48d417a09c69391e09e1a66"
+      },
+      "M:eeb3c838": {
+        "cell_type": "code",
+        "source_sha256": "b4fa6e82c6d9d1fba5a0e036976c30446ef2313f0080a1dd192602c947014a7f"
+      },
+      "M:f3e1201e": {
+        "cell_type": "code",
+        "source_sha256": "89c3c21e8b02a0de98afc37529a964923395b95d0abcc746be572fe00d3ed3a7"
+      },
+      "M:f68e4feb": {
+        "cell_type": "markdown",
+        "source_sha256": "cd12c2c394b25b486bafc97374609715a38c5bbdbc8a222cd5b75ff7dc106ac7"
+      },
+      "S:31911a77": {
+        "cell_type": "code",
+        "source_sha256": "1486933dbad56ff95ab805068741027d256897bf858251be17e8fceb4f2ae473"
+      },
+      "S:54a838a3": {
+        "cell_type": "markdown",
+        "source_sha256": "b94a8cd4decf2b5e5e6f952ab09c1a0401bc7f0b5713f56722cf55ee57ba1375"
+      },
+      "S:5e81e683": {
+        "cell_type": "code",
+        "source_sha256": "2d40fc2d930622cbab863312bef65472016f17bff83740d7e6625605f750c1b7"
+      },
+      "S:7501c91a": {
+        "cell_type": "markdown",
+        "source_sha256": "7dddc2c02fc3d983b6a1f38957f5098429d4bdf9b17b276a730ec6eda9e3afa3"
+      },
+      "S:8387bbaf": {
+        "cell_type": "markdown",
+        "source_sha256": "708d152e1befc85f1e9a19766a0aca4eb061c5a837ecd973ed2b3044c8791108"
+      },
+      "S:9b45db57": {
+        "cell_type": "code",
+        "source_sha256": "903d1db9bdfc2ce89430dcdb5ba50e9107c805492565b10d67c06aa0b69f43ce"
+      },
+      "S:9d29f53a": {
+        "cell_type": "markdown",
+        "source_sha256": "d28f4c8d8b76ca969d03cdcc7fa031fc5e04cbc46cb80ffe6439ca7e6b0fe944"
+      },
+      "S:af3d2268": {
+        "cell_type": "markdown",
+        "source_sha256": "21799fc8ac562272b494bbe8fede93dfdf5ba339cff85a18dcd952120d222721"
+      },
+      "S:e7e69eb4": {
+        "cell_type": "code",
+        "source_sha256": "7ad0ee3feb3bcc0143f9e28df23f6bf931dd5fad90167ba6aae4316217186159"
+      },
+      "S:f3539e90": {
+        "cell_type": "code",
+        "source_sha256": "99193e54f9ae84697786be790b5b7e361c9dd7ad04bfcb575d7b04faaafbacfb"
+      },
+      "S:fe6a294b": {
+        "cell_type": "code",
+        "source_sha256": "4c3d995317eb62dda75e0c429a3c496b142fa11d303afd7b4be9ecdfa2df4046"
+      },
+      "S:w02-known-mode": {
+        "cell_type": "code",
+        "source_sha256": "d62a26051acd48abb3ad047044932f68175438e092c7979432ba4ee8894f7c32"
+      },
+      "W:csv-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "6c120ac7431f72dfb363a19183a3acbbc0dbbd65cf7226fe45add5d01a85b468"
+      },
+      "W:features-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "1d5b51f5970611b9910fe4ce776000be258f67cf6fff7fd4aebd7e0496a62554"
+      },
+      "W:missing-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "7ac3de1aea1c9abeb5240e91da3aaf8553228537f0b065702eacc6128149bd07"
+      },
+      "W:python-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "a744e8a00a0926b52eaed7e6bf5fdef8c6897dad358d13f151e3c46bb895f39c"
+      },
+      "W:report-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "c3d39ded561efd4f738559b101d8123de1dc7576f5e8eff306f348d198a048a8"
+      }
+    },
+    "change_review": "For a changed file check which referenced cells or source passages changed. Revisit linked items and dependent checks. Matching hashes identify bytes. Review the meaning of a change before accepting or discarding work.",
+    "question_source_hash": "SHA-256 of compact UTF-8 JSON of ordered pairs of cell ID and notebook source string as returned by nbformat. File digests also include metadata and outputs.",
+    "inputs": {
+      "lessons/week01/reference/week01_theory_reference.ipynb": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "98b9ae4b915d4440391429fd54e672345e170ad7",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week01/reference/week01_theory_reference.ipynb",
+        "local_blob_match": true
+      },
+      "lessons/week02/week02_prediction_evaluation.ipynb": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "cf110cc6082338ad1c165f0f6cd19c00369d1885",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week02/week02_prediction_evaluation.ipynb",
+        "local_blob_match": true
+      },
+      "lessons/week02/week02_temporal_preprocessing.ipynb": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "00136eac0295478c0f70fb80959ce6cea994b16a",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week02/week02_temporal_preprocessing.ipynb",
+        "local_blob_match": true
+      },
+      "lessons/week02/teacher-notes.md": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "fd93a1a366570c0adb1c69700a629e6a9a719123",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week02/teacher-notes.md",
+        "local_blob_match": true
+      },
+      "lessons/week02/week02_temporal_preprocessing_teacher.md": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "43b9c91299220b312c4e78c7f61c931b837324d1",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week02/week02_temporal_preprocessing_teacher.md",
+        "local_blob_match": true
+      },
+      "curriculum/contract.json": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "d34d181090d16bc5d2dead93c3535eaea1fb0321",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/curriculum/contract.json",
+        "local_blob_match": true
+      },
+      "curriculum/course-harness.json": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "83534aa6e30a715e1a9403f41447f5d6d2b0cb03",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/curriculum/course-harness.json",
+        "local_blob_match": true
+      },
+      "curriculum/student-plan.html": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "eda4ffc65760943a33f0008913c5a1f5e43543f2",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/curriculum/student-plan.html",
+        "local_blob_match": true
+      },
+      "reviews/week02-native-20261127/native-review.json": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "7ed2cc03cef4bba88ce293efdd2368ecb0134647",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/reviews/week02-native-20261127/native-review.json",
+        "local_blob_match": true
+      },
+      "lessons/week02/teacher_validate_week02.py": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "453004cf6c8b4542ca48f34ef96ca320f01d1b38",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week02/teacher_validate_week02.py",
+        "local_blob_match": true
+      },
+      "tools/check_week01_render.py": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "3b57420c95ce852cdfdf07e5afd01c6c164da6f3",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/tools/check_week01_render.py",
+        "local_blob_match": true
+      },
+      "tools/graph_paths.py": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "c68eec239ef9bc76254c57a788040b5156c4a4db",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/tools/graph_paths.py",
+        "local_blob_match": true
+      },
+      "tools/contest_depth.py": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "f96debb455db6356017d3c10cd38a65764785d22",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/tools/contest_depth.py",
+        "local_blob_match": true
+      },
+      "tools/validate.py": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "048014323fd7e0f8f4d9909915bd7a2f8cd61c99",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/tools/validate.py",
+        "local_blob_match": true
+      },
+      "tools/quality.py": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "e609751c2275e88756aebc04feaa32e30c705b42",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/tools/quality.py",
+        "local_blob_match": true
+      },
+      "lessons/week01/review/week01_review.ipynb": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "077a32033cfb7e63fbc35d79330ef214d5001814",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week01/review/week01_review.ipynb"
+      },
+      "lessons/week01/review/review_manifest.json": {
+        "repository": "jlee-ax/AI-Olympiad",
+        "commit": "9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21",
+        "blob": "62081533c8b002443603485d7d60e6e671a970d8",
+        "url": "https://github.com/jlee-ax/AI-Olympiad/blob/9c2619137b4d18eb95b15fe42b29fdbc8f5e9c21/lessons/week01/review/review_manifest.json"
+      },
+      "Individual-Contest/Antique/Antique.ipynb": {
+        "repository": "IOAI-isc/IOAI-2025",
+        "commit": "39558e9a639d170bd92de91958fcdc915f670463",
+        "blob": "fc0929e463a8d5bfc5cd0f80fabdac4b9ef7b770",
+        "url": "https://github.com/IOAI-isc/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Antique/Antique.ipynb"
+      },
+      "Individual-Contest/2_Robot_Chasing/statement.md": {
+        "repository": "IOAI-isc/IOAI-2026",
+        "commit": "d14eb7f88be370ca7a4c1a2d088f4abad3c1e363",
+        "blob": "f45b6bee1620d337eeaded43798df34a8413f2bd",
+        "url": "https://github.com/IOAI-isc/IOAI-2026/blob/d14eb7f88be370ca7a4c1a2d088f4abad3c1e363/Individual-Contest/2_Robot_Chasing/statement.md"
+      }
+    }
+  },
+  "admission": {
+    "entry": "Assume Week 1 Python, tables, row alignment and basic statistics plus the Week 2 main lesson and supplement. Prompts state all task-specific codes, timing policies and scoring rules.",
+    "progression": "The first five items distinguish competing decisions. The next five require reconstruction, counterexamples and constrained choices. The final five require runnable decisions on new inputs plus an explanation.",
+    "delta_from_week_1": "Item 3 uses label eligibility to compare two classifiers. Item 10 asks whether a winner is identifiable from pooled totals. Item 15 uses a validation rule to select a predictor and apply it to new inputs.",
+    "later_topics": "Regression fitting, nearest neighbours, PCA and neural networks are outside this set.",
+    "calibration": "This is a separate review bank. No timing allocation, measured learner difficulty, inferred exam frequency or certified equivalence to a past paper.",
+    "reference_limits": "The 2026 domestic sample is for high-school study. Item 24 was added to the evidence review for encoding and temporal features. The two international problems inform specific decisions. The new items and changed cases are original exercises."
+  },
+  "sources": {
+    "guide": {
+      "id": "guide",
+      "title": "KOAI 2027 participation notice",
+      "url": "https://kitpa.org/koai/2027",
+      "version": "KOAI 2027",
+      "locator": "Middle-school examination and scope",
+      "read_extent": "competition notice",
+      "verification_evidence": "The formats are selected, written and coding. The bank is an instructional sample.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official"
+    },
+    "scope": {
+      "id": "scope",
+      "title": "KOAI and IOAI syllabus",
+      "url": "https://kitpa.org/koai/syllabus",
+      "version": "IOAI 2027 revision",
+      "locator": "Section 1, data science foundations, and Section 2, losses",
+      "read_extent": "theory and practice flags",
+      "verification_evidence": "Evaluation and ROC include theory and practice. Feature and preprocessing work is practical. Mean zero-one loss is the local example.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official"
+    },
+    "release": {
+      "id": "release",
+      "title": "KOAI 2026 public example notice",
+      "url": "https://kitpa.org/files/36",
+      "version": "KOAI 2026",
+      "locator": "Release and level statements",
+      "read_extent": "sample status",
+      "verification_evidence": "High-school study examples. No official worked key is supplied.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official"
+    },
+    "KOAI19": {
+      "id": "KOAI19",
+      "title": "KOAI 2026 public example 19 — Imbalanced binary classification and metric choice",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 6, selected question 19",
+      "read_extent": "question 19 and answer choices",
+      "verification_evidence": "Choice of metrics when the positive class is rare.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 19"
+    },
+    "KOAI22": {
+      "id": "KOAI22",
+      "title": "KOAI 2026 public example 22 — Cross-validation",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 6, selected question 22",
+      "read_extent": "question 22 and answer choices",
+      "verification_evidence": "Fold separation, reuse and time-dependent data.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 22"
+    },
+    "KOAI23": {
+      "id": "KOAI23",
+      "title": "KOAI 2026 public example 23 — ROC and AUC",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 7, selected question 23",
+      "read_extent": "question 23 and answer choices",
+      "verification_evidence": "The ROC axes and interpretation of the area under the curve.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 23"
+    },
+    "KOAI24": {
+      "id": "KOAI24",
+      "title": "KOAI 2026 public example 24 — Feature engineering",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 7, selected question 24",
+      "read_extent": "question 24 and answer choices",
+      "verification_evidence": "Category indicators and statistics over sliding windows.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 24"
+    },
+    "Antique": {
+      "id": "Antique",
+      "title": "Antique Painting Authentication",
+      "url": "https://github.com/IOAI-isc/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Antique/Antique.ipynb",
+      "version": "IOAI 2025 individual contest",
+      "locator": "Statement cell a4c6054c-d42b-4c2b-bb79-deb64d936c24, sections 2–4",
+      "read_extent": "training label dictionary and prediction sets",
+      "verification_evidence": "The source permits learning from unlabeled inputs. Excluding unconfirmed labels from a supervised count and using None are local policies.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "past_problem",
+      "year": 2025,
+      "target": "international individual contest",
+      "problem": "Antique"
+    },
+    "Robot": {
+      "id": "Robot",
+      "title": "Robot Chasing",
+      "url": "https://github.com/IOAI-isc/IOAI-2026/blob/d14eb7f88be370ca7a4c1a2d088f4abad3c1e363/Individual-Contest/2_Robot_Chasing/statement.md",
+      "version": "IOAI 2026 individual contest",
+      "locator": "Task, Dataset, Output, Scoring, lines 8–20 and 81–120",
+      "read_extent": "independent snapshots, group counts, output order and scoring",
+      "verification_evidence": "Six known robots with 600 public records each. Accuracy averaged by robot, scaled to 100. Unequal groups, binary labels and within-factory AUC are classroom adaptations.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "past_problem",
+      "year": 2026,
+      "target": "international individual contest",
+      "problem": "Robot Chasing"
+    }
+  },
+  "technical_references": [
+    {
+      "topic": "Splitting by groups and time",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "items": [
+        1,
+        5,
+        6,
+        11,
+        12
+      ]
+    },
+    {
+      "topic": "Fitting only on training data",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "items": [
+        5,
+        6,
+        12,
+        15
+      ]
+    },
+    {
+      "topic": "Missing value medians",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html",
+      "items": [
+        6,
+        12
+      ]
+    },
+    {
+      "topic": "Population standard deviation",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+      "items": [
+        6
+      ]
+    },
+    {
+      "topic": "Unclipped test values",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html",
+      "items": [
+        12
+      ]
+    },
+    {
+      "topic": "Unseen categories",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html",
+      "items": [
+        2
+      ]
+    },
+    {
+      "topic": "Constant and majority strategies",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html",
+      "items": [
+        3,
+        15
+      ]
+    },
+    {
+      "topic": "Classification measures and confusion matrices",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "items": [
+        3,
+        4,
+        8,
+        13
+      ]
+    },
+    {
+      "topic": "ROC and integer thresholds",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html",
+      "items": [
+        4,
+        9,
+        14
+      ]
+    },
+    {
+      "topic": "AUC from scores",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html",
+      "items": [
+        4,
+        9,
+        14
+      ]
+    },
+    {
+      "topic": "Threshold choice",
+      "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+      "items": [
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "topic": "Lagged and rolling features",
+      "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
+      "items": [
+        7,
+        11
+      ]
+    }
+  ],
+  "items": [
+    {
+      "n": 1,
+      "kind": "selected",
+      "area": "validation",
+      "reasoning": "distinguish",
+      "sources": [
+        "KOAI22",
+        "Robot"
+      ],
+      "prerequisite_cell": "W:csv-idea",
+      "explanation": [
+        "M:767b2e69",
+        "M:823ff075"
+      ],
+      "practice": [
+        "M:0e7bf648"
+      ],
+      "decision": "Separate a change of lighting on known cameras from a change of camera under fixed lighting.",
+      "adaptation": "Keep the original task’s distinction between a known group and a new combination. The two camera experiments are local.",
+      "expected": "Option 3. Hold camera identity fixed in the first comparison and lighting fixed in the second.",
+      "wrong_approach": "Always hold out the whole camera.",
+      "changed_case": "Change both camera and lighting in the second experiment. Option 1 now meets the request.",
+      "cells": {
+        "student": [
+          "w2-01-prompt",
+          "w2-01-answer"
+        ],
+        "teacher": [
+          "w2-01-prompt",
+          "w2-01-key",
+          "w2-01-feedback"
+        ],
+        "feedback": "w2-01-feedback",
+        "worked_answer": "w2-01-key"
+      },
+      "student_source_sha256": "00355c38f2252aa64f6b111749bd7424bc1453df6649dd316a1bf28a7011bc5c",
+      "teacher_source_sha256": "217fc28cd71b7005a6afec70c43827df21fd38856eb7fc449e19d0c233094881",
+      "answer_check": {
+        "method": "Both experiment constraints against each of the four offered pairs.",
+        "observed": [
+          3
+        ],
+        "changed_case": [
+          1
+        ],
+        "status": "checked",
+        "readout": "One-based indices of all valid choices. The changed condition switches the valid index."
+      },
+      "single_answer_index": 3
+    },
+    {
+      "n": 2,
+      "kind": "selected",
+      "area": "representation",
+      "reasoning": "distinguish",
+      "sources": [
+        "KOAI24"
+      ],
+      "prerequisite_cell": "W:features-idea",
+      "explanation": [
+        "S:9d29f53a"
+      ],
+      "practice": [
+        "S:e7e69eb4",
+        "S:31911a77"
+      ],
+      "decision": "Determine whether stored indicator vectors preserve novelty and material identity.",
+      "adaptation": "The official example names one-hot features. The two encoders and loss of a category distinction are a new application.",
+      "expected": "Option 2. Only the full vector separates all known materials from an unseen one. Neither preserves the names of unseen materials.",
+      "wrong_approach": "Read the zero vector as unique evidence of an unknown category even after omitting a column.",
+      "changed_case": "Append a novelty bit. Known paper separates from the two unknowns, which remain indistinguishable.",
+      "cells": {
+        "student": [
+          "w2-02-prompt",
+          "w2-02-answer"
+        ],
+        "teacher": [
+          "w2-02-prompt",
+          "w2-02-key",
+          "w2-02-feedback"
+        ],
+        "feedback": "w2-02-feedback",
+        "worked_answer": "w2-02-key"
+      },
+      "student_source_sha256": "fd31f203e7d3a6046c5c186784318695aab5be09e9b8bd2c9289be8b40706418",
+      "teacher_source_sha256": "0a09bd7255572c224c9e5ccde5c124a3d5bded42a82207a43e4b6b673d324f19",
+      "answer_check": {
+        "method": "OneHotEncoder, projection to two columns, then a novelty flag.",
+        "observed": [
+          2
+        ],
+        "changed_case": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "status": "checked",
+        "readout": "The changed encoding lists paper, plastic and rubber in that order."
+      },
+      "single_answer_index": 2
+    },
+    {
+      "n": 3,
+      "kind": "selected",
+      "area": "errors",
+      "reasoning": "compare",
+      "sources": [
+        "KOAI19",
+        "Antique"
+      ],
+      "prerequisite_cell": "W:missing-idea",
+      "explanation": [
+        "M:dc5957ae",
+        "M:4e3b494b"
+      ],
+      "practice": [
+        "M:34ad0b72",
+        "S:w02-known-mode"
+      ],
+      "decision": "Fit a majority rule only to confirmed training labels, and choose the better baseline separately for accuracy and recall.",
+      "adaptation": "Retain the source label roles. This exercise restricts supervised fitting to known labels and makes both baseline rules explicit.",
+      "expected": "Option 4. Eight eligible files. A wins accuracy, B wins recall.",
+      "wrong_approach": "Learn a majority from validation labels or relabel unverified files as negative.",
+      "changed_case": "Four new negative confirmations flip B. Both reach 90% accuracy and zero recall.",
+      "cells": {
+        "student": [
+          "w2-03-prompt",
+          "w2-03-answer"
+        ],
+        "teacher": [
+          "w2-03-prompt",
+          "w2-03-key",
+          "w2-03-feedback"
+        ],
+        "feedback": "w2-03-feedback",
+        "worked_answer": "w2-03-key"
+      },
+      "student_source_sha256": "792179c43c333dc50799da2a0cd131053ba62d668af6708407bae781a405516d",
+      "teacher_source_sha256": "8616935785bb0a9259e9df62424e1e014b832767b83ca61a2c91bb8ccf36c55e",
+      "answer_check": {
+        "method": "Fit constant and most-frequent classifiers on known labels. Refit after four negatives arrive.",
+        "observed": [
+          [
+            -1,
+            0.9,
+            0.0
+          ],
+          [
+            1,
+            0.1,
+            1.0
+          ]
+        ],
+        "changed_case": [
+          [
+            -1,
+            0.9,
+            0.0
+          ],
+          [
+            -1,
+            0.9,
+            0.0
+          ]
+        ],
+        "status": "checked",
+        "readout": "For A and B respectively, each row gives the prediction, accuracy and positive recall."
+      },
+      "single_answer_index": 4
+    },
+    {
+      "n": 4,
+      "kind": "selected",
+      "area": "ranking",
+      "reasoning": "compare",
+      "sources": [
+        "KOAI23",
+        "KOAI19"
+      ],
+      "prerequisite_cell": "W:report-idea",
+      "explanation": [
+        "M:7eadda6c",
+        "S:8387bbaf"
+      ],
+      "practice": [
+        "M:811dc0d0",
+        "S:5e81e683"
+      ],
+      "decision": "Decide whether rounding preserves both the fixed-threshold decisions and the ranking of positives against negatives.",
+      "adaptation": "A local quantization example changes a strict ordering into a tie. The official sample asks about ROC and AUC properties.",
+      "expected": "Option 1. F1 remains 4/5, AUC drops from 3/4 to 5/8.",
+      "wrong_approach": "Treat an unchanged confusion matrix as proof of identical AUC.",
+      "changed_case": "Keep the scores and raise the threshold to 0.82. F1 becomes 2/3, AUC stays 3/4.",
+      "cells": {
+        "student": [
+          "w2-04-prompt",
+          "w2-04-answer"
+        ],
+        "teacher": [
+          "w2-04-prompt",
+          "w2-04-key",
+          "w2-04-feedback"
+        ],
+        "feedback": "w2-04-feedback",
+        "worked_answer": "w2-04-key"
+      },
+      "student_source_sha256": "08605d22dbe3770494682ddb4a48d0c7fba64255ebb41cefd9e24f859ef1936e",
+      "teacher_source_sha256": "48b4528ad534bc7c11eea9a34fdf66b20adf63ffa110fab8e06382a388f107c7",
+      "answer_check": {
+        "method": "Independent F1 and rank AUC on original, stored and re-thresholded scores.",
+        "observed": [
+          [
+            0.8,
+            0.75
+          ],
+          [
+            0.8,
+            0.625
+          ]
+        ],
+        "changed_case": [
+          0.6666666666666666,
+          0.75
+        ],
+        "status": "checked",
+        "readout": "Each pair gives F1 and ROC–AUC. Compare the original and rounded scores, then a new threshold on the original scores."
+      },
+      "single_answer_index": 1
+    },
+    {
+      "n": 5,
+      "kind": "selected",
+      "area": "selection",
+      "reasoning": "distinguish",
+      "sources": [
+        "Robot",
+        "KOAI22"
+      ],
+      "prerequisite_cell": "W:csv-idea",
+      "explanation": [
+        "M:767b2e69",
+        "S:8387bbaf"
+      ],
+      "practice": [
+        "S:5e81e683"
+      ],
+      "decision": "Identify which evaluation can estimate the performance of the final configuration after a test-informed revision.",
+      "adaptation": "Use development versus held-out roles. The local exercise supplies a change log and a fresh independent set.",
+      "expected": "Option 3. Lock the revised setting, then evaluate with a fresh set.",
+      "wrong_approach": "Treat a reused test set as independent because training images stayed fixed.",
+      "changed_case": "With no post-test revision, the original first test score of 84% applies to the original fixed choice.",
+      "cells": {
+        "student": [
+          "w2-05-prompt",
+          "w2-05-answer"
+        ],
+        "teacher": [
+          "w2-05-prompt",
+          "w2-05-key",
+          "w2-05-feedback"
+        ],
+        "feedback": "w2-05-feedback",
+        "worked_answer": "w2-05-key"
+      },
+      "student_source_sha256": "990ecbb610558566b1e5463f3b7350ea1d8f9ff1cb046f8aa03e07ef401907b1",
+      "teacher_source_sha256": "5acb6fc9f41f3fc543417e4a901e2fb33007114c793ae15cb7c1d0514ca5c5bb",
+      "answer_check": {
+        "method": "Reader-mapped protocol states by configuration and prior use. Removing the setting change retains the initial test.",
+        "observed": [
+          3
+        ],
+        "changed_case": "84% under original configuration",
+        "status": "checked",
+        "readout": "Choice number followed by the estimate when the configuration was never changed after testing."
+      },
+      "single_answer_index": 3
+    },
+    {
+      "n": 6,
+      "kind": "written",
+      "area": "validation",
+      "reasoning": "derive",
+      "sources": [
+        "Antique",
+        "KOAI22"
+      ],
+      "prerequisite_cell": "W:missing-idea",
+      "explanation": [
+        "M:dc5957ae",
+        "M:e7ed9434",
+        "M:0c805316"
+      ],
+      "practice": [
+        "M:0e7bf648",
+        "M:01bda10d"
+      ],
+      "decision": "Combine label availability, group eligibility and train-only standardization.",
+      "adaptation": "Move from unknown labels to a local label-release deadline. Measurement availability and label availability are separate.",
+      "expected": "First three records. Impute 7, fit population SD sqrt(6), transform 19 to 2 sqrt(6). Contamination moves the imputer to 11.",
+      "wrong_approach": "Use the measurement date for label eligibility or allow unlabeled evaluation inputs to influence the fitted statistics.",
+      "changed_case": "Releasing the delayed label at the cutoff changes the imputation value to 15.",
+      "cells": {
+        "student": [
+          "w2-06-prompt",
+          "w2-06-answer"
+        ],
+        "teacher": [
+          "w2-06-prompt",
+          "w2-06-key",
+          "w2-06-feedback"
+        ],
+        "feedback": "w2-06-feedback",
+        "worked_answer": "w2-06-key"
+      },
+      "student_source_sha256": "64e87434846d747b5ee059c39382d3f0c159b9e7b6c9e281ba6fed51a8bf5f67",
+      "teacher_source_sha256": "d224ab1fa22bb7b69f32daedf6a0535702fab611e69113c7901ec3193bb90206",
+      "answer_check": {
+        "method": "Independent train-only SimpleImputer and StandardScaler followed by transform. Compare contaminating value and on-time label.",
+        "observed": [
+          7.0,
+          7.0,
+          2.449489742783178,
+          4.898979485566357,
+          11.0
+        ],
+        "changed_case": 15.0,
+        "status": "checked",
+        "readout": "Imputation value, fitted mean, population standard deviation, transformed test value and contaminated imputation value. The variation only asks for the new imputation value."
+      }
+    },
+    {
+      "n": 7,
+      "kind": "written",
+      "area": "representation",
+      "reasoning": "construct",
+      "sources": [
+        "KOAI24"
+      ],
+      "prerequisite_cell": "W:features-idea",
+      "explanation": [
+        "S:54a838a3"
+      ],
+      "practice": [
+        "S:fe6a294b"
+      ],
+      "decision": "Construct a feature sufficient for a changing rate threshold from irregularly spaced measurements.",
+      "adaptation": "Adapt window features to a timing collision. The original sample does not prescribe a temperature rule.",
+      "expected": "Maximum adjacent rises are 3 and 1.5 degrees per minute. Only A qualifies at 3. Store the maximum rate.",
+      "wrong_approach": "Use a temperature difference without elapsed time, or store one fixed decision.",
+      "changed_case": "Lower the inclusive threshold to 1.5. Both tests now qualify.",
+      "cells": {
+        "student": [
+          "w2-07-prompt",
+          "w2-07-answer"
+        ],
+        "teacher": [
+          "w2-07-prompt",
+          "w2-07-key",
+          "w2-07-feedback"
+        ],
+        "feedback": "w2-07-feedback",
+        "worked_answer": "w2-07-key"
+      },
+      "student_source_sha256": "cf7775cfdc32362e1e01a52e99c4c931bd2192669c836fd8b077ca0ac7240eb0",
+      "teacher_source_sha256": "564cd8fed6988ab8731750dd9186df97317c8dc36f117cb46176265f2abef79f",
+      "answer_check": {
+        "method": "Finite differences divided by actual elapsed times. Replay at a lower inclusive threshold.",
+        "observed": [
+          [
+            3.0,
+            -0.5
+          ],
+          [
+            1.5,
+            -1.0
+          ]
+        ],
+        "changed_case": [
+          true,
+          true
+        ],
+        "status": "checked",
+        "readout": "Rates in degrees per minute for two consecutive intervals, first for A and then B. The variation reports whether each test qualifies."
+      }
+    },
+    {
+      "n": 8,
+      "kind": "written",
+      "area": "errors",
+      "reasoning": "derive",
+      "sources": [
+        "KOAI19"
+      ],
+      "prerequisite_cell": "W:report-idea",
+      "explanation": [
+        "M:63987d25",
+        "M:66895ce1"
+      ],
+      "practice": [
+        "M:eeb3c838",
+        "M:f3e1201e"
+      ],
+      "decision": "Recover both error types from counts and select a filter under two different operating constraints.",
+      "adaptation": "Extend metric selection to an equal-F1 counterexample with unequal losses.",
+      "expected": "Both F1 values equal 8/15. The losses are 0.14 and 0.07. The false-positive limit needs B and the detection target needs A.",
+      "wrong_approach": "Compare only F1 or only accuracy.",
+      "changed_case": "No filter satisfies both constraints simultaneously.",
+      "cells": {
+        "student": [
+          "w2-08-prompt",
+          "w2-08-answer"
+        ],
+        "teacher": [
+          "w2-08-prompt",
+          "w2-08-key",
+          "w2-08-feedback"
+        ],
+        "feedback": "w2-08-feedback",
+        "worked_answer": "w2-08-key"
+      },
+      "student_source_sha256": "14cd4f25c3db38839a333536f0c67a7656736bc6a007c49acce9fa05ff818060",
+      "teacher_source_sha256": "21768ec640d186db706d0cf0f52bb88a7d66b0c10bef412a569cac19eda4ff17",
+      "answer_check": {
+        "method": "Reconstruct 100 labels and decisions per rule. Check confusion matrix, precision, recall, F1, loss and joint feasibility.",
+        "observed": [
+          [
+            78,
+            12,
+            2,
+            8,
+            0.4,
+            0.8,
+            0.5333333333333333,
+            0.14
+          ],
+          [
+            89,
+            1,
+            6,
+            4,
+            0.8,
+            0.4,
+            0.5333333333333333,
+            0.07
+          ]
+        ],
+        "changed_case": "neither satisfies both",
+        "status": "checked",
+        "readout": "Rows for A and B contain TN, FP, FN, TP, precision, recall, F1 and mean zero-one loss."
+      }
+    },
+    {
+      "n": 9,
+      "kind": "written",
+      "area": "ranking",
+      "reasoning": "derive",
+      "sources": [
+        "KOAI23"
+      ],
+      "prerequisite_cell": "W:python-idea",
+      "explanation": [
+        "S:af3d2268",
+        "S:8387bbaf"
+      ],
+      "practice": [
+        "S:5e81e683",
+        "S:9b45db57"
+      ],
+      "decision": "Find every feasible maximizing threshold and explain why one ROC coordinate cannot be achieved.",
+      "adaptation": "The constrained integer search and tied scores are a new operating-point task.",
+      "expected": "81 through 84 yield (1/4, 3/4). A shared score of 80 blocks (1/4, 1).",
+      "wrong_approach": "Split a tie by its true label or report only one feasible threshold.",
+      "changed_case": "Increase just the positive 80 to 82. Thresholds 81 and 82 now attain the target.",
+      "cells": {
+        "student": [
+          "w2-09-prompt",
+          "w2-09-answer"
+        ],
+        "teacher": [
+          "w2-09-prompt",
+          "w2-09-key",
+          "w2-09-feedback"
+        ],
+        "feedback": "w2-09-feedback",
+        "worked_answer": "w2-09-key"
+      },
+      "student_source_sha256": "c4d8a431b486d5f87b93fd0534e413eb24eca9a92727f3f3ba2dbfddd95638ce",
+      "teacher_source_sha256": "b3f7d431548124d4cfb51bf46840fe16e2ac77f0f2003c8f1d50a5faccdeccbb",
+      "answer_check": {
+        "method": "Enumerate all 101 integer thresholds on both score vectors.",
+        "observed": [
+          [
+            81,
+            82,
+            83,
+            84
+          ],
+          0
+        ],
+        "changed_case": [
+          [
+            81,
+            82
+          ],
+          2
+        ],
+        "status": "checked",
+        "readout": "Each result gives all optimal thresholds and the number of integer thresholds that yield the target ROC point."
+      }
+    },
+    {
+      "n": 10,
+      "kind": "written",
+      "area": "selection",
+      "reasoning": "construct",
+      "sources": [
+        "Robot"
+      ],
+      "prerequisite_cell": "W:report-idea",
+      "explanation": [
+        "M:a99596fe",
+        "M:f68e4feb"
+      ],
+      "practice": [
+        "M:629f49f8"
+      ],
+      "decision": "Prove whether totals identify the winner when each robot has equal weight.",
+      "adaptation": "Use two groups with unequal record counts and hide the breakdown. The original public set is balanced.",
+      "expected": "Construct two valid breakdowns with opposite winners. All nine possible breakdowns give six A victories and three B victories.",
+      "wrong_approach": "Select A based solely on eight correct responses versus seven.",
+      "changed_case": "With five observations per robot the aggregates suffice and A wins.",
+      "cells": {
+        "student": [
+          "w2-10-prompt",
+          "w2-10-answer"
+        ],
+        "teacher": [
+          "w2-10-prompt",
+          "w2-10-key",
+          "w2-10-feedback"
+        ],
+        "feedback": "w2-10-feedback",
+        "worked_answer": "w2-10-key"
+      },
+      "student_source_sha256": "488cfa4e6b0bd5795e2e253765dff0d7764eb899ab11fdcf938567dd07b2ec44",
+      "teacher_source_sha256": "3f0fbb38dba4fa11e4676e82f75b61080e5cfad0325af69af36fd882f0307c4b",
+      "answer_check": {
+        "method": "All feasible allocations with 8/2 counts. Check both teacher counterexamples and all balanced cases.",
+        "observed": {
+          "allocations": 9,
+          "A_wins": 6,
+          "B_wins": 3
+        },
+        "changed_case": [
+          0.8,
+          0.7
+        ],
+        "status": "checked",
+        "readout": "Count every valid allocation of correct predictions across the two robots for the two models. With balanced groups, report the scores of A and B."
+      }
+    },
+    {
+      "n": 11,
+      "kind": "code",
+      "area": "validation",
+      "reasoning": "implement",
+      "sources": [
+        "KOAI24",
+        "KOAI22"
+      ],
+      "prerequisite_cell": "W:python-idea",
+      "explanation": [
+        "S:7501c91a",
+        "S:54a838a3"
+      ],
+      "practice": [
+        "S:fe6a294b",
+        "S:f3539e90"
+      ],
+      "decision": "Implement as-of retrieval under two clocks, order available measurements and retain request order.",
+      "adaptation": "Apply the time-window concept to locally defined requests with delayed arrivals. Robot Chasing has no time history.",
+      "expected": "The first two requests yield (11, 8) then (14, 11). One arrival and an excluded current measurement explain the difference.",
+      "wrong_approach": "Sort by arrival, borrow another station’s data or count copied values as new readings.",
+      "changed_case": "Delay the value 14 until hour 7. The second request also yields (11, 8).",
+      "cells": {
+        "student": [
+          "w2-11-prompt",
+          "w2-11-data",
+          "w2-11-starter",
+          "w2-11-run-1",
+          "w2-11-answer"
+        ],
+        "teacher": [
+          "w2-11-prompt",
+          "w2-11-data",
+          "w2-11-method",
+          "w2-11-solution",
+          "w2-11-key",
+          "w2-11-feedback"
+        ],
+        "feedback": "w2-11-feedback",
+        "worked_answer": "w2-11-key",
+        "solution": "w2-11-solution"
+      },
+      "student_source_sha256": "348e80a05cc473a066ea40c8337dc62098bd2a075a395384c127296641e9f798",
+      "teacher_source_sha256": "58431a00fc1405bdad14b827f8b54875f3f89d0bc5bd88d64f79a196a5458ff3",
+      "function_check": "validation.functions.cases.11"
+    },
+    {
+      "n": 12,
+      "kind": "code",
+      "area": "representation",
+      "reasoning": "implement",
+      "sources": [
+        "KOAI22",
+        "KOAI24"
+      ],
+      "prerequisite_cell": "W:missing-idea",
+      "explanation": [
+        "M:e7ed9434",
+        "S:9d29f53a"
+      ],
+      "practice": [
+        "S:e7e69eb4",
+        "S:31911a77"
+      ],
+      "decision": "Implement leave-one-device-out preprocessing and predict which outputs change under a held-out outlier.",
+      "adaptation": "Adapt cross-validation using one entire device per fold. The split and transform procedure are defined in the question.",
+      "expected": "The third group’s 6 stays at 2/3. The first group’s missing value changes from 3/16 to 3/196.",
+      "wrong_approach": "Fit once across all devices, drop only the current row, or clip the scaled test data.",
+      "changed_case": "Changing the first device’s own 2 to 40 leaves that device’s imputed score at 3/16.",
+      "cells": {
+        "student": [
+          "w2-12-prompt",
+          "w2-12-data",
+          "w2-12-starter",
+          "w2-12-run-1",
+          "w2-12-answer"
+        ],
+        "teacher": [
+          "w2-12-prompt",
+          "w2-12-data",
+          "w2-12-method",
+          "w2-12-solution",
+          "w2-12-key",
+          "w2-12-feedback"
+        ],
+        "feedback": "w2-12-feedback",
+        "worked_answer": "w2-12-key",
+        "solution": "w2-12-solution"
+      },
+      "student_source_sha256": "ebccd4b5c47c1e2c294814cd235024e0a60f935f12b61f793ff2eccba88717e3",
+      "teacher_source_sha256": "5bfbf474a26ac88acee3faa8de88d6154141c47b81e0a7e12964cb12d95ae33a",
+      "function_check": "validation.functions.cases.12"
+    },
+    {
+      "n": 13,
+      "kind": "code",
+      "area": "errors",
+      "reasoning": "implement",
+      "sources": [
+        "Antique",
+        "KOAI19"
+      ],
+      "prerequisite_cell": "W:missing-idea",
+      "explanation": [
+        "M:dc5957ae",
+        "M:63987d25",
+        "M:66895ce1"
+      ],
+      "practice": [
+        "M:f3e1201e",
+        "M:34ad0b72"
+      ],
+      "decision": "Evaluate either class with delayed truth while preserving each metric’s distinct undefined case.",
+      "adaptation": "Use None for unverified, zero for a known class. The original Antique code 0 has a different meaning.",
+      "expected": "For target 1 the report changes from (None,0,0) to (1,1/3,1/2). For target 0 it initially equals (3/5,1,3/4).",
+      "wrong_approach": "Use zero as a missing label, count unknown predictions or force all undefined ratios to zero.",
+      "changed_case": "A new confirmed negative gives (0,0,0) for target 1.",
+      "cells": {
+        "student": [
+          "w2-13-prompt",
+          "w2-13-data",
+          "w2-13-starter",
+          "w2-13-run-1",
+          "w2-13-run-2",
+          "w2-13-answer"
+        ],
+        "teacher": [
+          "w2-13-prompt",
+          "w2-13-data",
+          "w2-13-method",
+          "w2-13-solution",
+          "w2-13-key",
+          "w2-13-feedback"
+        ],
+        "feedback": "w2-13-feedback",
+        "worked_answer": "w2-13-key",
+        "solution": "w2-13-solution"
+      },
+      "student_source_sha256": "a20f412c3b89b9c58db245fc4c8a0ed35ec87e162514ec8e43657a64b72b8c7a",
+      "teacher_source_sha256": "8ee6470766c00f91d7323321327e59a974e661af022b7bf765230e00cd055f90",
+      "function_check": "validation.functions.cases.13"
+    },
+    {
+      "n": 14,
+      "kind": "code",
+      "area": "ranking",
+      "reasoning": "integrate",
+      "sources": [
+        "KOAI23",
+        "Robot"
+      ],
+      "prerequisite_cell": "W:report-idea",
+      "explanation": [
+        "M:7eadda6c",
+        "S:8387bbaf",
+        "M:a99596fe"
+      ],
+      "practice": [
+        "M:811dc0d0",
+        "M:629f49f8"
+      ],
+      "decision": "Compute comparable within-factory AUC values and distinguish equal-factory, equal-pair and pooled populations.",
+      "adaptation": "Combine the official ROC topic with the group-weighting idea. Robot Chasing scores accuracy, not AUC.",
+      "expected": "Factory mean 5/8, within-factory pair weighting 3/5, pooled AUC 11/15. Keep the unscorable factory as None.",
+      "wrong_approach": "Pool unrelated score scales, remove valid zeros or treat unavailable AUC as zero.",
+      "changed_case": "An all-negative input keeps all factory names and reports None for every AUC and the mean.",
+      "cells": {
+        "student": [
+          "w2-14-prompt",
+          "w2-14-data",
+          "w2-14-starter",
+          "w2-14-run-1",
+          "w2-14-answer"
+        ],
+        "teacher": [
+          "w2-14-prompt",
+          "w2-14-data",
+          "w2-14-method",
+          "w2-14-solution",
+          "w2-14-key",
+          "w2-14-feedback"
+        ],
+        "feedback": "w2-14-feedback",
+        "worked_answer": "w2-14-key",
+        "solution": "w2-14-solution"
+      },
+      "student_source_sha256": "fe5827b387a0d3126cc34434b5a241b50634f33f02f7669f48a891bf7767775a",
+      "teacher_source_sha256": "116529dcd6d4013cf0d5dcf096a4ecb3dabc69554cb9bc0c9ca9e87ec0a9dd52",
+      "function_check": "validation.functions.cases.14"
+    },
+    {
+      "n": 15,
+      "kind": "code",
+      "area": "selection",
+      "reasoning": "integrate",
+      "sources": [
+        "Robot",
+        "Antique"
+      ],
+      "prerequisite_cell": "W:python-idea",
+      "explanation": [
+        "M:4e3b494b",
+        "M:a99596fe",
+        "M:823ff075"
+      ],
+      "practice": [
+        "S:w02-known-mode",
+        "M:629f49f8"
+      ],
+      "decision": "Learn two rules, select one with equal-room validation, and apply it to unlabeled files in input order.",
+      "adaptation": "Use a local binary recording task with a strict training-derived threshold. Keep the distinct roles of validation, evaluation unit and ordered prediction.",
+      "expected": "B wins 7/10 to 1/2 by room and returns [1,0,0,1]. Equal file weights would select A, 5/7 to 4/7.",
+      "wrong_approach": "Fix the majority class in advance, refit the cutoff on validation labels or compare total correct counts.",
+      "changed_case": "Keep one normal file from the first room and two noisy files from the second. Equal-room tie selects A and all four predictions are 0.",
+      "cells": {
+        "student": [
+          "w2-15-prompt",
+          "w2-15-data",
+          "w2-15-starter",
+          "w2-15-run-1",
+          "w2-15-answer"
+        ],
+        "teacher": [
+          "w2-15-prompt",
+          "w2-15-data",
+          "w2-15-method",
+          "w2-15-solution",
+          "w2-15-key",
+          "w2-15-feedback"
+        ],
+        "feedback": "w2-15-feedback",
+        "worked_answer": "w2-15-key",
+        "solution": "w2-15-solution"
+      },
+      "student_source_sha256": "c39642d83fe2d5b5072e518e18166d771cd66f2c33a40b43b2d3b9ee81a93471",
+      "teacher_source_sha256": "18ee495f3f42ff8328af5ad712ef0ca5e9b2b0ac33933cc9f35b86812c124a4a",
+      "function_check": "validation.functions.cases.15"
+    }
+  ],
+  "review": {
+    "started_utc": "2026-12-12T01:14:37Z",
+    "prd_saved_utc": "2026-12-12T01:16:55Z",
+    "scope": "Create separate review files. No upstream edit, publishing, commit, automation or merge.",
+    "previous_findings": [
+      "Frozen main lesson explicitly uses constant -1. Its older teacher note incorrectly calls the rule a learned majority.",
+      "The plan points to older branch copies. This bank follows the pinned main notebooks.",
+      "In the recorded Week 2 lesson review a first draft passed 20 calculations but omitted an independent AUC decision. Require decisions about ties, unavailable ratios and changes of population."
+    ],
+    "independent_reads": [
+      {
+        "role": "Pilot reader",
+        "source": "pilot.md",
+        "observations": "Solved four items before expansion. Noted answer-frequency cue, binary threshold flag, leading wording, and equality of pooled and equal-group AUC. Rebalanced choices and tightened the counterexamples.",
+        "input_sha256": [
+          "b1c2df08372277e38f055247bf43da729b1c8b1da3dd36d1701420ab2f9fb583"
+        ],
+        "reviewer_type": "AI"
+      },
+      {
+        "role": "First blind solver",
+        "source": "student-v1.ipynb",
+        "observations": "All fifteen answers and alternate robot counterexample. Removing only the comment marker left indentation in all five code examples. Replaced commented calls with executable cells.",
+        "input_sha256": [
+          "b4a79b5190a18ad37413fa8736793eff839d52c4c7e6327a4765cbd1933d7cf8"
+        ],
+        "reviewer_type": "AI"
+      },
+      {
+        "role": "Source and solution reviewer",
+        "source": "student-v2.ipynb, teacher-v2.ipynb",
+        "observations": "Read the two lessons, notes, PRD, domestic examples and both international tasks. Reproduced extreme integer issues in 11 and 12 and found a weak tie case in 15. Updated the numeric domain, marking language, and tie case.",
+        "input_sha256": [
+          "0e63f373bd559f219933d0eb1fc0a1b2187bc78f5dd4099de426a89aac7ab0ef",
+          "fea7a7d7d30e579f9731045faaf7b299f227c1daa21d0d1cb06f465749144f5a"
+        ],
+        "reviewer_type": "AI"
+      },
+      {
+        "role": "Final independent reader",
+        "source": "Final student notebook followed by the teacher notebook",
+        "observations": "Read the student notebook first, returned all fifteen answers, then opened the key and both Week 2 lessons. Confirmed every public answer, all six example results and all fifteen changed cases. No blocking ambiguity reported. The Q10 proof used different valid counts.",
+        "input_sha256": [
+          "39fa7ab6b49e198b9a78f7fd9f54e4edc64831648749056d9b3e912bbac4c34e",
+          "94ee9bfd6ae2062ec145b102e8117881b8dec5643016a4ec39c7b26ccfce0bcf"
+        ],
+        "reviewer_type": "AI",
+        "scope": "Student text first, then worked answers, changed cases and both Week 2 lessons. A different valid counterexample for item 10 was accepted."
+      }
+    ],
+    "separation": "Different agent contexts using the same model family. No student trial, external instructor or cross-family review.",
+    "pilot_diagnostics": {
+      "revision": "pilot-v2",
+      "sha256": "5a8cb96acb5fb2e509a49dc3e91e9a706d7d4b7b2e3e22d99426b5058d55b354",
+      "Q1": [
+        3
+      ],
+      "Q7": [
+        3.0,
+        1.5
+      ],
+      "Q10": [
+        6,
+        3
+      ],
+      "pilot-Q14": [
+        0.75,
+        0.75,
+        null,
+        0.75,
+        0.75
+      ],
+      "pilot-v2-Q14": [
+        0.75,
+        0.5,
+        null,
+        0.625,
+        0.7333333333333333
+      ],
+      "auc_vector_order": [
+        "first group",
+        "second group",
+        "unscorable group",
+        "mean of defined group AUCs",
+        "pooled AUC"
+      ],
+      "lesson": "The first pilot gave identical pooled and group scores. Revised values make the two calculations distinguishable."
+    },
+    "revisions": [
+      {
+        "stage": "pilot",
+        "items": [
+          1,
+          7,
+          10,
+          14
+        ],
+        "change": "Use different answer patterns, require a reusable rate, remove leading wording and make incorrect pooling observable."
+      },
+      {
+        "stage": "v1",
+        "change": "Replace commented sample calls that could leave unexpected indentation. Make all six calls executable with no output until the student supplies an implementation."
+      },
+      {
+        "stage": "v2",
+        "change": "Limit integer magnitudes for items 11 and 12 after testing unbounded inputs. Clarify the treatment of unavailable values. Use unequal group counts in the tie case of item 15."
+      },
+      {
+        "stage": "v3",
+        "change": "Repair Markdown emphasis, clarify the time boundary and make the use of scores explicit. Rerun the checks on both final notebooks."
+      },
+      {
+        "stage": "v4",
+        "change": "Freeze the following two files for verification and independent reading.",
+        "student_sha256": "39fa7ab6b49e198b9a78f7fd9f54e4edc64831648749056d9b3e912bbac4c34e",
+        "teacher_sha256": "94ee9bfd6ae2062ec145b102e8117881b8dec5643016a4ec39c7b26ccfce0bcf"
+      }
+    ]
+  },
+  "validation": {
+    "notebooks": {
+      "transport": "ipykernel InProcessKernelManager via Week 2 repository helper in a fresh Python process per notebook",
+      "student_sha256": "39fa7ab6b49e198b9a78f7fd9f54e4edc64831648749056d9b3e912bbac4c34e",
+      "teacher_sha256": "94ee9bfd6ae2062ec145b102e8117881b8dec5643016a4ec39c7b26ccfce0bcf",
+      "kernels": {
+        "student": {
+          "executed_code_cells": 16,
+          "output_cells": 0,
+          "exceptions": 0
+        },
+        "teacher": {
+          "executed_code_cells": 10,
+          "output_cells": 5,
+          "exceptions": 0
+        },
+        "student_with_reference_functions": {
+          "executed_code_cells": 16,
+          "output_cells": 6,
+          "exceptions": 0
+        }
+      },
+      "rendered": {
+        "student": {
+          "headings": 15,
+          "tables": 12,
+          "code_and_output_blocks": 16
+        },
+        "teacher": {
+          "headings": 15,
+          "tables": 25,
+          "code_and_output_blocks": 15
+        }
+      },
+      "jupyter": {
+        "nbformat": "5.11.1",
+        "nbclient": "0.11.0",
+        "nbconvert": "7.17.2",
+        "ipykernel": "7.4.0",
+        "python": "3.12.16"
+      },
+      "shared_prompts": 15,
+      "shared_sample_blocks": 5,
+      "exact_student_teacher_output_matches": 6
+    },
+    "noncoding": "See each item from 1–10 for the calculation or comparison. Protocol judgments depend on a reader mapping the wording to the conditions. Numeric checks are recorded separately.",
+    "functions": {
+      "sample_seed": 20261212,
+      "comparisons": 1191,
+      "rejected": 25,
+      "cases": {
+        "11": {
+          "total": 135,
+          "targeted": 7,
+          "seeded_random": 128,
+          "exhaustive": 0,
+          "case_log_sha256": "2aac85262d62edfec2d858d1993605b94ea967751a8f0424e40cecb7448166d4",
+          "function_sha256": "48827365e19c930db21af57678869f45336a72108010d399e0f64670698129aa",
+          "targeted_cases": [
+            "public",
+            "feedback",
+            "permuted",
+            "equal scores counted, missing skipped",
+            "same-time arrival but different observation",
+            "single missing only",
+            "boundaries of length and magnitude"
+          ],
+          "rejected_shortcuts": [
+            {
+              "fault": "include the predicted time",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  80,
+                  35.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  8,
+                  null
+                ]
+              ]
+            },
+            {
+              "fault": "ignore arrival time",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                [
+                  14,
+                  11.0
+                ],
+                [
+                  14,
+                  11.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  5,
+                  null
+                ]
+              ]
+            },
+            {
+              "fault": "exclude exactly on-time values",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "fault": "pool stations",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                [
+                  50,
+                  23.0
+                ],
+                [
+                  14,
+                  25.0
+                ],
+                [
+                  50,
+                  23.0
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "fault": "sort by arrival",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                [
+                  5,
+                  8.0
+                ],
+                [
+                  14,
+                  10.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "fault": "count missing observations as zero",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                [
+                  0,
+                  6.333333333333333
+                ],
+                [
+                  0,
+                  8.333333333333334
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            }
+          ],
+          "reference_check": "Filter readings by station and both time conditions. Independently index by measurement time and average the newest three valid records.",
+          "function": "history_features",
+          "replay_examples": [
+            {
+              "case_index": 0,
+              "case": "public",
+              "arguments": [
+                [
+                  [
+                    "K",
+                    4,
+                    6,
+                    14
+                  ],
+                  [
+                    "K",
+                    2,
+                    2,
+                    8
+                  ],
+                  [
+                    "L",
+                    3,
+                    3,
+                    50
+                  ],
+                  [
+                    "K",
+                    1,
+                    4,
+                    5
+                  ],
+                  [
+                    "K",
+                    5,
+                    5,
+                    null
+                  ],
+                  [
+                    "K",
+                    3,
+                    3,
+                    11
+                  ],
+                  [
+                    "K",
+                    6,
+                    6,
+                    80
+                  ]
+                ],
+                [
+                  [
+                    "K",
+                    6,
+                    5
+                  ],
+                  [
+                    "K",
+                    6,
+                    6
+                  ],
+                  [
+                    "L",
+                    4,
+                    3
+                  ],
+                  [
+                    "K",
+                    2,
+                    2
+                  ]
+                ]
+              ],
+              "expected": [
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  14,
+                  11.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "observed": [
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  14,
+                  11.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "case_index": 1,
+              "case": "feedback",
+              "arguments": [
+                [
+                  [
+                    "K",
+                    4,
+                    7,
+                    14
+                  ],
+                  [
+                    "K",
+                    2,
+                    2,
+                    8
+                  ],
+                  [
+                    "L",
+                    3,
+                    3,
+                    50
+                  ],
+                  [
+                    "K",
+                    1,
+                    4,
+                    5
+                  ],
+                  [
+                    "K",
+                    5,
+                    5,
+                    null
+                  ],
+                  [
+                    "K",
+                    3,
+                    3,
+                    11
+                  ],
+                  [
+                    "K",
+                    6,
+                    6,
+                    80
+                  ]
+                ],
+                [
+                  [
+                    "K",
+                    6,
+                    5
+                  ],
+                  [
+                    "K",
+                    6,
+                    6
+                  ],
+                  [
+                    "L",
+                    4,
+                    3
+                  ],
+                  [
+                    "K",
+                    2,
+                    2
+                  ]
+                ]
+              ],
+              "expected": [
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "observed": [
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "case_index": 2,
+              "case": "permuted",
+              "arguments": [
+                [
+                  [
+                    "K",
+                    6,
+                    6,
+                    80
+                  ],
+                  [
+                    "K",
+                    3,
+                    3,
+                    11
+                  ],
+                  [
+                    "K",
+                    5,
+                    5,
+                    null
+                  ],
+                  [
+                    "K",
+                    1,
+                    4,
+                    5
+                  ],
+                  [
+                    "L",
+                    3,
+                    3,
+                    50
+                  ],
+                  [
+                    "K",
+                    2,
+                    2,
+                    8
+                  ],
+                  [
+                    "K",
+                    4,
+                    6,
+                    14
+                  ]
+                ],
+                [
+                  [
+                    "K",
+                    2,
+                    2
+                  ],
+                  [
+                    "L",
+                    4,
+                    3
+                  ],
+                  [
+                    "K",
+                    6,
+                    6
+                  ],
+                  [
+                    "K",
+                    6,
+                    5
+                  ],
+                  [
+                    "L",
+                    4,
+                    3
+                  ]
+                ]
+              ],
+              "expected": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  14,
+                  11.0
+                ],
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  50,
+                  null
+                ]
+              ],
+              "observed": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  50,
+                  null
+                ],
+                [
+                  14,
+                  11.0
+                ],
+                [
+                  11,
+                  8.0
+                ],
+                [
+                  50,
+                  null
+                ]
+              ]
+            },
+            {
+              "case_index": 3,
+              "case": "equal scores counted, missing skipped",
+              "arguments": [
+                [
+                  [
+                    "Y",
+                    1,
+                    1,
+                    0
+                  ],
+                  [
+                    "Y",
+                    2,
+                    4,
+                    0
+                  ],
+                  [
+                    "Y",
+                    3,
+                    3,
+                    null
+                  ],
+                  [
+                    "Y",
+                    4,
+                    4,
+                    10
+                  ],
+                  [
+                    "Y",
+                    5,
+                    5,
+                    90
+                  ]
+                ],
+                [
+                  [
+                    "Y",
+                    5,
+                    5
+                  ]
+                ]
+              ],
+              "expected": [
+                [
+                  10,
+                  3.3333333333333335
+                ]
+              ],
+              "observed": [
+                [
+                  10,
+                  3.3333333333333335
+                ]
+              ]
+            },
+            {
+              "case_index": 4,
+              "case": "same-time arrival but different observation",
+              "arguments": [
+                [
+                  [
+                    "C",
+                    0,
+                    2,
+                    1000000
+                  ],
+                  [
+                    "C",
+                    1,
+                    1,
+                    -1000000
+                  ],
+                  [
+                    "D",
+                    1,
+                    1,
+                    48
+                  ],
+                  [
+                    "C",
+                    2,
+                    2,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    "C",
+                    2,
+                    2
+                  ],
+                  [
+                    "C",
+                    3,
+                    2
+                  ],
+                  [
+                    "D",
+                    1,
+                    1
+                  ],
+                  [
+                    "unknown",
+                    6,
+                    5
+                  ]
+                ]
+              ],
+              "expected": [
+                [
+                  -1000000,
+                  null
+                ],
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "observed": [
+                [
+                  -1000000,
+                  null
+                ],
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ]
+            },
+            {
+              "case_index": 5,
+              "case": "single missing only",
+              "arguments": [
+                [
+                  [
+                    "Q",
+                    1,
+                    1,
+                    null
+                  ]
+                ],
+                [
+                  [
+                    "Q",
+                    3,
+                    2
+                  ]
+                ]
+              ],
+              "expected": [
+                [
+                  null,
+                  null
+                ]
+              ],
+              "observed": [
+                [
+                  null,
+                  null
+                ]
+              ]
+            }
+          ]
+        },
+        "12": {
+          "total": 135,
+          "targeted": 7,
+          "seeded_random": 128,
+          "exhaustive": 0,
+          "case_log_sha256": "ba8e85955477bf7fc19d2fcf6198c5870bc2546481497e0599c6345b56d1e06d",
+          "function_sha256": "1215d41e1bc2c11a5dd32098b113168b38cf84f19833db2047efda39eefc0ed9",
+          "targeted_cases": [
+            "public",
+            "changed held value 20 to 200",
+            "feedback",
+            "even median, near upper bound",
+            "missing group and outside range",
+            "reverse input",
+            "200 interleaved records"
+          ],
+          "rejected_shortcuts": [
+            {
+              "fault": "learn from validation inputs",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                0.0,
+                0.1111111111111111,
+                0.2222222222222222,
+                0.2222222222222222,
+                0.3333333333333333,
+                1.0
+              ]
+            },
+            {
+              "fault": "choose the upper median",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                -0.125,
+                0.1111111111111111,
+                0.6666666666666666,
+                0.25,
+                0.3333333333333333,
+                3.0
+              ]
+            },
+            {
+              "fault": "clip every transformed value",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                0,
+                0.1111111111111111,
+                0.6666666666666666,
+                0.1875,
+                0.3333333333333333,
+                1
+              ]
+            },
+            {
+              "fault": "use the mean instead of the median",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                -0.125,
+                0.1111111111111111,
+                0.6666666666666666,
+                0.34375,
+                0.3333333333333333,
+                3.0
+              ]
+            }
+          ],
+          "reference_check": "Use scikit-learn LeaveOneGroupOut, SimpleImputer with the median and MinMaxScaler with clipping disabled.",
+          "function": "scale_by_device",
+          "replay_examples": [
+            {
+              "case_index": 0,
+              "case": "public",
+              "arguments": [
+                [
+                  [
+                    "가",
+                    2
+                  ],
+                  [
+                    "나",
+                    4
+                  ],
+                  [
+                    "다",
+                    6
+                  ],
+                  [
+                    "가",
+                    null
+                  ],
+                  [
+                    "나",
+                    8
+                  ],
+                  [
+                    "다",
+                    20
+                  ]
+                ]
+              ],
+              "expected": [
+                -0.125,
+                0.1111111111111111,
+                0.6666666666666667,
+                0.1875,
+                0.3333333333333333,
+                2.9999999999999996
+              ],
+              "observed": [
+                -0.125,
+                0.1111111111111111,
+                0.6666666666666666,
+                0.1875,
+                0.3333333333333333,
+                3.0
+              ]
+            },
+            {
+              "case_index": 1,
+              "case": "changed held value 20 to 200",
+              "arguments": [
+                [
+                  [
+                    "가",
+                    2
+                  ],
+                  [
+                    "나",
+                    4
+                  ],
+                  [
+                    "다",
+                    6
+                  ],
+                  [
+                    "가",
+                    null
+                  ],
+                  [
+                    "나",
+                    8
+                  ],
+                  [
+                    "다",
+                    200
+                  ]
+                ]
+              ],
+              "expected": [
+                -0.01020408163265306,
+                0.010101010101010102,
+                0.6666666666666667,
+                0.015306122448979591,
+                0.030303030303030304,
+                32.99999999999999
+              ],
+              "observed": [
+                -0.01020408163265306,
+                0.010101010101010102,
+                0.6666666666666666,
+                0.015306122448979591,
+                0.030303030303030304,
+                33.0
+              ]
+            },
+            {
+              "case_index": 2,
+              "case": "feedback",
+              "arguments": [
+                [
+                  [
+                    "가",
+                    40
+                  ],
+                  [
+                    "나",
+                    4
+                  ],
+                  [
+                    "다",
+                    6
+                  ],
+                  [
+                    "가",
+                    null
+                  ],
+                  [
+                    "나",
+                    8
+                  ],
+                  [
+                    "다",
+                    20
+                  ]
+                ]
+              ],
+              "expected": [
+                2.25,
+                -0.05882352941176469,
+                0.05555555555555555,
+                0.1875,
+                0.05882352941176472,
+                0.4444444444444445
+              ],
+              "observed": [
+                2.25,
+                -0.058823529411764705,
+                0.05555555555555555,
+                0.1875,
+                0.058823529411764705,
+                0.4444444444444444
+              ]
+            },
+            {
+              "case_index": 3,
+              "case": "even median, near upper bound",
+              "arguments": [
+                [
+                  [
+                    "A",
+                    0
+                  ],
+                  [
+                    "A",
+                    1
+                  ],
+                  [
+                    "A",
+                    null
+                  ],
+                  [
+                    "B",
+                    999999
+                  ],
+                  [
+                    "B",
+                    1000000
+                  ]
+                ]
+              ],
+              "expected": [
+                -999999.0,
+                -999998.0,
+                0.5,
+                999999.0,
+                1000000.0
+              ],
+              "observed": [
+                -999999.0,
+                -999998.0,
+                0.5,
+                999999.0,
+                1000000.0
+              ]
+            },
+            {
+              "case_index": 4,
+              "case": "missing group and outside range",
+              "arguments": [
+                [
+                  [
+                    "a",
+                    null
+                  ],
+                  [
+                    "b",
+                    -1000000
+                  ],
+                  [
+                    "c",
+                    1000000
+                  ],
+                  [
+                    "c",
+                    0
+                  ],
+                  [
+                    "b",
+                    -1
+                  ],
+                  [
+                    "a",
+                    null
+                  ]
+                ]
+              ],
+              "expected": [
+                0.49999975,
+                -1.0,
+                2.000002000002,
+                1.000001000001,
+                -1e-06,
+                0.49999975
+              ],
+              "observed": [
+                0.49999975,
+                -1.0,
+                2.000002000002,
+                1.000001000001,
+                -1e-06,
+                0.49999975
+              ]
+            },
+            {
+              "case_index": 5,
+              "case": "reverse input",
+              "arguments": [
+                [
+                  [
+                    "다",
+                    20
+                  ],
+                  [
+                    "나",
+                    8
+                  ],
+                  [
+                    "가",
+                    null
+                  ],
+                  [
+                    "다",
+                    6
+                  ],
+                  [
+                    "나",
+                    4
+                  ],
+                  [
+                    "가",
+                    2
+                  ]
+                ]
+              ],
+              "expected": [
+                2.9999999999999996,
+                0.3333333333333333,
+                0.1875,
+                0.6666666666666667,
+                0.1111111111111111,
+                -0.125
+              ],
+              "observed": [
+                3.0,
+                0.3333333333333333,
+                0.1875,
+                0.6666666666666666,
+                0.1111111111111111,
+                -0.125
+              ]
+            }
+          ]
+        },
+        "13": {
+          "total": 652,
+          "targeted": 8,
+          "seeded_random": 128,
+          "exhaustive": 516,
+          "case_log_sha256": "56163ff68d4a3a4e324ffdcb4129ecdf9382d414d4f5a926c4f95245022cac4b",
+          "function_sha256": "2e0d629597fd7e73d9abf99619c0f416086bf51114fbba04c2a1ff701f360561",
+          "targeted_cases": [
+            "public target 1",
+            "public target 0",
+            "fourth confirmed positive",
+            "feedback",
+            "no known labels",
+            "target absent and predicted once",
+            "target absent and never predicted",
+            "500 products"
+          ],
+          "rejected_shortcuts": [
+            {
+              "fault": "count an unverified prediction",
+              "first_witness": "public target 1",
+              "case_index": 0,
+              "changed_result": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "fault": "always evaluate class one",
+              "first_witness": "public target 0",
+              "case_index": 1,
+              "changed_result": [
+                null,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "fault": "undefined precision as zero",
+              "first_witness": "public target 1",
+              "case_index": 0,
+              "changed_result": [
+                0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "fault": "undefined recall as zero",
+              "first_witness": "no known labels",
+              "case_index": 4,
+              "changed_result": [
+                null,
+                0,
+                null
+              ]
+            },
+            {
+              "fault": "return undefined F1 when precision is unavailable",
+              "first_witness": "public target 1",
+              "case_index": 0,
+              "changed_result": [
+                null,
+                0.0,
+                null
+              ]
+            }
+          ],
+          "reference_check": "Use intersections of sets of indices of known positives and predicted positives. Enumerate every length from one through three for both targets.",
+          "function": "class_report",
+          "replay_examples": [
+            {
+              "case_index": 0,
+              "case": "public target 1",
+              "arguments": [
+                [
+                  0,
+                  1,
+                  0,
+                  null,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                1
+              ],
+              "expected": [
+                null,
+                0.0,
+                0.0
+              ],
+              "observed": [
+                null,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "case_index": 1,
+              "case": "public target 0",
+              "arguments": [
+                [
+                  0,
+                  1,
+                  0,
+                  null,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                0
+              ],
+              "expected": [
+                0.6,
+                1.0,
+                0.75
+              ],
+              "observed": [
+                0.6,
+                1.0,
+                0.75
+              ]
+            },
+            {
+              "case_index": 2,
+              "case": "fourth confirmed positive",
+              "arguments": [
+                [
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                1
+              ],
+              "expected": [
+                1.0,
+                0.3333333333333333,
+                0.5
+              ],
+              "observed": [
+                1.0,
+                0.3333333333333333,
+                0.5
+              ]
+            },
+            {
+              "case_index": 3,
+              "case": "feedback",
+              "arguments": [
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                1
+              ],
+              "expected": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "observed": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "case_index": 4,
+              "case": "no known labels",
+              "arguments": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  1,
+                  0
+                ],
+                1
+              ],
+              "expected": [
+                null,
+                null,
+                null
+              ],
+              "observed": [
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "case_index": 5,
+              "case": "target absent and predicted once",
+              "arguments": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                1
+              ],
+              "expected": [
+                0.0,
+                null,
+                0.0
+              ],
+              "observed": [
+                0.0,
+                null,
+                0.0
+              ]
+            },
+            {
+              "case_index": 6,
+              "case": "target absent and never predicted",
+              "arguments": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                1
+              ],
+              "expected": [
+                null,
+                null,
+                null
+              ],
+              "observed": [
+                null,
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        "14": {
+          "total": 135,
+          "targeted": 7,
+          "seeded_random": 128,
+          "exhaustive": 0,
+          "case_log_sha256": "bbe6ec48f3247aec02b43426ee505708117f8fd30d542a5899948a1beb0495b2",
+          "function_sha256": "fb91c5cd10f42aeb5a27f59d3f80955c6a127e6a7b674124609bfcfb6c9f6226",
+          "targeted_cases": [
+            "public",
+            "feedback",
+            "only positives",
+            "defined zero retained",
+            "all scores tied",
+            "changed factory offsets",
+            "200 equal scores"
+          ],
+          "rejected_shortcuts": [
+            {
+              "fault": "ignore ties",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                {
+                  "동부": 0.5,
+                  "북부": null,
+                  "서부": 0.3333333333333333
+                },
+                0.41666666666666663
+              ]
+            },
+            {
+              "fault": "score a one-class factory as zero",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                {
+                  "동부": 0.75,
+                  "북부": 0,
+                  "서부": 0.5
+                },
+                0.625
+              ]
+            },
+            {
+              "fault": "weight by pair count",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                {
+                  "동부": 0.75,
+                  "북부": null,
+                  "서부": 0.5
+                },
+                0.6
+              ]
+            },
+            {
+              "fault": "drop a valid zero AUC",
+              "first_witness": "defined zero retained",
+              "case_index": 3,
+              "changed_result": [
+                {
+                  "a": 0.0,
+                  "b": 1.0
+                },
+                1.0
+              ]
+            }
+          ],
+          "reference_check": "Use scikit-learn roc_auc_score separately for each eligible factory. Check the pooled AUC independently.",
+          "function": "factory_auc",
+          "replay_examples": [
+            {
+              "case_index": 0,
+              "case": "public",
+              "arguments": [
+                [
+                  [
+                    "동부",
+                    1,
+                    92
+                  ],
+                  [
+                    "서부",
+                    0,
+                    10
+                  ],
+                  [
+                    "북부",
+                    0,
+                    50
+                  ],
+                  [
+                    "동부",
+                    0,
+                    90
+                  ],
+                  [
+                    "서부",
+                    1,
+                    10
+                  ],
+                  [
+                    "동부",
+                    1,
+                    90
+                  ],
+                  [
+                    "서부",
+                    0,
+                    6
+                  ],
+                  [
+                    "서부",
+                    0,
+                    20
+                  ]
+                ]
+              ],
+              "expected": [
+                {
+                  "동부": 0.75,
+                  "서부": 0.5,
+                  "북부": null
+                },
+                0.625
+              ],
+              "observed": [
+                {
+                  "동부": 0.75,
+                  "북부": null,
+                  "서부": 0.5
+                },
+                0.625
+              ]
+            },
+            {
+              "case_index": 1,
+              "case": "feedback",
+              "arguments": [
+                [
+                  [
+                    "동부",
+                    0,
+                    92
+                  ],
+                  [
+                    "서부",
+                    0,
+                    10
+                  ],
+                  [
+                    "북부",
+                    0,
+                    50
+                  ],
+                  [
+                    "동부",
+                    0,
+                    90
+                  ],
+                  [
+                    "서부",
+                    0,
+                    10
+                  ],
+                  [
+                    "동부",
+                    0,
+                    90
+                  ],
+                  [
+                    "서부",
+                    0,
+                    6
+                  ],
+                  [
+                    "서부",
+                    0,
+                    20
+                  ]
+                ]
+              ],
+              "expected": [
+                {
+                  "동부": null,
+                  "서부": null,
+                  "북부": null
+                },
+                null
+              ],
+              "observed": [
+                {
+                  "동부": null,
+                  "북부": null,
+                  "서부": null
+                },
+                null
+              ]
+            },
+            {
+              "case_index": 2,
+              "case": "only positives",
+              "arguments": [
+                [
+                  [
+                    "W",
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              "expected": [
+                {
+                  "W": null
+                },
+                null
+              ],
+              "observed": [
+                {
+                  "W": null
+                },
+                null
+              ]
+            },
+            {
+              "case_index": 3,
+              "case": "defined zero retained",
+              "arguments": [
+                [
+                  [
+                    "a",
+                    1,
+                    0
+                  ],
+                  [
+                    "a",
+                    0,
+                    1
+                  ],
+                  [
+                    "b",
+                    1,
+                    2
+                  ],
+                  [
+                    "b",
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              "expected": [
+                {
+                  "a": 0.0,
+                  "b": 1.0
+                },
+                0.5
+              ],
+              "observed": [
+                {
+                  "a": 0.0,
+                  "b": 1.0
+                },
+                0.5
+              ]
+            },
+            {
+              "case_index": 4,
+              "case": "all scores tied",
+              "arguments": [
+                [
+                  [
+                    "Z",
+                    1,
+                    -9
+                  ],
+                  [
+                    "Z",
+                    0,
+                    -9
+                  ],
+                  [
+                    "Z",
+                    0,
+                    -9
+                  ],
+                  [
+                    "Z",
+                    1,
+                    -9
+                  ]
+                ]
+              ],
+              "expected": [
+                {
+                  "Z": 0.5
+                },
+                0.5
+              ],
+              "observed": [
+                {
+                  "Z": 0.5
+                },
+                0.5
+              ]
+            },
+            {
+              "case_index": 5,
+              "case": "changed factory offsets",
+              "arguments": [
+                [
+                  [
+                    "동부",
+                    1,
+                    82
+                  ],
+                  [
+                    "서부",
+                    0,
+                    1010
+                  ],
+                  [
+                    "북부",
+                    0,
+                    40
+                  ],
+                  [
+                    "동부",
+                    0,
+                    80
+                  ],
+                  [
+                    "서부",
+                    1,
+                    1010
+                  ],
+                  [
+                    "동부",
+                    1,
+                    80
+                  ],
+                  [
+                    "서부",
+                    0,
+                    1006
+                  ],
+                  [
+                    "서부",
+                    0,
+                    1020
+                  ]
+                ]
+              ],
+              "expected": [
+                {
+                  "동부": 0.75,
+                  "서부": 0.5,
+                  "북부": null
+                },
+                0.625
+              ],
+              "observed": [
+                {
+                  "동부": 0.75,
+                  "북부": null,
+                  "서부": 0.5
+                },
+                0.625
+              ]
+            }
+          ]
+        },
+        "15": {
+          "total": 134,
+          "targeted": 6,
+          "seeded_random": 128,
+          "exhaustive": 0,
+          "case_log_sha256": "a1b5d3f2c092c491b168fb3ce65679801a80a2fd68872eac597c4b96e4f345f2",
+          "function_sha256": "f1e98124cec7af4117398eb7f32b9d35330f20c679e585048f93e881546f4296",
+          "targeted_cases": [
+            "public",
+            "feedback",
+            "positive majority",
+            "new score at threshold",
+            "reversed input",
+            "maximum lengths"
+          ],
+          "rejected_shortcuts": [
+            {
+              "fault": "hard-code majority zero",
+              "first_witness": "positive majority",
+              "case_index": 2,
+              "changed_result": [
+                "A",
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "fault": "predict noise on boundary",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                "B",
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "fault": "weight recordings equally",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                "A",
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "fault": "break ties in favor of B",
+              "first_witness": "feedback",
+              "case_index": 1,
+              "changed_result": [
+                "B",
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "fault": "refit the limit using validation labels",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                "B",
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "fault": "sort new files by score",
+              "first_witness": "public",
+              "case_index": 0,
+              "changed_result": [
+                "B",
+                [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              ]
+            }
+          ],
+          "reference_check": "Use a frequency count and an exact sum of differences in per-room accuracy. Compare a new score against every training negative.",
+          "function": "choose_and_predict",
+          "replay_examples": [
+            {
+              "case_index": 0,
+              "case": "public",
+              "arguments": [
+                [
+                  [
+                    18,
+                    0
+                  ],
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    42,
+                    0
+                  ],
+                  [
+                    65,
+                    1
+                  ],
+                  [
+                    38,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "가",
+                    51,
+                    0
+                  ],
+                  [
+                    "나",
+                    67,
+                    1
+                  ],
+                  [
+                    "가",
+                    42,
+                    0
+                  ],
+                  [
+                    "가",
+                    60,
+                    0
+                  ],
+                  [
+                    "나",
+                    53,
+                    1
+                  ],
+                  [
+                    "가",
+                    55,
+                    0
+                  ],
+                  [
+                    "가",
+                    20,
+                    0
+                  ]
+                ],
+                [
+                  51,
+                  42,
+                  16,
+                  57
+                ]
+              ],
+              "expected": [
+                "B",
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "observed": [
+                "B",
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "case_index": 1,
+              "case": "feedback",
+              "arguments": [
+                [
+                  [
+                    18,
+                    0
+                  ],
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    42,
+                    0
+                  ],
+                  [
+                    65,
+                    1
+                  ],
+                  [
+                    38,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "가",
+                    51,
+                    0
+                  ],
+                  [
+                    "나",
+                    67,
+                    1
+                  ],
+                  [
+                    "나",
+                    53,
+                    1
+                  ]
+                ],
+                [
+                  51,
+                  42,
+                  16,
+                  57
+                ]
+              ],
+              "expected": [
+                "A",
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "observed": [
+                "A",
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "case_index": 2,
+              "case": "positive majority",
+              "arguments": [
+                [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    18,
+                    1
+                  ],
+                  [
+                    15,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "one",
+                    1,
+                    1
+                  ],
+                  [
+                    "one",
+                    20,
+                    1
+                  ]
+                ],
+                [
+                  100,
+                  0,
+                  99
+                ]
+              ],
+              "expected": [
+                "A",
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "observed": [
+                "A",
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "case_index": 3,
+              "case": "new score at threshold",
+              "arguments": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    19,
+                    1
+                  ],
+                  [
+                    21,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "A",
+                    0,
+                    0
+                  ],
+                  [
+                    "B",
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  1,
+                  0,
+                  100,
+                  0
+                ]
+              ],
+              "expected": [
+                "B",
+                [
+                  1,
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "observed": [
+                "B",
+                [
+                  1,
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            },
+            {
+              "case_index": 4,
+              "case": "reversed input",
+              "arguments": [
+                [
+                  [
+                    38,
+                    1
+                  ],
+                  [
+                    65,
+                    1
+                  ],
+                  [
+                    42,
+                    0
+                  ],
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    18,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    "가",
+                    20,
+                    0
+                  ],
+                  [
+                    "가",
+                    55,
+                    0
+                  ],
+                  [
+                    "나",
+                    53,
+                    1
+                  ],
+                  [
+                    "가",
+                    60,
+                    0
+                  ],
+                  [
+                    "가",
+                    42,
+                    0
+                  ],
+                  [
+                    "나",
+                    67,
+                    1
+                  ],
+                  [
+                    "가",
+                    51,
+                    0
+                  ]
+                ],
+                [
+                  57,
+                  16,
+                  42,
+                  51
+                ]
+              ],
+              "expected": [
+                "B",
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "observed": [
+                "B",
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "public_and_edge_checks": "passed",
+      "input_mutations": 0,
+      "counts": {
+        "targeted": 35,
+        "seeded_random": 640,
+        "exhaustive_short_inputs": 516,
+        "all_matched": 1191,
+        "rejected_faulty_implementations": 25
+      },
+      "conventions": [
+        "Use the listed arguments in positional order. JSON arrays represent Python lists or tuples as specified by the student function. JSON null represents Python None. Retain the Korean literal data.",
+        "For the original runs compare return shapes and container types, dictionary keys and input preservation. Compare finite numeric values with absolute and relative tolerance 1e-11.",
+        "The case index starts at zero for each function. Replay examples contain small targeted inputs, including the first witness for every fault. Longer boundary cases, generated inputs and exhaustive inputs contribute to the counts and case-log digest.",
+        "Each fault changes one teaching implementation. The changed result is the first response that differed from the independent calculation. This is evidence about these particular errors.",
+        "Hash each private full log as compact JSON ordered by case with sorted object keys and UTF-8 characters. The four fields are case name, arguments, expected result and observed result."
+      ],
+      "targeted_replays_included": 30,
+      "verification_libraries": {
+        "scikit-learn": "1.8.0",
+        "NumPy": "2.3.5"
+      }
+    },
+    "repository_checks": {
+      "baseline": {
+        "status": "passed",
+        "scope": "scheduled_only"
+      },
+      "graph": {
+        "status": "declared_path_complete",
+        "declared_routes": 15,
+        "role_bindings": 105,
+        "edges": 90,
+        "supplemental_checks": "Resolve notebook cell IDs, type, student-teacher prompt equality and item-specific feedback. Direct reading covers meaning.",
+        "controls": {
+          "removed_q14_feedback_edge": "gap",
+          "q11_old_digest": "stale",
+          "wrong_feedback_locator": {
+            "repository_only": "declared_path_complete",
+            "additional_check": "rejected"
+          }
+        }
+      },
+      "depth": {
+        "status": "recorded_met",
+        "comparisons": 15,
+        "kind_counts": {
+          "multiple_choice": 5,
+          "written": 5,
+          "code": 5
+        },
+        "controls": {
+          "misclassified_high_school_sample": "invalid",
+          "single_nonindependent_reviewer": "one comparison uncertain"
+        },
+        "scope": "Recorded comparisons against selected decisions. No automated claim about authentic exam difficulty, source truth, achieved learning or bank duration."
+      },
+      "local_regression_tests": {
+        "test_graph_paths.py": 42,
+        "test_contest_depth.py": 24,
+        "status": "passed",
+        "scope": "Two relevant suites in the reference checkout."
+      },
+      "role_order": [
+        "source",
+        "demand",
+        "prerequisite",
+        "theory_explanation",
+        "coding_practice",
+        "independent_assessment",
+        "feedback"
+      ],
+      "interpretation": "The graph checks declared links. The comparison tool validates recorded judgments. Passes do not establish subject-matter correctness. Resolve each item through the pinned source, lesson, worked answer, feedback and separate checks."
+    },
+    "rendering": {
+      "format": "nbconvert HTML and static rendering of selected cells",
+      "checks": "Heading order, table columns, code blocks, leftover formatting markers and execution errors. Selected cells inspected offline.",
+      "sample_cells": [
+        "student-student-intro",
+        "student-03-prompt",
+        "student-09-prompt",
+        "student-11-starter",
+        "student-14-prompt",
+        "student-15-prompt",
+        "teacher-08-key",
+        "teacher-12-key",
+        "teacher-14-key",
+        "teacher-15-key",
+        "teacher-15-feedback"
+      ]
+    },
+    "limitations": [
+      "The host blocked socket-based kernel startup. Each notebook ran with a fresh in-process kernel in a separate Python process. Interface discovery and shutdown emitted warnings. No cell raised an exception and all six captured results matched.",
+      "No live browser, mobile layout or Jupyter Live check. No classroom timing or student trial.",
+      "Input tests and independent AI readings are bounded evidence. Neither the graph nor the source comparison tool grades Korean prose or establishes exam difficulty."
+    ]
+  }
+}
