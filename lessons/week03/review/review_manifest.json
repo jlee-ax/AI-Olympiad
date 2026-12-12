@@ -1,0 +1,3258 @@
+{
+  "schema_version": 1,
+  "title": "Week 3 review bank for linear regression, loss and learning",
+  "question_count": 15,
+  "kind_counts": {
+    "selected": 5,
+    "written": 5,
+    "code": 5
+  },
+  "revision": "week03-bank-v7",
+  "protocol": {
+    "prd": "AI Olympiad Week 3 Review Question Bank PRD",
+    "prd_saved_utc": "2026-12-12T03:55:18.119574Z",
+    "requirements_markdown_sha256": "60f300c96e5fc8243d157184d19f27aa2bd9bb7768cb10cf2b8a92af0c074a84",
+    "requirements_hash_method": "Current Page block markdown joined by single line feeds with a terminal line feed.",
+    "language": "Korean student and instructor editions. English evidence record. Original literals from problem outputs are retained.",
+    "purpose": "Students decide what can be identified from regression data, calculations and incomplete results, and test a decision after one condition changes.",
+    "assignment": "Five single-answer questions requiring reasons, five written problems and five Python functions requiring interpretation. Each changed condition stays within its parent. Use selected tasks in place of comparable exercises.",
+    "release": "Only the student edition is intended for first attempts. The instructor notebook, validation record and complete package disclose solutions.",
+    "review_boundary": "New supplementary practice files for private delivery only. No changes to core books, lesson workflow, remote branch or timetable.",
+    "execution": "Python 3. The paired notebooks include all example inputs. Student functions start with pass. NumPy and scikit-learn are used for Ridge. The exact helper for item 15 uses the Python standard library. There is no dependency on hidden answers or a network service."
+  },
+  "files": {
+    "week03_review.ipynb": {
+      "path": "lessons/week03/review/week03_review.ipynb",
+      "sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+      "bytes": 33459,
+      "cells": 48,
+      "code_cells": 16,
+      "contains_answers": false
+    },
+    "week03_review_teacher.ipynb": {
+      "path": "lessons/week03/review/week03_review_teacher.ipynb",
+      "sha256": "31dd0fefb4b64e2fb70d872f6533b88c493974bc1ee107764e95c0e04e774832",
+      "bytes": 73151,
+      "cells": 68,
+      "code_cells": 16,
+      "contains_answers": true
+    }
+  },
+  "coverage": {
+    "linear_regression": {
+      "goal": "Predicting under changed coordinates, row assignments or information limits",
+      "items": [
+        1,
+        6,
+        11
+      ]
+    },
+    "errors_and_scoring": {
+      "goal": "Reasoning about error summaries, their units and the order of aggregation",
+      "items": [
+        2,
+        7,
+        12
+      ]
+    },
+    "gradient_descent": {
+      "goal": "Relating loss to direction, step size and update order",
+      "items": [
+        3,
+        8,
+        13
+      ]
+    },
+    "regularization": {
+      "goal": "Understanding normalization, threshold behavior and interaction between columns",
+      "items": [
+        4,
+        9,
+        14
+      ]
+    },
+    "model_selection": {
+      "goal": "Comparing models on a common basis and choosing under constraints",
+      "items": [
+        5,
+        10,
+        15
+      ]
+    }
+  },
+  "baseline": {
+    "repository": "https://github.com/jlee-ax/AI-Olympiad",
+    "branch": "main",
+    "commit": "6d2e975fa66b62bdd65372a674d00034eeaf0a4b",
+    "version_policy": "Immutable input files were checked as Git blobs. The 39 entries below cover source readings, prior materials, policies and used checker inputs. Presence in this list does not imply the execution of a full lesson-generation run.",
+    "lesson_keys": {
+      "W": "lessons/week01/reference/week01_theory_reference.ipynb",
+      "M": "lessons/week02/week02_prediction_evaluation.ipynb",
+      "R": "lessons/week03/week03_regression.ipynb",
+      "L": "lessons/week03/week03_learning.ipynb"
+    },
+    "lesson_cells": {
+      "R:cost": {
+        "cell_type": "markdown",
+        "source_sha256": "2c71384af507ae051d7bb5036197c0a166acf1125a49cfb8089eda22ccf7d036"
+      },
+      "R:cost-table": {
+        "cell_type": "markdown",
+        "source_sha256": "27d5f4ab76571942e41358480a8575fa31b85d7394b83e47b02d700a0abaa4c3"
+      },
+      "R:choose": {
+        "cell_type": "markdown",
+        "source_sha256": "c6a92ec10679ad649804103e7d771c5734239b69ad418afb6912ffd6122a61b8"
+      },
+      "R:quick": {
+        "cell_type": "markdown",
+        "source_sha256": "63facf26f5f6c979036f6189ba2ce6225e2197a1d2161758406736ac06d16bd3"
+      },
+      "R:constant-task": {
+        "cell_type": "markdown",
+        "source_sha256": "1c128304f9df2602605c0c2fd14a0a7e5ad5761c0578ef63d68c435394740120"
+      },
+      "R:ols-task": {
+        "cell_type": "markdown",
+        "source_sha256": "61a02949fb699b1021e74899548cb09dc91fd1f34cfca06f8aa452fbb33dd46f"
+      },
+      "R:profile": {
+        "cell_type": "markdown",
+        "source_sha256": "7bab3eef2094f999f9a25d3b6fa97f7b41911990c44b930b7c92453607ea368e"
+      },
+      "R:profile-test": {
+        "cell_type": "markdown",
+        "source_sha256": "29577176d6f7dfb7589248c1906f1b094b55a470b7d2db41f98c754cd07d18da"
+      },
+      "R:regions": {
+        "cell_type": "markdown",
+        "source_sha256": "e285aca6b6c8dc989f4316e0577810851ceca46fa596043ea833ce9662ea3233"
+      },
+      "L:step-task": {
+        "cell_type": "markdown",
+        "source_sha256": "350e7223cf69c27ebc90ff6ff6ae449b620b309c462cde2e61b562f2cdc0c7c8"
+      },
+      "L:penalty-task": {
+        "cell_type": "markdown",
+        "source_sha256": "67bd4b0cacb56a880a44de616aa10adf7eb2cfaeb92f94e2a2ff392e5691e480"
+      },
+      "L:diagnose": {
+        "cell_type": "markdown",
+        "source_sha256": "58df7a7e9630b01494c90af8758c37610afb30dc98c1e30deac308d36e3ac7f2"
+      },
+      "L:application": {
+        "cell_type": "markdown",
+        "source_sha256": "5a7ddb2cfb7fb161d8b4b27038d3568eafe128bc17dc1ba7fac6ffee4ee19d04"
+      },
+      "L:selection": {
+        "cell_type": "markdown",
+        "source_sha256": "07d1093933fb95385dc56e1bb2049d81ab761e1c4f132d3b931b87855de0fe89"
+      },
+      "L:seal": {
+        "cell_type": "markdown",
+        "source_sha256": "ca2f846f02db50279835f74bf394477811980d92eef730eef5ac9583040da686"
+      },
+      "W:csv-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "6c120ac7431f72dfb363a19183a3acbbc0dbbd65cf7226fe45add5d01a85b468"
+      },
+      "R:linear": {
+        "cell_type": "markdown",
+        "source_sha256": "0c26953271d2183af25328ce4a60fca39075032413c63d97e5bbdb25242fdc92"
+      },
+      "R:fit-code": {
+        "cell_type": "code",
+        "source_sha256": "a414d37c6b4590e197c3c6314678b6684ce05b0a4100f3c03d385ce20d4bcb13"
+      },
+      "W:report-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "c3d39ded561efd4f738559b101d8123de1dc7576f5e8eff306f348d198a048a8"
+      },
+      "R:errors": {
+        "cell_type": "markdown",
+        "source_sha256": "c856703d0800594b478ed6323935496955a39a1812909f4c14d814c438485138"
+      },
+      "R:error-code": {
+        "cell_type": "code",
+        "source_sha256": "ce438e9be72fe0fc0375574b55d5c5a8cd37379c274bb344bb1d54aa4de37ed4"
+      },
+      "L:difference": {
+        "cell_type": "markdown",
+        "source_sha256": "d8229441080f83d83fa0abe41e03a34a7fab780efb23328dc3ad38484a8d7e1a"
+      },
+      "L:step": {
+        "cell_type": "markdown",
+        "source_sha256": "c4a4a4e12d2cdabb4f2919d0282c1b0ba2ff0a17d9330cac81ecdd8a75f116a6"
+      },
+      "L:read-step": {
+        "cell_type": "markdown",
+        "source_sha256": "40b2cb2d4b67cc106888f292ad34f40ae46823469e024c69a206c75abf94b043"
+      },
+      "L:steps": {
+        "cell_type": "code",
+        "source_sha256": "8fcdbab92b4351ac9af750e04bf49261a5fd05b935c9b68237a1b95668601868"
+      },
+      "L:penalty": {
+        "cell_type": "markdown",
+        "source_sha256": "e521eb21514252fccb0f6504b18a129ac25a34c5b747efaccd555fd26c0c7f3e"
+      },
+      "L:shrink": {
+        "cell_type": "markdown",
+        "source_sha256": "31ae56c8ede79640508e02976945a0b41049945bc7edb9a5de0e3c9a813d5975"
+      },
+      "L:penalty-code": {
+        "cell_type": "code",
+        "source_sha256": "ac1f2bfaa29649ecc4baabf39aab0e9f94096d8827d2756d68de0622858f7496"
+      },
+      "W:missing-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "7ac3de1aea1c9abeb5240e91da3aaf8553228537f0b065702eacc6128149bd07"
+      },
+      "R:least-squares": {
+        "cell_type": "markdown",
+        "source_sha256": "f4209c9d4ee5ed4223eabeddd93867b5ca5dc012655d16f0b9ff10e3b3556b8d"
+      },
+      "R:least-code": {
+        "cell_type": "code",
+        "source_sha256": "f9ed08c59c503053001443f3c9e37c4644255590a2fb84ebc9229c2cd310c75e"
+      },
+      "R:loss-principle": {
+        "cell_type": "markdown",
+        "source_sha256": "22cf249d743dad7e39ed91378b36bf0c00e0ccaf02087e01a7f81c31d6dd61af"
+      },
+      "L:batch": {
+        "cell_type": "markdown",
+        "source_sha256": "2e8fe9a5ad7d384ff281bf45c48113ab00c8244a02b9d18c9bb899efd23f3a35"
+      },
+      "L:trace": {
+        "cell_type": "markdown",
+        "source_sha256": "a45cc860b8eaf88accdcf5b96794e32e068e2215bf516cad241b2359792fb986"
+      },
+      "L:gradient-code": {
+        "cell_type": "code",
+        "source_sha256": "414816c03d109c887f25b3faf11971d1ab343d6661df4fe9b1df0c59854bbd7c"
+      },
+      "L:scale-penalty": {
+        "cell_type": "markdown",
+        "source_sha256": "8c7af158b1f7e2de747a282260456c38f21fcedf6a86d258a514510c8e13d588"
+      },
+      "M:767b2e69": {
+        "cell_type": "markdown",
+        "source_sha256": "65f739cf6356af2afbf2c72b3771b45a707d4352316db5a2a5b950b9bd5b307e"
+      },
+      "L:complexity": {
+        "cell_type": "markdown",
+        "source_sha256": "c1485e193ba817fe25fd17cf7957586f85201d719ed4a34cf63db9a091ab099a"
+      },
+      "L:curve-read": {
+        "cell_type": "markdown",
+        "source_sha256": "80179cc2aed62511f0b272d3a753f5e86a3f7fd55910e6ed04cdf22a65ae3ef9"
+      },
+      "L:comparison": {
+        "cell_type": "markdown",
+        "source_sha256": "3ecc1bd79908ced2d0d41effcadab6e93a0fb8024ccac8567f465c886d6b987c"
+      },
+      "L:comparison-read": {
+        "cell_type": "markdown",
+        "source_sha256": "4852d66fd57a06f7cf62d062367ea9654b133e81d0d7b9f41441e62feda4ee3e"
+      },
+      "L:curve-code": {
+        "cell_type": "code",
+        "source_sha256": "ca34ee583f0b6427c1ca6094cf4863639388fdc02272a80cb0e1a6237b39e5de"
+      },
+      "L:comparison-code": {
+        "cell_type": "code",
+        "source_sha256": "9d7a564eb118d7f3b6bf82f9309f1f0201d72e8483f030df3b6a814a993cb188"
+      },
+      "W:features-idea": {
+        "cell_type": "markdown",
+        "source_sha256": "1d5b51f5970611b9910fe4ce776000be258f67cf6fff7fd4aebd7e0496a62554"
+      },
+      "R:constant-proof": {
+        "cell_type": "markdown",
+        "source_sha256": "84c123051a5919d8629c7817820b1dd00fc253f32d8ab308b46da91ab14fe4ac"
+      },
+      "R:design": {
+        "cell_type": "markdown",
+        "source_sha256": "868ea7c4892896b5b5ba32a9ca46601241be40e9f72b092905ce0c660bd5d8f3"
+      },
+      "R:constant-code": {
+        "cell_type": "code",
+        "source_sha256": "7ef2fbf40af64848df828cff5b296c4bf88be5f66a6238d870d2ede1f58910c7"
+      },
+      "W:group-summary": {
+        "cell_type": "code",
+        "source_sha256": "33961c4694969f2d41b188f802f6348995ba12b541a8b5838069c522c215581a"
+      },
+      "M:a99596fe": {
+        "cell_type": "markdown",
+        "source_sha256": "04dd759eadee29301d4f11b53e7bee32f62b4490812bbfa52742ca76ea598542"
+      },
+      "R:counts": {
+        "cell_type": "markdown",
+        "source_sha256": "cd10bbec2b6e366608da36cc5a47cd2ee5f726d64e387b02eb5ad8cf476469b3"
+      },
+      "R:counts-code": {
+        "cell_type": "code",
+        "source_sha256": "cc45b2909a9ec31f22fd088746ac867cbbf917dbccf6349a40479eeca947adea"
+      },
+      "L:np-gradient": {
+        "cell_type": "markdown",
+        "source_sha256": "03c33cdb42f731ad429e9d7fedb8ed2a5001ba3e5d2798f11c01cd8b6cfcfa67"
+      },
+      "R:columns": {
+        "cell_type": "markdown",
+        "source_sha256": "d6f62b83948c6bf0d9adf5d9607044098b0dab22c9c8b1e7fdf9bb8901dcc4f2"
+      },
+      "L:orthogonal": {
+        "cell_type": "markdown",
+        "source_sha256": "4249953418be4b7edfde38980c973cc45cf4576898c27015ec8a41171a823d21"
+      },
+      "R:baseline": {
+        "cell_type": "markdown",
+        "source_sha256": "129d3f5c0e5f68cde15f7834444dfaf38ff88364e2b62d8da410072a56411678"
+      },
+      "L:order-check": {
+        "cell_type": "code",
+        "source_sha256": "32c751a620f9eff649171bb3718d159239f0fd3aed3c3207086fd57cae97a368"
+      },
+      "R:baseline-code": {
+        "cell_type": "code",
+        "source_sha256": "34759ef6d1e6b2e46d168199994220219ad489684d4f67986575c9adc80f5d6d"
+      },
+      "W:python-count": {
+        "cell_type": "code",
+        "source_sha256": "dd66e77e1785628fba66ed7dd7c5f046d789902b3646169059ca4d2523acf7ac"
+      }
+    },
+    "change_review": "A change in a referenced cell, a problem source, plan allocation, checker or final notebook reopens linked decisions. Compare roles and meaning before retaining evidence. Course-wide rules and allocation changes require a scope review. Preserve this revision and rerun each affected check. No automatic future monitor is installed.",
+    "question_source_hash": "SHA-256 of compact UTF-8 JSON of ordered [cell ID, source string] pairs. File hashes include outputs and metadata.",
+    "inputs": {
+      "AGENTS.md": {
+        "git_blob": "bc62ecf4df3eeb355297c38209754fcc50bfb102",
+        "sha256": "d2a95e598dcdaf599a0e7153f3099c7218279f6323ce91fa4e565d586e84db6e"
+      },
+      "curriculum/contract.json": {
+        "git_blob": "d34d181090d16bc5d2dead93c3535eaea1fb0321",
+        "sha256": "2c59389502838a2c84889d2dd9b605e640cd915bf5b3084df6643f42bbfbaaaa"
+      },
+      "curriculum/course-harness.json": {
+        "git_blob": "83534aa6e30a715e1a9403f41447f5d6d2b0cb03",
+        "sha256": "454e67a65fd0f9a6f13ef1625c31ebdaa4b9752bcddda825f482b94148b16370"
+      },
+      "curriculum/student-plan.html": {
+        "git_blob": "eda4ffc65760943a33f0008913c5a1f5e43543f2",
+        "sha256": "f5cd9381bfe4a8c3e6744172a634e8e5efddcf94df315ecf8b4cafdf7271fe19"
+      },
+      "lessons/week01/reference/week01_theory_reference.ipynb": {
+        "git_blob": "98b9ae4b915d4440391429fd54e672345e170ad7",
+        "sha256": "a7db7d4be3bc6bf5b31774823466d79a4efd27b52b90d203ec771cd418f33c87"
+      },
+      "lessons/week01/review/review_manifest.json": {
+        "git_blob": "62081533c8b002443603485d7d60e6e671a970d8",
+        "sha256": "34d5e3aa2bb1f98c331318ad041f8db0feb9b54fcfdb7803fc992b55e2ed5bb1"
+      },
+      "lessons/week01/review/week01_review.ipynb": {
+        "git_blob": "077a32033cfb7e63fbc35d79330ef214d5001814",
+        "sha256": "992fce93b295805e4174b763c201c9c35a01fe5d8cb878864df3af95b87218d6"
+      },
+      "lessons/week02/review/review_manifest.json": {
+        "git_blob": "cae3e2655ad9b93c3e5bb03c2db6db7f32a1ab12",
+        "sha256": "87fe44ab3bbd3ed5beebf90838a8fc4142e0413d24d23069255324c43d4b55c7"
+      },
+      "lessons/week02/review/week02_review.ipynb": {
+        "git_blob": "8f1977dd65e8f2f15c218b2a053ff267423c3241",
+        "sha256": "39fa7ab6b49e198b9a78f7fd9f54e4edc64831648749056d9b3e912bbac4c34e"
+      },
+      "lessons/week02/review/week02_review_teacher.ipynb": {
+        "git_blob": "dbdd99cfcd6695eb8fd349696e423ef69a22bbe8",
+        "sha256": "94ee9bfd6ae2062ec145b102e8117881b8dec5643016a4ec39c7b26ccfce0bcf"
+      },
+      "lessons/week02/teacher_validate_week02.py": {
+        "git_blob": "453004cf6c8b4542ca48f34ef96ca320f01d1b38",
+        "sha256": "adab27dd1ea301b47dc23ab2501c58bea73b8e4415491900e4e75fa9013f6324"
+      },
+      "lessons/week02/week02_prediction_evaluation.ipynb": {
+        "git_blob": "cf110cc6082338ad1c165f0f6cd19c00369d1885",
+        "sha256": "55bd0a74c912075ea3e5edaf82b59b109d3a24f65e8029a641c03e69e1101a77"
+      },
+      "lessons/week02/week02_temporal_preprocessing.ipynb": {
+        "git_blob": "00136eac0295478c0f70fb80959ce6cea994b16a",
+        "sha256": "658af4422984a900d835fa1cbf23a829a582535941e152876b74ec74f535cf04"
+      },
+      "lessons/week03/week03_learning.ipynb": {
+        "git_blob": "957211f277ebd8e0e2e06b1c9b9dfee20fe9aac0",
+        "sha256": "5265c85a2305f242772c8639bcb100b0b17e578b023dfd4a611705d64277e3a8"
+      },
+      "lessons/week03/week03_regression.ipynb": {
+        "git_blob": "6ed3507f1ffa0a6a63b857322202c3414d9e103d",
+        "sha256": "8b2f645e3d538c6711eaa8082e31e17d2d081d6df996511ca68eacb0548ac116"
+      },
+      "skills/koai-evaluate/SKILL.md": {
+        "git_blob": "42ea1a9eea0e0c8488115911a6894a24e6d1ee31",
+        "sha256": "8d272fc2c7326136b4b071ca62e9367aeb0d1953c064578b2da3d0d3baa8ddaa"
+      },
+      "skills/koai-evaluate/references/contest-depth.md": {
+        "git_blob": "e8048355b46b5e6d1e69da82a199c3a29af7e498",
+        "sha256": "3d3896eaf4759a09171cadc3a78e0fc1d51eabee9ec5b728d2c06e90a1f6f8f8"
+      },
+      "skills/koai-evaluate/references/evaluation.md": {
+        "git_blob": "0eee45103c94bedd37a99c5bd3caf06358dce3cc",
+        "sha256": "f7a84fdda3c70333c0233d32dd8d46dbbea2eb47cfbc129c421d2ae446d46bfb"
+      },
+      "skills/koai-evaluate/references/theory-explanation.json": {
+        "git_blob": "3e0561fe2b49415edd62056f869abc0826ed9656",
+        "sha256": "eb7c7a879df8463c27d2eeb870d21fe6bfbeaf928eebad82b313cb6fd605636c"
+      },
+      "skills/koai-ground/SKILL.md": {
+        "git_blob": "a20e06d6597599398e5e4af8eaed907c2c47e32d",
+        "sha256": "24f02f30a8b053fdb82ef7731996cd5d8f0f0209c3168a39b7f70c5c86976d02"
+      },
+      "skills/koai-orchestrate/SKILL.md": {
+        "git_blob": "89b8c7ed77f27689d8028a82eca32cd7ed9979f8",
+        "sha256": "bed1a5fe930d47279b73a34b4a9f2ef86dc30faeef0dcb58b498b6dcca106636"
+      },
+      "skills/koai-recall/SKILL.md": {
+        "git_blob": "f2a5e545b0da49cfd9d5d807c6eabe6dd62367a0",
+        "sha256": "5ee021c091437c4d1e5b64742c92028aaf3a297b47a734eec6cc06804b416215"
+      },
+      "skills/references/criteria.json": {
+        "git_blob": "e8a0328dc345ffc6bed0d33f8e280e7ea3a6bc5b",
+        "sha256": "64055406c2a74fdfb422e22b3f4d2d704dafe7b22fad3e9458415b67fb12003f"
+      },
+      "skills/references/quality-specification.md": {
+        "git_blob": "1b083372be87996e816e643c00ab5df00ab3865a",
+        "sha256": "79112e3992eb7dd7651ab864b6f8fc4b7955f533ec3bd834999bd79656a60e8e"
+      },
+      "skills/references/workflow.md": {
+        "git_blob": "f673798fecc02109cda6bd6a85ce959c96505bee",
+        "sha256": "f2b828d5eb77597a387d4bb733cedc19907c618ad67a56e6f7e2e9f956bc5795"
+      },
+      "tools/README.md": {
+        "git_blob": "88cbff8853fd05b833d098ef96b8ebd5655f710d",
+        "sha256": "dd432d793704dc5507de977a2015d6bb81e66e23e9ea61d252a58d5c7dd73b76"
+      },
+      "tools/check_week01_render.py": {
+        "git_blob": "3b57420c95ce852cdfdf07e5afd01c6c164da6f3",
+        "sha256": "7812f594db8638f41e4dedcc72bb4c714c8a4b9ee2317518b669e33223007cff"
+      },
+      "tools/contest_depth.py": {
+        "git_blob": "f96debb455db6356017d3c10cd38a65764785d22",
+        "sha256": "7f04de3a53b2fdb028971599d7b63c37b8a12bbba9a72b3123175c1f8bf4d4f4"
+      },
+      "tools/course_core.mjs": {
+        "git_blob": "cb00da5cf4f551a80b6dfdaab2136cf5fc6ca0b5",
+        "sha256": "8193462c283c50d70f5d24ea08dba3818e26632e5f459cc0089ec5cc28fc30d4"
+      },
+      "tools/course_tool_prerequisites.mjs": {
+        "git_blob": "ee4a6c0a4cff217377a35fff75ea5925d62f72a6",
+        "sha256": "69c9266716e3d1f6949374dca03af2242fcd4d87dd787671b797036aed10ecee"
+      },
+      "tools/discovery_loop.py": {
+        "git_blob": "8b070f42ca2da3b7332f69393d9b14d2a576ad19",
+        "sha256": "78ff266471981c200dd66f4bd77b09453b32bc9ed5413a48e58a4dcb9deda942"
+      },
+      "tools/graph-paths.md": {
+        "git_blob": "0baee946a4b0b1703793366289464f829eff117c",
+        "sha256": "b0da83933583969ffc3d62183e749536ad4d8be037ce10e7e7c36c0c78cd87f6"
+      },
+      "tools/graph_paths.py": {
+        "git_blob": "c68eec239ef9bc76254c57a788040b5156c4a4db",
+        "sha256": "5d1cf5961634135a7f7331c7e02f3eca3448df67fdd6b9cc7b50e8264672dc6b"
+      },
+      "tools/material_revision.py": {
+        "git_blob": "f8d2b7a22f23ea3ec949098413c47f3b459ee422",
+        "sha256": "8df6cc482fd1677d7ce5da0e086161e288c4d5c2df1b63388137685ddfdae9a2"
+      },
+      "tools/quality.py": {
+        "git_blob": "e609751c2275e88756aebc04feaa32e30c705b42",
+        "sha256": "16e46effec41e1600a8d55ec91e5002d8b0f46cda5ad25fc55d1f7c5bcf3687b"
+      },
+      "tools/review-preflight.md": {
+        "git_blob": "b5d2bc504aabffa65f1bc6e3b27fc58dfda77a10",
+        "sha256": "f0b278a24d7cd49d05b3887f79bda1872da0f5afc066c9cd912be6fbafe5886f"
+      },
+      "tools/review_preflight.py": {
+        "git_blob": "dc4a928e4b4c4a452566e102a260de7780f8ca95",
+        "sha256": "de09542da3c32f73f6f89a84709e63616fc8516f2ba6cbec08599443b5c878c5"
+      },
+      "tools/validate.py": {
+        "git_blob": "048014323fd7e0f8f4d9909915bd7a2f8cd61c99",
+        "sha256": "31ec96590de1243fbfa8ac6c47cee4e6ff0eed60aca16a78a4507b243bdb7b7a"
+      },
+      "tools/workflow.py": {
+        "git_blob": "eb9439a0fe1a10dd54addfb92cffc26f30314ccb",
+        "sha256": "705a79a3be611e70f7c9935323aa07938fed18ea0cd81cf595239e22ea234e6e"
+      }
+    }
+  },
+  "admission": {
+    "entry": "Use 01, 02, 05 and 07 after Book 1 section 2. The earliest usable section is stated per item. Practice cells are evidence of an executable counterpart in the course. Later practice cells are not dependencies for early written items.",
+    "progression": "Book 1 covers prediction, errors, least squares and aggregation. Book 2 covers gradients, regularization, fit and the model comparison. Retain the existing 30/20/70 minute class structure. In one ten-minute practice slot use 01 and 02 together or 07 alone.",
+    "assignment_load": "The public plan has 120 class minutes and 7 to 9 hours of required outside work. The earlier lesson decision used 480 outside minutes. This optional bank adds zero mandatory minutes. Estimated times in the teacher edition are planning assumptions.",
+    "delta_from_week_2": "Move from selecting data access and a classification metric to fitting continuous targets and diagnosing the limits of scores, gradients and model choice. No Week 2 or 4 holdout was used.",
+    "later_topics": "Logistic regression, cross-validation and general hyperparameter search remain in Week 4. Exhaustive sensor subset choice uses a fixed estimator. No general convex optimization or matrix inversion proof is required.",
+    "tool_prerequisites": {
+      "11": "Lists, row alignment and grouping by shared values. Nested loops suffice. A dictionary is one convenient implementation.",
+      "12": "Aligned lists, arithmetic means and the square root. Each weighted sum can be checked by expanding repeated unit residuals.",
+      "13": "The MSE gradients are in L:batch. Both update orders and the decimal comparison method are stated. Fraction(str(value)) addresses the tolerance, not the timing decision.",
+      "14": "Columns, Ridge fitting and prediction occur in the course. The input convention and SVD solver option are supplied. Feedback explains the cross term. An SVD derivation is unnecessary.",
+      "15": "Use the supplied exact coefficient helper, zero, one or two selected columns, filters, a mean, and sorted tie rules. Two nested loops can replace itertools.combinations. The student owns the search, validation and forecast."
+    },
+    "calibration": "The 5/5/5 mix follows the practice PRD. Difficulty is characterized through specific reasoning and counterexamples. The 2026 selected examples are high-school study material only. International projects motivate constraints and scoring decisions. Exact domestic difficulty and frequency remain undetermined.",
+    "reference_limits": "The bank complements the source exercises. Plotting, an actual data split, raw feature construction, median optimality and one-time final evaluation remain in the original course. No full-coverage or learning-outcome claim is made."
+  },
+  "sources": {
+    "guide": {
+      "id": "guide",
+      "title": "KOAI 2027 participation guide",
+      "url": "https://kitpa.org/koai/2027",
+      "version": "KOAI 2027",
+      "locator": "Exam format, both divisions, periods 1 and 2",
+      "read_extent": "Sections, item types and counts",
+      "verification_evidence": "The 2027 guide specifies 80 selected, 10 written and 2 coding tasks. The bank uses five of each for practice.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official"
+    },
+    "scope": {
+      "id": "scope",
+      "title": "KOAI and IOAI syllabus",
+      "url": "https://kitpa.org/koai/syllabus",
+      "version": "IOAI 2027 revision",
+      "locator": "1-1 programming, 1-2 supervised learning, model assessment and fit, 2-1 gradient descent and losses",
+      "read_extent": "Separate theory and implementation flags for regression, regularization, fit, losses and gradient descent",
+      "verification_evidence": "Linear regression, L1/L2, losses and gradient descent have both flags. Underfitting and overfitting have only the theory flag. The ten-week course controls the placement of other topics.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official"
+    },
+    "release": {
+      "id": "release",
+      "title": "KOAI public example notice",
+      "url": "https://kitpa.org/files/36",
+      "version": "2026-05-11",
+      "locator": "Release, level and answer availability",
+      "read_extent": "Scope and limitations of the examples",
+      "verification_evidence": "The examples are high-school study material with no official key. The older format does not set 2027 requirements.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official"
+    },
+    "KOAI8": {
+      "id": "KOAI8",
+      "title": "KOAI 2026 public example 8 — Unique solution in linear regression",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 3, selected question 8",
+      "read_extent": "Question stem and choices",
+      "verification_evidence": "A condition for the inverse in a normal-equation expression. No missing-pairing task appears in this example.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 8"
+    },
+    "KOAI10": {
+      "id": "KOAI10",
+      "title": "KOAI 2026 public example 10 — L1 and L2 penalties",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 3, selected question 10",
+      "read_extent": "Question stem and choices",
+      "verification_evidence": "Qualitative contrast between shrinkage and an exact zero. Rules for sample duplication or correlated columns must be derived separately.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 10"
+    },
+    "KOAI20": {
+      "id": "KOAI20",
+      "title": "KOAI 2026 public example 20 — Recognizing overfitting",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 6, selected question 20",
+      "read_extent": "Question stem and choices",
+      "verification_evidence": "A pattern of training and held-out results is the topic. A matched counterfactual experiment is an extension.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 20"
+    },
+    "KOAI27": {
+      "id": "KOAI27",
+      "title": "KOAI 2026 public example 27 — Excessive learning rate",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 8, selected question 27",
+      "read_extent": "Question stem and choices",
+      "verification_evidence": "Instability with a large learning rate is the topic. No exact step interval or batch-log diagnosis is supplied.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 27"
+    },
+    "KOAI30": {
+      "id": "KOAI30",
+      "title": "KOAI 2026 public example 30 — Use of loss functions",
+      "url": "https://kitpa.org/storage/c4016751-0e2c-4548-ab70-ecec994e8f8d.pdf",
+      "version": "2026 official examples",
+      "locator": "PDF page 9, selected question 30",
+      "read_extent": "Question stem and choices",
+      "verification_evidence": "The item concerns matching a loss to a task. It supplies no official criterion for the local score tables or error bounds.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "example",
+      "year": 2026,
+      "target": "high_school",
+      "problem": "Selected question 30"
+    },
+    "Hyperspace": {
+      "id": "Hyperspace",
+      "title": "Lost in a Hyperspace",
+      "url": "https://github.com/IOAI-Official/IOAI-2024/blob/d04f1df7662252e9e1912fd473a3ea884147c2a5/On-Site-Round/Lost_in_Hyperspace/Lost_in_Hyperspace.ipynb",
+      "version": "IOAI 2024 on-site",
+      "locator": "On-site notebook, raw lines 37–39",
+      "read_extent": "Estimator, feature limit and scoring",
+      "verification_evidence": "Required linear regression with fixed settings, up to 300 features per task and normalization of RMSE by target. The monetary sensor budget and two-feature restriction are classroom rules.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "past_problem",
+      "year": 2024,
+      "target": "international on-site round",
+      "problem": "Lost in a Hyperspace"
+    },
+    "Chicken": {
+      "id": "Chicken",
+      "title": "Chicken Counting",
+      "url": "https://github.com/IOAI-isc/IOAI-2025/blob/39558e9a639d170bd92de91958fcdc915f670463/Individual-Contest/Chicken_Counting/Chicken_Counting.ipynb",
+      "version": "IOAI 2025 individual contest",
+      "locator": "Notebook, dataset and scoring, raw lines 26 and 116–124",
+      "read_extent": "Sum over a density map and score the predicted count",
+      "verification_evidence": "Density values are summed for each image before a relative error is computed. There is no grouped RMSE in the original task.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "past_problem",
+      "year": 2025,
+      "target": "international individual contest",
+      "problem": "Chicken Counting"
+    },
+    "Field": {
+      "id": "Field",
+      "title": "Field",
+      "url": "https://github.com/IOAI-isc/IOAI-2026/blob/e1963801aa4cf33a5a03520b39fa6620a7894c54/Individual-Contest/6_IOAI_Field/statement.md",
+      "version": "IOAI 2026 individual contest",
+      "locator": "Statement, Scoring and Standard Regions, raw lines 33–54",
+      "read_extent": "Regional aggregation and saturation of the score",
+      "verification_evidence": "In the standard regions the normalized MAE is clipped before aggregation. The last region uses a different rule. Display rounding, missing predictions and per-part bounds are distinct local adaptations.",
+      "accessed_at": "2026-12-12",
+      "verification": "verified_official",
+      "kind": "past_problem",
+      "year": 2026,
+      "target": "international individual contest",
+      "problem": "Field"
+    }
+  },
+  "technical_references": [
+    {
+      "title": "Stanford CS229, supervised learning notes",
+      "url": "https://cs229.stanford.edu/notes2020spring/cs229-notes1.pdf",
+      "locator": "Part I, least squares and normal equations. The given coefficient helper is optional mathematics for the student.",
+      "items": [
+        1,
+        6,
+        11,
+        15
+      ],
+      "accessed_at": "2026-12-12"
+    },
+    {
+      "title": "Google Machine Learning Crash Course, linear regression loss",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+      "locator": "Compare the influence of absolute and squared residuals, including units.",
+      "items": [
+        2,
+        5,
+        7,
+        12
+      ],
+      "accessed_at": "2026-12-12"
+    },
+    {
+      "title": "Google Machine Learning Crash Course, gradient descent",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "locator": "Weight and bias updates. The local MSE convention fixes the factor of two. The exact step interval is derived only for the stated quadratic.",
+      "items": [
+        3,
+        8,
+        13
+      ],
+      "accessed_at": "2026-12-12"
+    },
+    {
+      "title": "scikit-learn Ridge",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+      "locator": "Unnormalized squared residual term, L2 penalty and fitted intercept. Solver stability checked with actual correlated inputs.",
+      "items": [
+        4,
+        14
+      ],
+      "accessed_at": "2026-12-12"
+    },
+    {
+      "title": "scikit-learn Lasso",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html",
+      "locator": "Squared residual term divided by twice the sample count, with an L1 penalty. Thresholds derived in the book.",
+      "items": [
+        4,
+        9
+      ],
+      "accessed_at": "2026-12-12"
+    },
+    {
+      "title": "scikit-learn common pitfalls",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "locator": "Preprocessing and fitting restricted to training information, held-out data excluded from model choices. The examples distinguish validation for selection from the final unseen inputs.",
+      "items": [
+        10,
+        15
+      ],
+      "accessed_at": "2026-12-12"
+    },
+    {
+      "title": "Python fractions",
+      "url": "https://docs.python.org/3/library/fractions.html",
+      "locator": "Fraction from decimal strings, exact ratios and final conversion to floating point.",
+      "items": [
+        13,
+        15
+      ],
+      "accessed_at": "2026-12-12"
+    }
+  ],
+  "technical_reference_index": "One-based offsets into technical_references. Technical documentation explains the mathematical conventions. Actual execution versions are listed under validation.",
+  "items": [
+    {
+      "n": 1,
+      "kind": "selected",
+      "area": "linear_regression",
+      "reasoning": "preserve predictions",
+      "sources": [
+        "Hyperspace"
+      ],
+      "earliest_section": "Book 1 section 1",
+      "prerequisite_cell": "W:csv-idea",
+      "explanation": [
+        "R:linear"
+      ],
+      "practice": [
+        "R:fit-code"
+      ],
+      "decision": "Translate the origin as well as both units while preserving every physical prediction.",
+      "adaptation": "A fixed linear estimator motivates reasoning about its representation. Unlike embedded task 2 on column order, this item changes coordinates and mass units at once. The rod and all conversions are local.",
+      "expected": "Option 2. The new origin is 100 mm and each unit adds 10 mm. The intercept and slope in kg are 0.50 and 0.04.",
+      "wrong_approach": "Convert the slope but leave the origin unchanged.",
+      "changed_case": "Shift the origin to 15 cm. Only the intercept changes, to 0.70 kg.",
+      "feedback_link": "Check the physical prediction at the new origin and one increment. The second shift tests which term depends on the origin.",
+      "technical_anchors": [
+        1
+      ],
+      "cells": {
+        "student": [
+          "w3-01-prompt",
+          "w3-01-answer"
+        ],
+        "teacher": [
+          "w3-01-prompt",
+          "w3-01-key",
+          "w3-01-feedback"
+        ],
+        "worked_answer": "w3-01-key",
+        "feedback": "w3-01-feedback"
+      },
+      "student_source_sha256": "af6d13b83eb6ff6aa07f6b2f6f78765ac845f5694057cfaded7b4fb4e6e9a2fd",
+      "teacher_source_sha256": "b746ecf6127ba38cde3e3087eb98e35917c94410738a71fa2817e9f6cdb54ec3",
+      "revision_history": [
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Evaluate all four affine functions at z = -2, 0, 3 and compare with the original mm to g model.",
+        "observed": {
+          "option": 2,
+          "kg": [
+            0.42,
+            0.5,
+            0.62
+          ],
+          "options_kg": [
+            [
+              0.02,
+              0.1,
+              0.22
+            ],
+            [
+              0.42,
+              0.5,
+              0.62
+            ],
+            [
+              0.492,
+              0.5,
+              0.512
+            ],
+            [
+              -0.38,
+              -0.3,
+              -0.18
+            ]
+          ]
+        },
+        "changed_case": "At 15 cm the intercept is 0.70 kg. A 1 cm increment still adds 0.04 kg.",
+        "wrong_approach": "Convert units but omit the change of origin.",
+        "counterexample": "At z = 0 option 1 gives 0.10 kg and the original gives 0.50 kg. Option 3 fails away from zero. Option 4 reverses the shift.",
+        "student_prompt_sha256": "947bda4ebb9208e9be40c4dee1e7de2aad05a91d22e9dfe68915f3ca7c4105fe",
+        "status": "checked",
+        "answer_and_feedback_sha256": "c531137ad1c05395cf87915d80b7d84aec8dc53f1e6c17e13d2e4f399153c5d0"
+      },
+      "single_answer_index": 2,
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 2,
+      "kind": "selected",
+      "area": "errors_and_scoring",
+      "reasoning": "audit rounding",
+      "sources": [
+        "Field",
+        "Hyperspace"
+      ],
+      "earliest_section": "Book 1 section 2",
+      "prerequisite_cell": "W:report-idea",
+      "explanation": [
+        "R:errors"
+      ],
+      "practice": [
+        "R:error-code"
+      ],
+      "decision": "Distinguish a display tie from a genuine reversal between two monotone transforms.",
+      "adaptation": "Field discards information by clipping. Hyperspace uses RMSE. The paired rounded records are a local audit of lost precision. The lesson compares different loss functions on complete rows.",
+      "expected": "Option 4. Exact MSE values 0.16 and 0.24 give the first row. A strict displayed reversal violates monotonicity.",
+      "wrong_approach": "Apply the square root to the displayed MSE and assume the hidden values coincide.",
+      "changed_case": "A displayed RMSE of 0.4 implies MSE at most 0.2025, less than another exact MSE of 0.21.",
+      "feedback_link": "An explicit feasible example rejects the tie misconception. The follow-up asks for a bound instead of another ranking by inspection.",
+      "technical_anchors": [
+        2
+      ],
+      "cells": {
+        "student": [
+          "w3-02-prompt",
+          "w3-02-answer"
+        ],
+        "teacher": [
+          "w3-02-prompt",
+          "w3-02-key",
+          "w3-02-feedback"
+        ],
+        "worked_answer": "w3-02-key",
+        "feedback": "w3-02-feedback"
+      },
+      "student_source_sha256": "d6f8390d369e4bf9f19be1e063ae85d8e6bcfff71ee08c1a64aaab6dcf27db9e",
+      "teacher_source_sha256": "e9e1a15ee445ad745e8bee34e1dffc49d609c4ba7d7fe50920fb800ad09d5e59",
+      "revision_history": [
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Construct the first displayed row, test the strict order reversal in the other row and compare the extremal rounding intervals.",
+        "observed": {
+          "option": 4,
+          "possible": [
+            "0.2",
+            "0.2",
+            "0.4",
+            "0.5"
+          ],
+          "rejected": [
+            "0.2",
+            "0.3",
+            "0.6",
+            "0.5"
+          ],
+          "witness_mse": [
+            0.16,
+            0.24
+          ]
+        },
+        "changed_case": "An RMSE displayed as 0.4 bounds the exact MSE above by 0.2025, below 0.21. The second model wins.",
+        "wrong_approach": "Take the square root of an already rounded MSE or permit ranking reversal.",
+        "counterexample": "MSEs 0.16 and 0.24 tie on display while the roots display as 0.4 and 0.5. Monotone operations cannot reverse a strict order.",
+        "student_prompt_sha256": "8444148790238354a8467d067f4367d560718e4c5e8a1621b61c255d388b7521",
+        "status": "checked",
+        "answer_and_feedback_sha256": "32328630a8cfacad1c5661ec91d9429b0feeae2fca2680b0b098f92a7948f7e2"
+      },
+      "single_answer_index": 4,
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 3,
+      "kind": "selected",
+      "area": "gradient_descent",
+      "reasoning": "intersect inequalities",
+      "sources": [
+        "KOAI27"
+      ],
+      "earliest_section": "Book 2 section 1",
+      "prerequisite_cell": "R:errors",
+      "explanation": [
+        "L:difference",
+        "L:step",
+        "L:read-step"
+      ],
+      "practice": [
+        "L:steps"
+      ],
+      "decision": "Find the exact set of updates that cross the minimizer yet reduce the loss.",
+      "adaptation": "The public topic is excessive learning rates. The book discusses contraction about a minimum. Here crossing and contraction must both hold in one step on a different quadratic.",
+      "expected": "Option 1. The updated weight is 3 minus 16 times the rate. The required open interval is (1/4,1/2).",
+      "wrong_approach": "Include the exact minimum or a step returning to the initial loss.",
+      "changed_case": "Double the loss and obtain the open interval (1/8,1/4).",
+      "feedback_link": "Checking each endpoint makes the strict inequalities visible. Doubling the objective separates the loss landscape from the step length.",
+      "technical_anchors": [
+        3
+      ],
+      "cells": {
+        "student": [
+          "w3-03-prompt",
+          "w3-03-answer"
+        ],
+        "teacher": [
+          "w3-03-prompt",
+          "w3-03-key",
+          "w3-03-feedback"
+        ],
+        "worked_answer": "w3-03-key",
+        "feedback": "w3-03-feedback"
+      },
+      "student_source_sha256": "1a7fb2b1bf89de03249920ebf0e39c083aafee8c1c91a7a7c2604aa2ba675d7c",
+      "teacher_source_sha256": "d7114406f04b627251e291ef58f73cde611d4d09957f5a19540ab2e39164935d",
+      "revision_history": [
+        "v3",
+        "v4",
+        "v6",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Solve both strict equalities for a quadratic, check both endpoints and 1000 positive learning rates in each configuration.",
+        "observed": {
+          "option": 1,
+          "open": [
+            "1/4",
+            "1/2"
+          ],
+          "endpoint_weight_loss": [
+            [
+              -1.0,
+              3.0
+            ],
+            [
+              -5.0,
+              35.0
+            ]
+          ]
+        },
+        "changed_case": {
+          "open": [
+            "1/8",
+            "1/4"
+          ],
+          "endpoint_weight_loss": [
+            [
+              -1.0,
+              6.0
+            ],
+            [
+              -5.0,
+              70.0
+            ]
+          ]
+        },
+        "wrong_approach": "Count reaching the minimum or returning to the original loss as a valid strict crossing and improvement.",
+        "counterexample": "At 1/4, w=-1. At 1/2, w=-5 and the loss equals the initial 35. At 3/4, the loss increases.",
+        "student_prompt_sha256": "aa2baef368f76d955edc265ff99be58065b7d97d455746c7fb93c8191862688b",
+        "status": "checked",
+        "answer_and_feedback_sha256": "5593518f3b5e0597ae6b9ee9115bdcf3028baa0843f30f0eadcd37a77ab97aa2"
+      },
+      "single_answer_index": 1,
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 4,
+      "kind": "selected",
+      "area": "regularization",
+      "reasoning": "track normalization",
+      "sources": [
+        "KOAI10"
+      ],
+      "earliest_section": "Book 2 section 3",
+      "prerequisite_cell": "R:errors",
+      "explanation": [
+        "L:penalty",
+        "L:shrink"
+      ],
+      "practice": [
+        "L:penalty-code"
+      ],
+      "decision": "Preserve the relative contribution of the penalty under uniform row replication.",
+      "adaptation": "The example distinguishes L1 and L2. Embedded task 8 changes feature units. This problem duplicates rows and compares two stated denominators.",
+      "expected": "Option 3. Double the Ridge penalty and leave Lasso fixed under the stated losses. Both intercepts are unpenalized.",
+      "wrong_approach": "Rescale both penalties in the same way without inspecting the error term.",
+      "changed_case": "With SSE divided by n in Ridge, its strength stays fixed.",
+      "feedback_link": "A numerical counterexample rejects changing both or neither. The retry changes the loss normalization alone.",
+      "technical_anchors": [
+        4,
+        5
+      ],
+      "cells": {
+        "student": [
+          "w3-04-prompt",
+          "w3-04-answer"
+        ],
+        "teacher": [
+          "w3-04-prompt",
+          "w3-04-key",
+          "w3-04-feedback"
+        ],
+        "worked_answer": "w3-04-key",
+        "feedback": "w3-04-feedback"
+      },
+      "student_source_sha256": "0067081f3a5681364f4b2b36096e97a5f62e94ee8b1a527ff2c6cd1c1ac768fe",
+      "teacher_source_sha256": "8f428f24f3adfd9ab5683424328f74dc7432c91d59a3f699c310281acb5f5f2b",
+      "revision_history": [
+        "Pilot 1",
+        "Pilot 2",
+        "v3",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Compare relative penalty weights and fit all four alternatives to x = (-1,1), y = (5,11) duplicated uniformly. Original alphas 2 and 1.",
+        "observed": {
+          "option": 3,
+          "base": [
+            1.4999999999999996,
+            2.0
+          ],
+          "options": [
+            [
+              2.0,
+              2.0
+            ],
+            [
+              1.5,
+              1.0
+            ],
+            [
+              1.5,
+              2.0
+            ],
+            [
+              2.4000000000000004,
+              2.0
+            ]
+          ]
+        },
+        "changed_case": "For SSE/n + lambda*||w||^2, leave lambda fixed. A value of 1 gives 1.5 before and after duplication.",
+        "wrong_approach": "Preserve both penalties or double both penalties.",
+        "counterexample": "With unchanged alpha, Ridge moves from 1.5 to 2. Doubling both moves the Lasso slope from 2 to 1.",
+        "student_prompt_sha256": "75c2b1ddf59ed3b5d50724b38b7007d21913874c1bd873397b53be253274f774",
+        "status": "checked",
+        "answer_and_feedback_sha256": "e7d68478b4d6e243433fead35465cd5139600abf6731ee94989ae983cc9681c9"
+      },
+      "single_answer_index": 3,
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 5,
+      "kind": "selected",
+      "area": "model_selection",
+      "reasoning": "bound an incomplete comparison",
+      "sources": [
+        "Field",
+        "KOAI30"
+      ],
+      "earliest_section": "Book 1 section 2",
+      "prerequisite_cell": "W:missing-idea",
+      "explanation": [
+        "R:errors"
+      ],
+      "practice": [
+        "R:error-code"
+      ],
+      "decision": "Decide every attainable comparison on the common set when a bounded prediction is missing.",
+      "adaptation": "The regional score illustrates loss of detail. Here the mechanism is a missing prediction on one photo. Embedded task 2 gives all scores and no reconstruction is required.",
+      "expected": "Option 2. The completed MAE is between 7/8 and 12/8. Both a win and a tie for B occur.",
+      "wrong_approach": "Use seven photos to choose the winner over a model evaluated on eight.",
+      "changed_case": "At final target 0 with A held at 1.5 and B's first seven unchanged, B can win, tie or lose.",
+      "feedback_link": "The two extreme predictions establish the original bound. Moving the last target to an endpoint tests dependence on the numerical range.",
+      "technical_anchors": [
+        2
+      ],
+      "cells": {
+        "student": [
+          "w3-05-prompt",
+          "w3-05-answer"
+        ],
+        "teacher": [
+          "w3-05-prompt",
+          "w3-05-key",
+          "w3-05-feedback"
+        ],
+        "worked_answer": "w3-05-key",
+        "feedback": "w3-05-feedback"
+      },
+      "student_source_sha256": "b852ad3254d9b0bf4440cb3359b1b530c2881b933214b8c2e6187cd05ce48316",
+      "teacher_source_sha256": "ec198492acd71ed2afc0345125f44f730ea8f87c6437563aed61d01172c859e5",
+      "revision_history": [
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Evaluate MAE at the kink, both endpoints and the tie point. The score is affine between consecutive break points.",
+        "observed": {
+          "option": 2,
+          "minimum": "7/8",
+          "maximum": "3/2",
+          "scores_at_0_5_10": [
+            "3/2",
+            "7/8",
+            "3/2"
+          ],
+          "sign": [
+            -1,
+            0
+          ]
+        },
+        "changed_case": {
+          "minimum": "7/8",
+          "maximum": "17/8",
+          "scores_at_0_5_10": [
+            "7/8",
+            "3/2",
+            "17/8"
+          ],
+          "sign": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "wrong_approach": "Compare seven photos with eight and assume B must win.",
+        "counterexample": "A prediction of zero for photo 8 produces a tie at 1.5. Five produces 7/8. No allowed value can produce a larger MAE than A.",
+        "student_prompt_sha256": "88ac0bbaa465f1aa4ec6769d5e1f1f89bfa608946f5c6de38cad0990e0e5342c",
+        "status": "checked",
+        "answer_and_feedback_sha256": "e7414c930da603d303bfa4e3eba24c78ea8660d83da4923853df095a3390ea0c"
+      },
+      "single_answer_index": 2,
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 6,
+      "kind": "written",
+      "area": "linear_regression",
+      "reasoning": "construct and prove invariance",
+      "sources": [
+        "KOAI8"
+      ],
+      "earliest_section": "Book 1 section 7",
+      "prerequisite_cell": "W:csv-idea",
+      "explanation": [
+        "R:least-squares",
+        "R:linear"
+      ],
+      "practice": [
+        "R:least-code"
+      ],
+      "decision": "Separate uniqueness of the fitted line for each pairing from uniqueness of its value across all pairings.",
+      "adaptation": "The public example concerns a unique solution at fixed data. Embedded task 4 varies coefficient identifiability. Here one input-target pairing is known, and each completed table has a unique line.",
+      "expected": "Slopes 2 and -2.8 are feasible. The only common prediction among the queried inputs is 4 at x=1.5.",
+      "wrong_approach": "Use the same sorted targets or infer the slope from marginal averages.",
+      "changed_case": "A known sum of products of 30 gives the intercept 2.2.",
+      "feedback_link": "The two counterexamples respect the fixed pair. One additional sufficient statistic identifies the missing intercept.",
+      "technical_anchors": [
+        1
+      ],
+      "cells": {
+        "student": [
+          "w3-06-prompt",
+          "w3-06-answer"
+        ],
+        "teacher": [
+          "w3-06-prompt",
+          "w3-06-key",
+          "w3-06-feedback"
+        ],
+        "worked_answer": "w3-06-key",
+        "feedback": "w3-06-feedback"
+      },
+      "student_source_sha256": "ecbb328060e259c6bc9646eaa2048eabbfbedee6aa96b59d14afcc7f28b1071a",
+      "teacher_source_sha256": "5660df4a4bbdf0f666717065d8a1cd1edfb24c767dbdb75df251efb676c5cecc",
+      "revision_history": [
+        "v3",
+        "v6",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Fit all six pairings that honor x=1 and y=6. Test all three query points.",
+        "observed": {
+          "permutations": [
+            {
+              "y": [
+                0,
+                6,
+                2,
+                8
+              ],
+              "slope": 2.0,
+              "xy": 34,
+              "forecast": [
+                1.0,
+                4.0,
+                7.0
+              ]
+            },
+            {
+              "y": [
+                0,
+                6,
+                8,
+                2
+              ],
+              "slope": 0.8,
+              "xy": 28,
+              "forecast": [
+                2.8,
+                4.0,
+                5.2
+              ]
+            },
+            {
+              "y": [
+                2,
+                6,
+                0,
+                8
+              ],
+              "slope": 1.2,
+              "xy": 30,
+              "forecast": [
+                2.2,
+                4.0,
+                5.8
+              ]
+            },
+            {
+              "y": [
+                2,
+                6,
+                8,
+                0
+              ],
+              "slope": -0.4,
+              "xy": 22,
+              "forecast": [
+                4.6,
+                4.0,
+                3.4
+              ]
+            },
+            {
+              "y": [
+                8,
+                6,
+                0,
+                2
+              ],
+              "slope": -2.4,
+              "xy": 12,
+              "forecast": [
+                7.6,
+                4.0,
+                0.4
+              ]
+            },
+            {
+              "y": [
+                8,
+                6,
+                2,
+                0
+              ],
+              "slope": -2.8,
+              "xy": 10,
+              "forecast": [
+                8.2,
+                4.0,
+                -0.2
+              ]
+            }
+          ],
+          "only_common_prediction": [
+            1.5,
+            4
+          ]
+        },
+        "changed_case": "With sum(x*y)=30, every admissible intercept is 2.2.",
+        "wrong_approach": "Expect the same slope from the same separate lists of inputs and targets.",
+        "counterexample": "Two valid tables have slopes +2 and -2.8. Sorting y would also break the known pair.",
+        "student_prompt_sha256": "6f323d40df384a6924e09ce944584af0936d60a78b0888320a2b0b42a85e98b4",
+        "status": "checked",
+        "answer_and_feedback_sha256": "0fb01e6faa0e2a1505aed96cfdefdf93b1eef80129cbd316cbe53915bff7e094"
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 7,
+      "kind": "written",
+      "area": "errors_and_scoring",
+      "reasoning": "prove a sharp bound",
+      "sources": [
+        "Field",
+        "KOAI30"
+      ],
+      "earliest_section": "Book 1 section 2",
+      "prerequisite_cell": "W:report-idea",
+      "explanation": [
+        "R:errors",
+        "R:loss-principle"
+      ],
+      "practice": [
+        "R:error-code"
+      ],
+      "decision": "Derive a sharp individual error bound and decide if aggregate statistics certify every observation.",
+      "adaptation": "Regional MAE is an aggregate. This new task adds a signed mean, constructs opposite decisions under a per-part tolerance and tests the course loss choice on the same six parts. Embedded task 1 starts with full errors.",
+      "expected": "The two sign totals are 6 mm each. A largest error of 6 is attainable. The same two averages also permit every part to satisfy 5 mm.",
+      "wrong_approach": "Treat a small average as a guarantee for every part or allocate all 12 mm to one error.",
+      "changed_case": "Residuals of magnitude 3 for B give MAE 3 versus 2 but MSE 9 versus 12. Halving all residuals preserves both rankings and now both models pass.",
+      "feedback_link": "The constructive pair separates feasibility from certainty. The last contrast refers only to rankings, since the exact two metrics can reveal more.",
+      "technical_anchors": [
+        2
+      ],
+      "cells": {
+        "student": [
+          "w3-07-prompt",
+          "w3-07-answer"
+        ],
+        "teacher": [
+          "w3-07-prompt",
+          "w3-07-key",
+          "w3-07-feedback"
+        ],
+        "worked_answer": "w3-07-key",
+        "feedback": "w3-07-feedback"
+      },
+      "student_source_sha256": "13108bf23adfee0935903119a3cc82b949fafc8092fb5ccaeae6c64acbfdd54e",
+      "teacher_source_sha256": "32815580921b4681d3ed89f849f9628fdd2e9df33d82f8cf43dd2dd81df52b9c",
+      "revision_history": [
+        "Pilot 1",
+        "Pilot 2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Bound every positive and negative error by the corresponding sign total. Verify the extremizers and opposite usability decisions.",
+        "observed": {
+          "positive_negative_max": [
+            6.0,
+            6.0,
+            6
+          ],
+          "fails": [
+            6,
+            -6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "passes": [
+            5,
+            1,
+            -5,
+            -1,
+            0,
+            0
+          ]
+        },
+        "changed_case": {
+          "errors": [
+            [
+              6,
+              -6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              -3,
+              3,
+              -3,
+              3,
+              -3
+            ]
+          ],
+          "mae": [
+            2.0,
+            3.0
+          ],
+          "mse": [
+            12.0,
+            9.0
+          ],
+          "within_limit": [
+            false,
+            true
+          ],
+          "after_halving": {
+            "maximum": [
+              3,
+              1.5
+            ],
+            "mae": [
+              1,
+              1.5
+            ],
+            "mse": [
+              3,
+              2.25
+            ],
+            "within_limit": [
+              true,
+              true
+            ]
+          }
+        },
+        "wrong_approach": "Treat a small mean absolute error as a per-part guarantee.",
+        "counterexample": "The first two error arrays have identical signed mean and MAE. Only the second meets the 5 mm limit.",
+        "student_prompt_sha256": "22faf212341187887978b90979fde3d08a67fba5ede249b5ae9e776206fd15c2",
+        "status": "checked",
+        "answer_and_feedback_sha256": "a645822a3a1a754a63be7faf2a6ec49b69c9735a207f23180748a6c95aa1df5e"
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 8,
+      "kind": "written",
+      "area": "gradient_descent",
+      "reasoning": "construct opposite updates",
+      "sources": [
+        "KOAI27"
+      ],
+      "earliest_section": "Book 2 section 2",
+      "prerequisite_cell": "R:errors",
+      "explanation": [
+        "L:batch",
+        "L:trace"
+      ],
+      "practice": [
+        "L:gradient-code"
+      ],
+      "decision": "Recover which parts of a gradient are identifiable from a common loss and residual multiset.",
+      "adaptation": "The public item describes instability. In embedded task 7 students update known coefficients with known ordered rows. This task requires constructing missing target assignments for opposite directions.",
+      "expected": "Two feasible assignments yield plus or minus 3 times the learning rate. The updated intercept is always zero.",
+      "wrong_approach": "Use equal MSE and zero mean error to conclude both updates are identical.",
+      "changed_case": "The target order (-1,1,1,-1) leaves both parameters unchanged despite MSE 1.",
+      "feedback_link": "Swapping error-to-input assignments changes only the slope gradient. A stationary example tests the difference between nonzero loss and nonzero gradient.",
+      "technical_anchors": [
+        3
+      ],
+      "cells": {
+        "student": [
+          "w3-08-prompt",
+          "w3-08-answer"
+        ],
+        "teacher": [
+          "w3-08-prompt",
+          "w3-08-key",
+          "w3-08-feedback"
+        ],
+        "worked_answer": "w3-08-key",
+        "feedback": "w3-08-feedback"
+      },
+      "student_source_sha256": "2b91d9cb3480a4d7982779a7cd9e2af3cde18f93d2df1cc9081f550f34c53416",
+      "teacher_source_sha256": "b43ba85baaedb77256a641c983a7978f4446b55d9a3eb038c2cdfe5908fbaa7d",
+      "revision_history": [
+        "Pilot 1",
+        "Pilot 2",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Enumerate all six target assignments. Evaluate symmetric differences of empirical MSE for both parameters.",
+        "observed": {
+          "cases": [
+            {
+              "y": [
+                -1,
+                -1,
+                1,
+                1
+              ],
+              "w_over_eta": 3.0,
+              "b_over_eta": 0.0
+            },
+            {
+              "y": [
+                -1,
+                1,
+                -1,
+                1
+              ],
+              "w_over_eta": 1.0,
+              "b_over_eta": 0.0
+            },
+            {
+              "y": [
+                -1,
+                1,
+                1,
+                -1
+              ],
+              "w_over_eta": 0.0,
+              "b_over_eta": 0.0
+            },
+            {
+              "y": [
+                1,
+                -1,
+                -1,
+                1
+              ],
+              "w_over_eta": 0.0,
+              "b_over_eta": 0.0
+            },
+            {
+              "y": [
+                1,
+                -1,
+                1,
+                -1
+              ],
+              "w_over_eta": -1.0,
+              "b_over_eta": 0.0
+            },
+            {
+              "y": [
+                1,
+                1,
+                -1,
+                -1
+              ],
+              "w_over_eta": -3.0,
+              "b_over_eta": 0.0
+            }
+          ]
+        },
+        "changed_case": {
+          "y": [
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "w_over_eta": 0.0,
+          "b_over_eta": 0.0
+        },
+        "wrong_approach": "Infer an identical update direction from a common loss and zero average error.",
+        "counterexample": "Two assignments with MSE 1 give slopes +3 eta and -3 eta. Both intercepts remain zero.",
+        "student_prompt_sha256": "4ce0bfb6ddb2ec486cb13fa36cff4d45cfa7faeb7e4cbc63dd215a35c1bd6814",
+        "status": "checked",
+        "answer_and_feedback_sha256": "e8bcd1baceadd69285fff8acd7d60bed960d82d3a41b9d89863737dfdb280c06"
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 9,
+      "kind": "written",
+      "area": "regularization",
+      "reasoning": "solve a shared threshold",
+      "sources": [
+        "KOAI10"
+      ],
+      "earliest_section": "Book 2 section 3",
+      "prerequisite_cell": "R:least-squares",
+      "explanation": [
+        "L:shrink",
+        "L:penalty",
+        "L:scale-penalty"
+      ],
+      "practice": [
+        "L:penalty-code"
+      ],
+      "decision": "Determine a common penalty interval that zeroes one centered slope while preserving a negative one.",
+      "adaptation": "The example identifies exact sparsity. Embedded task 8 evaluates supplied strengths. Here the student derives a common feasible interval, the two endpoint decisions and both predictions' behavior.",
+      "expected": "The interval is [2,4). A predicts 10 kWh and B decreases as x increases.",
+      "wrong_approach": "Drop the absolute value in the zero condition for a negative correlation.",
+      "changed_case": "Doubling both input columns changes the common interval to [4,8).",
+      "feedback_link": "The negative correlation for B invalidates a one-sided test. The rescaling check recovers the dependence of the threshold on units.",
+      "technical_anchors": [
+        5
+      ],
+      "cells": {
+        "student": [
+          "w3-09-prompt",
+          "w3-09-answer"
+        ],
+        "teacher": [
+          "w3-09-prompt",
+          "w3-09-key",
+          "w3-09-feedback"
+        ],
+        "worked_answer": "w3-09-key",
+        "feedback": "w3-09-feedback"
+      },
+      "student_source_sha256": "a80587b995b6a0152dd5aea401436a10e8ad886f783a466ea3d4bf13acb2ca80",
+      "teacher_source_sha256": "a77d76075c75984eee5f07c530758b3a4b2093f7cb34064c65c2def823b06120",
+      "revision_history": [
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Find the thresholds from the objective. Check direct Lasso estimates on both sides and at both thresholds.",
+        "observed": {
+          "left_closed_right_open": [
+            2.0,
+            4.0
+          ],
+          "near_boundary_slopes": [
+            [
+              1.999,
+              0.00039999999999995595,
+              -0.8004
+            ],
+            [
+              2.0,
+              0.0,
+              -0.8
+            ],
+            [
+              3.0,
+              0.0,
+              -0.4
+            ],
+            [
+              3.999,
+              0.0,
+              -0.00039999999999995595
+            ],
+            [
+              4.0,
+              0.0,
+              0.0
+            ],
+            [
+              4.001,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "changed_case": {
+          "left_closed_right_open": [
+            4.0,
+            8.0
+          ],
+          "near_boundary_slopes": [
+            [
+              3.999,
+              9.999999999998899e-05,
+              -0.40009999999999996
+            ],
+            [
+              4.0,
+              0.0,
+              -0.4
+            ],
+            [
+              6.0,
+              0.0,
+              -0.2
+            ],
+            [
+              7.999,
+              0.0,
+              -0.0001000000000000334
+            ],
+            [
+              8.0,
+              0.0,
+              0.0
+            ],
+            [
+              8.001,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "wrong_approach": "Use a one-sided signed threshold for a negative association.",
+        "counterexample": "At alpha = 2, A has slope 0 and B has slope -0.8. At alpha = 4 both are zero.",
+        "student_prompt_sha256": "88ef6790d0ae1602042652a0707de110d69de44303ec1de20dcf937cc834f603",
+        "status": "checked",
+        "answer_and_feedback_sha256": "77a5e13f46eccd757827bedad4d26be5a9b739e5c3d9337f9c8d390163d51aa8"
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 10,
+      "kind": "written",
+      "area": "model_selection",
+      "reasoning": "design a matched experiment",
+      "sources": [
+        "KOAI20"
+      ],
+      "earliest_section": "Book 2 section 4",
+      "prerequisite_cell": "M:767b2e69",
+      "explanation": [
+        "L:complexity",
+        "L:curve-read",
+        "L:comparison",
+        "L:comparison-read"
+      ],
+      "practice": [
+        "L:curve-code",
+        "L:comparison-code"
+      ],
+      "decision": "Use one additional fit to disentangle model degree from a change in the training set.",
+      "adaptation": "The official example asks about a typical fit pattern. Embedded task 9 varies validation support. The new experiment has two confounded changes and permits only one extra fit on the larger training set.",
+      "expected": "Fit a line to the same 80 cases. The changes are -8 and +1. A single observed increase cannot establish overfitting. Compare training and validation behavior against alternatives for both diagnoses.",
+      "wrong_approach": "Attribute all seven units to degree or add the quadratic on the smaller training set.",
+      "changed_case": "On 40 cases the quadratic changes the score by -3. On 80 it changes the score by +1.",
+      "feedback_link": "A controlled contrast and its reverse sign at another sample size test the causal overclaim. Fit diagnosis stays written.",
+      "technical_anchors": [
+        6
+      ],
+      "cells": {
+        "student": [
+          "w3-10-prompt",
+          "w3-10-answer"
+        ],
+        "teacher": [
+          "w3-10-prompt",
+          "w3-10-key",
+          "w3-10-feedback"
+        ],
+        "worked_answer": "w3-10-key",
+        "feedback": "w3-10-feedback"
+      },
+      "student_source_sha256": "716f5ae25efac7a5b0c470a41f447d96c726b5be2d12066d4ff9eeabbbc8d55e",
+      "teacher_source_sha256": "4a039335b7e70bea8b011dcac3b51bd09bc07872e183cad0af6e0717276dcfa6",
+      "revision_history": [
+        "v3",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Check the fixed-size comparison, both signed changes and the changed design numerically. The interpretation of fit is reviewed by reading.",
+        "observed": {
+          "required_training_size_degree_score": [
+            80,
+            1,
+            4
+          ],
+          "changes": [
+            -8,
+            1
+          ],
+          "total": -7
+        },
+        "changed_case": {
+          "quadratic_minus_linear_at_40_and_80": [
+            -3,
+            1
+          ]
+        },
+        "wrong_approach": "Attribute the full reduction to degree despite changing the data.",
+        "counterexample": "The matched comparison on 80 training cases raises validation MSE by 1. The variant lowers it by 3 on 40 cases.",
+        "student_prompt_sha256": "5d56b766c8ba4516e45fc5d45a109019bb31f56494c9adbed17b97bfd8d71ab9",
+        "status": "checked",
+        "answer_and_feedback_sha256": "eb6c299286770f92174733458f8b6c640c84bf27fc0e73874cfba037e84b573b"
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 11,
+      "kind": "code",
+      "area": "linear_regression",
+      "reasoning": "compute a lower bound",
+      "sources": [
+        "Hyperspace",
+        "KOAI8"
+      ],
+      "earliest_section": "Book 1 section 6",
+      "prerequisite_cell": "W:features-idea",
+      "explanation": [
+        "R:constant-proof",
+        "R:design",
+        "R:linear"
+      ],
+      "practice": [
+        "R:constant-code",
+        "R:fit-code",
+        "W:group-summary"
+      ],
+      "decision": "Find irreducible error from indistinguishable inputs and separate it from a restriction to a straight line.",
+      "adaptation": "The IOAI task restricts features and the estimator. Embedded task 5 engineers an invariant feature. In this item each representation is fixed and the hypothesis class changes.",
+      "expected": "The unrestricted lower bounds are [4,0,0]. Only C is exact under an affine predictor. B retains all distinctions but three points are not collinear.",
+      "wrong_approach": "Fit a line immediately, or give each distinct input the same weight in the outer average.",
+      "changed_case": "A single constant column gives prediction 2 and minimum MSE 4.8.",
+      "feedback_link": "Contrast A's collisions with the noncollinearity of B. A constant feature reduces the exercise to the preceding one-group proof.",
+      "technical_anchors": [
+        1
+      ],
+      "cells": {
+        "student": [
+          "w3-11-prompt",
+          "w3-11-data",
+          "w3-11-starter",
+          "w3-11-run",
+          "w3-11-answer"
+        ],
+        "teacher": [
+          "w3-11-prompt",
+          "w3-11-data",
+          "w3-11-method",
+          "w3-11-solution",
+          "w3-11-run",
+          "w3-11-key",
+          "w3-11-feedback"
+        ],
+        "worked_answer": "w3-11-key",
+        "feedback": "w3-11-feedback"
+      },
+      "student_source_sha256": "10049bb4edcac78ed51948852caf632892e081076e23ea3bf93f863e43c0d796",
+      "teacher_source_sha256": "c93b3312e7942eadfad915a65a98b39c6e9b2c8a4052c01adb62aeef4e34ea02",
+      "revision_history": [
+        "v1",
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Group totals and the sum of squares identity using rational arithmetic.",
+        "observed": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "changed_case": [
+          4.8
+        ],
+        "counterexample": "Column B maps 0, 1, 2 to 0, 2, 6. A perfect lookup and a nonzero best linear error coexist.",
+        "status": "checked"
+      },
+      "executable_evidence": {
+        "function": "minimum_mse",
+        "cases": 384,
+        "breakdown": {
+          "targeted": 8,
+          "exhaustive": 216,
+          "random": 160
+        },
+        "case_log_sha256": "ac5fe043fbd2ca23adc01e1e62a007be04b651053b3561614d9161c933860c25",
+        "teacher_function_sha256": "76bed8180eec8eea0a0b324e804507ee2e5ca8773e0060a7ccdc1011d91f0ceb",
+        "boundaries": [
+          "one sample",
+          "different group sizes",
+          "all unique nonlinear",
+          "fractional means",
+          "upper dimensions",
+          "permuted features and rows"
+        ],
+        "wrong_implementations_rejected": 6,
+        "failure_witnesses": {
+          "one mean for all inputs": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[4.8, 4.8, 4.8]",
+            "expected": "[4.0, 0.0, 0.0]"
+          },
+          "fit a separate output for every row": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[0.0, 0.0, 0.0]",
+            "expected": "[4.0, 0.0, 0.0]"
+          },
+          "round fitted values": {
+            "case_index": 5,
+            "name": "fractional means",
+            "actual": "[7.25]",
+            "expected": "[7.166666666666667]"
+          },
+          "absolute in place of squared error": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[1.6, 0.0, 0.0]",
+            "expected": "[4.0, 0.0, 0.0]"
+          },
+          "use number of groups as denominator": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[6.666666666666667, 0.0, 0.0]",
+            "expected": "[4.0, 0.0, 0.0]"
+          },
+          "read the first column for every result": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[4.0, 4.0, 4.0]",
+            "expected": "[4.0, 0.0, 0.0]"
+          }
+        }
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 12,
+      "kind": "code",
+      "area": "errors_and_scoring",
+      "reasoning": "reconstruct a pooled score",
+      "sources": [
+        "Chicken",
+        "Hyperspace"
+      ],
+      "earliest_section": "Book 1 section 9",
+      "prerequisite_cell": "M:a99596fe",
+      "explanation": [
+        "R:counts",
+        "R:errors"
+      ],
+      "practice": [
+        "R:counts-code",
+        "R:error-code"
+      ],
+      "decision": "Reconstruct pooled RMSE without individual residuals and determine which aggregation changes the winners.",
+      "adaptation": "The counting task aggregates densities before scoring. Hyperspace uses RMSE. Embedded task 6 clips normalized MAE. The transfer here recovers squared sums from exact summaries and group sizes.",
+      "expected": "B and C tie on the site mean. A alone wins across all segments. Weight squared RMSE by count before taking one square root.",
+      "wrong_approach": "Average the RMSEs with count weights instead of pooling squared errors.",
+      "changed_case": "At equal counts the site tie remains, but C alone minimizes pooled RMSE.",
+      "feedback_link": "An incorrect weighted average can accidentally choose A. Exact values and an equal-count retest distinguish the two rules.",
+      "technical_anchors": [
+        2
+      ],
+      "cells": {
+        "student": [
+          "w3-12-prompt",
+          "w3-12-data",
+          "w3-12-starter",
+          "w3-12-run",
+          "w3-12-answer"
+        ],
+        "teacher": [
+          "w3-12-prompt",
+          "w3-12-data",
+          "w3-12-method",
+          "w3-12-solution",
+          "w3-12-run",
+          "w3-12-key",
+          "w3-12-feedback"
+        ],
+        "worked_answer": "w3-12-key",
+        "feedback": "w3-12-feedback"
+      },
+      "student_source_sha256": "3f5822083083d8701ca23a037525ded57f14c8e495840ad6821b7c7fe13cd6d3",
+      "teacher_source_sha256": "e9bba9d8a462f801d7115b0f39880b02f27cbf48696fce5644ff9b0ad39291b2",
+      "revision_history": [
+        "v1",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Exact size-weighted sums of squares followed by one final root.",
+        "observed": [
+          [
+            3.0,
+            1.8439088914585775
+          ],
+          [
+            2.0,
+            2.8635642126552705
+          ],
+          [
+            2.0,
+            2.0
+          ]
+        ],
+        "changed_case": [
+          [
+            3.0,
+            3.605551275463989
+          ],
+          [
+            2.0,
+            2.23606797749979
+          ],
+          [
+            2.0,
+            2.0
+          ]
+        ],
+        "counterexample": "For model A, 1.4 from count-weighting raw roots differs from sqrt(3.4).",
+        "status": "checked"
+      },
+      "executable_evidence": {
+        "function": "rmse_scores",
+        "cases": 248,
+        "breakdown": {
+          "targeted": 7,
+          "exhaustive": 81,
+          "random": 160
+        },
+        "case_log_sha256": "4eaaec84b94c7aad22740ab0b64e5f2f2bcb3fd02aac30c1a9aabb79990fbe9a",
+        "teacher_function_sha256": "f14d06addac601aeac22afff69de6d34652cb6f375a036e7ec20bb844152f914",
+        "boundaries": [
+          "one site one model",
+          "zero and maximum",
+          "non-square data",
+          "permuted sites",
+          "upper dimensions"
+        ],
+        "wrong_implementations_rejected": 5,
+        "failure_witnesses": {
+          "average RMSE instead of pooling squares": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(3.0, 3.0), (2.0, 2.0), (2.0, 2.0)]",
+            "expected": "[(3.0, 1.8439088914585775), (2.0, 2.8635642126552705), (2.0, 2.0)]"
+          },
+          "weight raw RMSE by counts": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(3.0, 1.4), (2.0, 2.8), (2.0, 2.0)]",
+            "expected": "[(3.0, 1.8439088914585775), (2.0, 2.8635642126552705), (2.0, 2.0)]"
+          },
+          "discard unequal counts": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(3.0, 3.605551275463989), (2.0, 2.23606797749979), (2.0, 2.0)]",
+            "expected": "[(3.0, 1.8439088914585775), (2.0, 2.8635642126552705), (2.0, 2.0)]"
+          },
+          "forget final root": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(3.0, 3.4), (2.0, 8.2), (2.0, 4.0)]",
+            "expected": "[(3.0, 1.8439088914585775), (2.0, 2.8635642126552705), (2.0, 2.0)]"
+          },
+          "swap sites and counts": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(3.0, 4.753945729601885), (2.0, 1.3416407864998738), (2.0, 2.0)]",
+            "expected": "[(3.0, 1.8439088914585775), (2.0, 2.8635642126552705), (2.0, 2.0)]"
+          }
+        }
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 13,
+      "kind": "code",
+      "area": "gradient_descent",
+      "reasoning": "diagnose update logs",
+      "sources": [
+        "KOAI27"
+      ],
+      "earliest_section": "Book 2 section 2",
+      "prerequisite_cell": "R:linear",
+      "explanation": [
+        "L:batch",
+        "L:trace",
+        "L:np-gradient"
+      ],
+      "practice": [
+        "L:gradient-code"
+      ],
+      "decision": "Infer whether recorded weight and intercept pairs fit simultaneous updates, sequential updates, both, or neither.",
+      "adaptation": "embedded task 7 and the learning-rate example motivate update checks. Here a reverse diagnosis is required on noncentered inputs, including a corrupted coordinate and indistinguishable cases.",
+      "expected": "The records are sequential, simultaneous, both and inconsistent. The slope gradient of record three is zero. Check both coordinates at the specified inclusive tolerance.",
+      "wrong_approach": "Use a recorded new weight without checking it or stop at the first possible interpretation.",
+      "changed_case": "With centered inputs the two intercept gradients agree even when the weight changes.",
+      "feedback_link": "One case forces a weight check. The changed case provides a different explanation for indistinguishability. Decimal conversion only resolves the stated boundary.",
+      "technical_anchors": [
+        3,
+        7
+      ],
+      "cells": {
+        "student": [
+          "w3-13-prompt",
+          "w3-13-data",
+          "w3-13-starter",
+          "w3-13-run",
+          "w3-13-answer"
+        ],
+        "teacher": [
+          "w3-13-prompt",
+          "w3-13-data",
+          "w3-13-method",
+          "w3-13-solution",
+          "w3-13-run",
+          "w3-13-key",
+          "w3-13-feedback"
+        ],
+        "worked_answer": "w3-13-key",
+        "feedback": "w3-13-feedback"
+      },
+      "student_source_sha256": "3b6da2c23ad7834aff065ed47bb5598601101b660d27655d274678b6cb5ddce3",
+      "teacher_source_sha256": "f82678cdae8b125612f4ca4b25035e3a10133cdb017393ee25602cf40354a564",
+      "revision_history": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Expanded MSE polynomial in the input moments, with exact decimal ratios for both timestamps.",
+        "observed": [
+          "순차",
+          "동시",
+          "둘 다",
+          "불일치"
+        ],
+        "changed_case": [
+          "둘 다"
+        ],
+        "counterexample": "Record 4 has the apparent simultaneous intercept but an impossible weight. Record 3 satisfies both rules.",
+        "status": "checked"
+      },
+      "executable_evidence": {
+        "function": "step_types",
+        "cases": 196,
+        "breakdown": {
+          "targeted": 9,
+          "exhaustive": 27,
+          "random": 160
+        },
+        "case_log_sha256": "94928f65bc039dced075fe369dae8eb9a34e4cc88e25fb1e00d10e4fb2784c47",
+        "teacher_function_sha256": "527cf7b81fd8a839cc93741a73e40d36bde279f0545bc29834949bee7a1b4ebc",
+        "boundaries": [
+          "absolute tolerance on w and b",
+          "decimal tolerance either side of one",
+          "weight on either side of one",
+          "use computed slope not rounded record",
+          "coincident nonzero update",
+          "unrelated new weight",
+          "upper dimensions"
+        ],
+        "wrong_implementations_rejected": 7,
+        "failure_witnesses": {
+          "use ordinary binary floats at the decimal tolerance": {
+            "case_index": 2,
+            "name": "absolute tolerance on w and b",
+            "actual": "['불일치', '불일치', '불일치', '불일치']",
+            "expected": "['둘 다', '둘 다', '불일치', '불일치']"
+          },
+          "ignore weight field": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "['순차', '동시', '둘 다', '동시']",
+            "expected": "['순차', '동시', '둘 다', '불일치']"
+          },
+          "use original slope twice": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "['불일치', '둘 다', '둘 다', '불일치']",
+            "expected": "['순차', '동시', '둘 다', '불일치']"
+          },
+          "use logged slope for the second update": {
+            "case_index": 5,
+            "name": "use computed slope not rounded record",
+            "actual": "['불일치', '동시']",
+            "expected": "['불일치', '둘 다']"
+          },
+          "return first match before checking both": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "['순차', '동시', '동시', '불일치']",
+            "expected": "['순차', '동시', '둘 다', '불일치']"
+          },
+          "exclude tolerance boundary": {
+            "case_index": 2,
+            "name": "absolute tolerance on w and b",
+            "actual": "['둘 다', '불일치', '불일치', '불일치']",
+            "expected": "['둘 다', '둘 다', '불일치', '불일치']"
+          },
+          "drop gradient factor two": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "['불일치', '불일치', '둘 다', '불일치']",
+            "expected": "['순차', '동시', '둘 다', '불일치']"
+          }
+        }
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 14,
+      "kind": "code",
+      "area": "regularization",
+      "reasoning": "test separability",
+      "sources": [
+        "KOAI10"
+      ],
+      "earliest_section": "Book 2 section 3",
+      "prerequisite_cell": "R:columns",
+      "explanation": [
+        "L:orthogonal",
+        "L:penalty",
+        "L:shrink"
+      ],
+      "practice": [
+        "L:penalty-code"
+      ],
+      "decision": "Decide when a pair of separately fitted Ridge predictors reproduces a joint model.",
+      "adaptation": "The example is about L2 shrinkage. The book has an orthogonal case and a warning about related columns. This task asks for measured disagreement, an apparent pointwise agreement and the missing cross term.",
+      "expected": "The first new row agrees at 10. The others differ. Removing one shared intercept is necessary but cannot eliminate the product sum of 2.",
+      "wrong_approach": "Conflate zero column means with zero cross product, or count the intercept twice.",
+      "changed_case": "With orthogonal columns both fits give 10 plus five thirds of x1 plus one third of x2 everywhere.",
+      "feedback_link": "The origin is an insufficient check. Switching only the training features to orthogonal columns removes the coupling.",
+      "technical_anchors": [
+        4
+      ],
+      "cells": {
+        "student": [
+          "w3-14-prompt",
+          "w3-14-data",
+          "w3-14-starter",
+          "w3-14-run",
+          "w3-14-answer"
+        ],
+        "teacher": [
+          "w3-14-prompt",
+          "w3-14-data",
+          "w3-14-method",
+          "w3-14-solution",
+          "w3-14-run",
+          "w3-14-key",
+          "w3-14-feedback"
+        ],
+        "worked_answer": "w3-14-key",
+        "feedback": "w3-14-feedback"
+      },
+      "student_source_sha256": "743507a55de04122afb4d0c5bdfe377b72903200d40245f60ecfc69d709b9044",
+      "teacher_source_sha256": "bafae836f3c1b23d71fe7a0c348ef06bab64bd50afe1c2146116638ab7d424fc",
+      "revision_history": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Rational solution of both penalized normal equations and both one-column fits.",
+        "observed": [
+          [
+            10.0,
+            10.0
+          ],
+          [
+            12.2,
+            13.166666666666664
+          ],
+          [
+            10.6,
+            10.166666666666664
+          ]
+        ],
+        "changed_case": [
+          [
+            10.0,
+            10.0
+          ],
+          [
+            12.0,
+            12.0
+          ],
+          [
+            11.333333333333334,
+            11.333333333333332
+          ]
+        ],
+        "counterexample": "The two fits agree at the origin but give 12.2 and 79/6 on (1,1).",
+        "status": "checked"
+      },
+      "executable_evidence": {
+        "function": "compare_ridge",
+        "cases": 362,
+        "breakdown": {
+          "targeted": 222,
+          "random": 140
+        },
+        "case_log_sha256": "ea1f67e2b1ebf525ceb2e2aaeca3f5a5f2b3f5aadee8828b89fd1ec0b9e130ed",
+        "teacher_function_sha256": "d3cdf82b649f58f2ec0e4b100530c343fe813e29c77018850b25ba95d043b17f",
+        "boundaries": [
+          "one sample nonzero mean",
+          "collinear columns",
+          "identical columns",
+          "constant target",
+          "one zero column",
+          "upper dimensions",
+          "nearly proportional",
+          "correlation stress"
+        ],
+        "wrong_implementations_rejected": 7,
+        "failure_witnesses": {
+          "double intercept": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(10.0, 20.0), (12.2, 23.166666666666664), (10.6, 20.166666666666664)]",
+            "expected": "[(10.0, 10.0), (12.2, 13.166666666666666), (10.6, 10.166666666666666)]"
+          },
+          "omit fitted intercept": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(0.0, -10.0), (2.2, -6.833333333333333), (0.6000000000000001, -9.833333333333334)]",
+            "expected": "[(10.0, 10.0), (12.2, 13.166666666666666), (10.6, 10.166666666666666)]"
+          },
+          "unstable default solver": {
+            "case_index": 8,
+            "name": "nearly proportional",
+            "actual": "[(-108915.12814504992, -0.014185019054182568)]",
+            "expected": "[(-108915.12852857099, -0.014185019054182544)]"
+          },
+          "drop penalty": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(10.0, 10.0), (12.999500000124812, 15.497875905836132), (10.99950049937581, 9.500874406585758)]",
+            "expected": "[(10.0, 10.0), (12.2, 13.166666666666666), (10.6, 10.166666666666666)]"
+          },
+          "combine scores as an average": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(10.0, 10.0), (12.2, 11.583333333333332), (10.6, 10.083333333333332)]",
+            "expected": "[(10.0, 10.0), (12.2, 13.166666666666666), (10.6, 10.166666666666666)]"
+          },
+          "claim that separate fits are always equivalent": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(10.0, 10.0), (13.166666666666664, 13.166666666666664), (10.166666666666664, 10.166666666666664)]",
+            "expected": "[(10.0, 10.0), (12.2, 13.166666666666666), (10.6, 10.166666666666666)]"
+          },
+          "swap new columns": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "[(10.0, 10.0), (12.2, 13.166666666666664), (9.4, 9.833333333333336)]",
+            "expected": "[(10.0, 10.0), (12.2, 13.166666666666666), (10.6, 10.166666666666666)]"
+          }
+        }
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    },
+    {
+      "n": 15,
+      "kind": "code",
+      "area": "model_selection",
+      "reasoning": "choose under a constraint",
+      "sources": [
+        "Hyperspace"
+      ],
+      "earliest_section": "Book 2 section 5",
+      "prerequisite_cell": "M:767b2e69",
+      "explanation": [
+        "L:selection",
+        "L:seal",
+        "R:baseline",
+        "R:least-squares"
+      ],
+      "practice": [
+        "L:order-check",
+        "R:fit-code",
+        "R:baseline-code",
+        "W:python-count"
+      ],
+      "decision": "Search every affordable feature subset of size zero, one or two, freeze the chosen model and predict in order.",
+      "adaptation": "IOAI limits features under a fixed linear estimator. Embedded task 10 supplies a model list. Here the learner constructs the candidate set under a budget, proves a greedy failure and ranks exact ties. All numeric sensor rules are local.",
+      "expected": "Sensors 0 and 1 cost 3, have validation MAE 0 and give [14,6,10]. Picking the best single sensor 2 consumes the same budget for MAE 0.6.",
+      "wrong_approach": "Select the best individual sensor first, omit the intercept-only model, or refit on the validation targets.",
+      "changed_case": "Budget 2 forces a choice between equally good single sensors. Sensor 0 is cheaper and predicts [12,8,10].",
+      "feedback_link": "The complete candidate table explains why greedy selection fails. The lower budget makes the cost tie-break observable. The shared helper fits only the requested columns.",
+      "technical_anchors": [
+        1,
+        6,
+        7
+      ],
+      "cells": {
+        "student": [
+          "w3-15-prompt",
+          "w3-15-help",
+          "w3-15-helper",
+          "w3-15-data",
+          "w3-15-starter",
+          "w3-15-run",
+          "w3-15-answer"
+        ],
+        "teacher": [
+          "w3-15-prompt",
+          "w3-15-help",
+          "w3-15-helper",
+          "w3-15-data",
+          "w3-15-method",
+          "w3-15-solution",
+          "w3-15-run",
+          "w3-15-key",
+          "w3-15-feedback"
+        ],
+        "worked_answer": "w3-15-key",
+        "feedback": "w3-15-feedback"
+      },
+      "student_source_sha256": "0ede838f56217517c9cba31c18dceb63b6995e2f3dbb427fee5a7f75d4498e31",
+      "teacher_source_sha256": "2347002d4dc1b410ee2f2dd7420097cf42f2320efa0a081a2c18b6ebc0b11089",
+      "revision_history": [
+        "Pilot 1",
+        "Pilot 2",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "Final all-item check"
+      ],
+      "answer_check": {
+        "method": "Enumerate subsets and solve the uncentered normal equations with exact rational elimination, then compare MAE, cost, size, index and prediction order.",
+        "observed": [
+          [
+            0,
+            1
+          ],
+          0.0,
+          [
+            14.0,
+            6.0,
+            10.0
+          ]
+        ],
+        "changed_case": [
+          [
+            0
+          ],
+          1.0,
+          [
+            12.0,
+            8.0,
+            10.0
+          ]
+        ],
+        "counterexample": "Choosing sensor 2 consumes all 3 units, yielding 0.6 instead of 0 for the pair (0,1).",
+        "status": "checked"
+      },
+      "executable_evidence": {
+        "function": "select_sensors",
+        "cases": 166,
+        "breakdown": {
+          "targeted": 16,
+          "random": 150
+        },
+        "case_log_sha256": "f8f52978a246d523f6f5f9704f94b04c64be3d77a92f848d1fa62ebf48271706",
+        "teacher_function_sha256": "8bc8258ec519d8ec8f378ddf9defe3094da8520b57b9a5f94f509a6f11190639",
+        "boundaries": [
+          "exact score tolerance",
+          "inside score tolerance",
+          "outside score tolerance",
+          "sensitive extrapolation",
+          "zero budget",
+          "cost exactly budget",
+          "equal cost use index",
+          "cheaper sensor has higher index",
+          "cost tie then fewer sensors",
+          "constant y favors no sensor",
+          "one sensor intercept",
+          "predict on shifted inputs",
+          "new order reversed",
+          "upper dimensions"
+        ],
+        "wrong_implementations_rejected": 13,
+        "failure_witnesses": {
+          "take the best single sensor": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "([2], 0.6, [12.4, 4.0, 11.2])",
+            "expected": "([0, 1], 0.0, [14.0, 6.0, 10.0])"
+          },
+          "ignore measurement cost": {
+            "case_index": 1,
+            "name": "feedback",
+            "actual": "([0, 1], 0.0, [14.0, 6.0, 10.0])",
+            "expected": "([0], 1.0, [12.0, 8.0, 10.0])"
+          },
+          "exclude candidates exactly at budget": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "([0], 1.0, [12.0, 8.0, 10.0])",
+            "expected": "([0, 1], 0.0, [14.0, 6.0, 10.0])"
+          },
+          "select using training error": {
+            "case_index": 1,
+            "name": "feedback",
+            "actual": "([], 2.0, [10.0, 10.0, 10.0])",
+            "expected": "([0], 1.0, [12.0, 8.0, 10.0])"
+          },
+          "strict comparison at threshold": {
+            "case_index": 2,
+            "name": "exact score tolerance",
+            "actual": "([0], 1.00999999, [49.9900498])",
+            "expected": "([], 1.01, [49.99])"
+          },
+          "use MAE before cost in permitted tie": {
+            "case_index": 2,
+            "name": "exact score tolerance",
+            "actual": "([0], 1.00999999, [49.9900498])",
+            "expected": "([], 1.01, [49.99])"
+          },
+          "choose index before cost": {
+            "case_index": 9,
+            "name": "cheaper sensor has higher index",
+            "actual": "([0], 0.0, [2.0])",
+            "expected": "([1], 0.0, [1.0])"
+          },
+          "skip number of selected sensors": {
+            "case_index": 10,
+            "name": "cost tie then fewer sensors",
+            "actual": "([0, 1], 0.0, [8.0, 0.0, 4.0])",
+            "expected": "([2], 0.0, [24.0, 10.0, 22.0])"
+          },
+          "choose larger column first at a tie": {
+            "case_index": 8,
+            "name": "equal cost use index",
+            "actual": "([1], 1.0, [12.0, 8.0, 10.0])",
+            "expected": "([0], 1.0, [12.0, 8.0, 10.0])"
+          },
+          "use validation for refit": {
+            "case_index": 4,
+            "name": "outside score tolerance",
+            "actual": "([0], 1.00999998, [50.49530120362661])",
+            "expected": "([0], 1.00999998, [49.9900498])"
+          },
+          "change prediction order": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "([0, 1], 0.0, [6.0, 10.0, 14.0])",
+            "expected": "([0, 1], 0.0, [14.0, 6.0, 10.0])"
+          },
+          "drop second sensor in joint prediction": {
+            "case_index": 0,
+            "name": "public",
+            "actual": "([2], 0.6, [12.4, 4.0, 11.2])",
+            "expected": "([0, 1], 0.0, [14.0, 6.0, 10.0])"
+          },
+          "discard training baseline": {
+            "case_index": 2,
+            "name": "exact score tolerance",
+            "actual": "([], 0.0, [51.0])",
+            "expected": "([], 1.01, [49.99])"
+          }
+        }
+      },
+      "outcome": "Accepted for the specified practice decision after direct review and recomputation."
+    }
+  ],
+  "existing_task_crosswalk": [
+    {
+      "existing_task": 1,
+      "anchors": [
+        "R:cost",
+        "R:cost-table",
+        "R:choose"
+      ],
+      "items": [
+        2,
+        5,
+        7,
+        12
+      ],
+      "reason": "Keep the main lesson operation for MAE versus MSE. Review indirect access through rounding, missing scores, a maximum error guarantee and aggregation. Retest 07 adds a new explicit reversal and ties."
+    },
+    {
+      "existing_task": 2,
+      "anchors": [
+        "R:quick"
+      ],
+      "items": [
+        1,
+        6,
+        10
+      ],
+      "reason": "Unit conversion with a shifted origin, ambiguous row correspondence and confounded validation evidence replace direct coefficient substitution."
+    },
+    {
+      "existing_task": 3,
+      "anchors": [
+        "R:constant-task"
+      ],
+      "items": [
+        7,
+        11,
+        15
+      ],
+      "reason": "Apply the mean separately to indistinguishable groups and retain the training mean as an actual contender. The median proof is already taught."
+    },
+    {
+      "existing_task": 4,
+      "anchors": [
+        "R:ols-task"
+      ],
+      "items": [
+        6,
+        11,
+        15
+      ],
+      "reason": "Unknown correspondence across full-rank tables and feature collisions change what is identifiable. The cost-constrained task explicitly guarantees uniqueness for each fit."
+    },
+    {
+      "existing_task": 5,
+      "anchors": [
+        "R:profile",
+        "R:profile-test"
+      ],
+      "items": [
+        1,
+        11,
+        15
+      ],
+      "reason": "Assess fixed feature representations and feasible pairs. The original pixel construction remains in Book 1."
+    },
+    {
+      "existing_task": 6,
+      "anchors": [
+        "R:regions"
+      ],
+      "items": [
+        2,
+        5,
+        12
+      ],
+      "reason": "Use precise and rounded summaries to contrast information recoverable after a nonlinear transformation. The original score clipping remains in the book."
+    },
+    {
+      "existing_task": 7,
+      "anchors": [
+        "L:step-task"
+      ],
+      "items": [
+        3,
+        8,
+        13
+      ],
+      "reason": "Use inverse direction, endpoint reasoning and classification of update logs in place of one more direct update."
+    },
+    {
+      "existing_task": 8,
+      "anchors": [
+        "L:penalty-task"
+      ],
+      "items": [
+        4,
+        9,
+        14
+      ],
+      "reason": "Separate row duplication from rescaling, find a shared interval and test linked columns."
+    },
+    {
+      "existing_task": 9,
+      "anchors": [
+        "L:diagnose"
+      ],
+      "items": [
+        10
+      ],
+      "reason": "Add one missing controlled fit. Compare results at two sizes and separate diagnosis from proof."
+    },
+    {
+      "existing_task": 10,
+      "anchors": [
+        "L:application",
+        "L:selection",
+        "L:seal"
+      ],
+      "items": [
+        10,
+        15
+      ],
+      "reason": "Construct the candidate set under cost, hold common validation rows and freeze forecasts. No penguin targets are reused. Split design, plots and one-time evaluation remain in the original task."
+    }
+  ],
+  "review": {
+    "started_utc": "2026-12-12T03:56:58Z",
+    "scope": "Original exercises from the current two-book Week 3 unit. Scope limited to the supplementary question bank.",
+    "previous_findings": "The Week 2 pilot demonstrated that a nominally different score can fail to change a decision. The earlier Week 3 run corrected a false numerical tie. Both motivated explicit witnesses on the current inputs.",
+    "author_checks": [
+      "Compared the two source books, ten existing tasks, stated plan, operation flags and past reviews. Replaced a repeated decision before writing the complete bank.",
+      "Checked option uniqueness, error signs, units, denominator conventions, teacher guidance, alternative reasoning, changed cases, and which facts remain unidentifiable.",
+      "Checked inputs and answers separately from the structural graph and the record of independent reading. Inspected offline HTML in desktop and narrow views."
+    ],
+    "independent_reads": [
+      {
+        "role": "Pilot reader",
+        "observations": "Solved 04, 07, 08 and 15 from prompts alone. Required both outcomes at the error threshold and common update conditions. Repeated the sensor problem after replacement and verified the feasibility and tie rules."
+      },
+      {
+        "role": "First full student-only solver",
+        "source_sha256": "6aea98adcd28637a2004509eb6eb7e0233b8decb99df8a3829002890caf5917b",
+        "observations": "Solved 15 items before seeing the keys. The exercise led to clearer code interfaces, data alignment and log validation."
+      },
+      {
+        "role": "Independent content and numerical reviewer",
+        "observations": "Compared v2 to the two Week 3 books and previous bank. Four failing boundary cases were reproduced. On v3, separately checked 98 decimal conditions for item 13, 640 correlated or proportional inputs for item 14, and 100 new sets covering 1,135 regressions for item 15. Confirmed no validation refit and no reading of unselected query columns."
+      },
+      {
+        "role": "Final independent reader, w3_bank_final",
+        "student_sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+        "teacher_sha256": "31dd0fefb4b64e2fb70d872f6533b88c493974bc1ee107764e95c0e04e774832",
+        "observations": "First solved all 15 items from the student notebook with no access to the key, then checked the instructor edition, PRD, source books and ten embedded tasks. Verified all 15 decisions and changed cases. Additional 580 random comparisons on v4 were reported by this reader. v4 to v7 changed only feedback cells 03, 06 and 07. Recomputed the changed claims, including the last halving example. No unresolved material issue was reported."
+      }
+    ],
+    "separation": "Fresh reviewer contexts using the same model family. Independent review figures are reported separately from the reproducible run. They are not added to its input count. No human pilot, cross-family reader or classroom observation.",
+    "pilot_diagnostics": {
+      "initial_probe_hash": "fc195bbd7554309d0ce34e6105583f0a795bce45dbdfd0694d46713c8d87aadb",
+      "replacement_probe_hash": "3ca1d5a0001290b6a665da5b83cfaa67d66ec8a82d560f41e2d227c7425c2f3a",
+      "replaced_decision": "A single-sensor comparison switched winner under group weighting but repeated Week 2. Budgeted two-sensor search adds a new failure of greedy choice.",
+      "retained_controls": "04 has a single valid strength pair. 07 permits opposite usability decisions with the same two summaries. 08 permits opposite directions and no movement. 15 changes the selected subset at the budget boundary."
+    },
+    "revisions": [
+      {
+        "revision": "Pilot 1",
+        "outcome": "Return for revision",
+        "items": [
+          4,
+          7,
+          8,
+          15
+        ],
+        "observations": "04, 07, 08 and 15 were solved before expansion. Require explicit opposite pass and fail witnesses at 07 and a common loss and rate at 08. The grouped single-sensor decision at 15 was too close to Week 2. Replace it despite the two scores producing different winners.",
+        "draft_sha256": "1cba942d03446f84627198cc466f065b3490e58392f898fb637f61844fc0e721"
+      },
+      {
+        "revision": "Pilot 2",
+        "outcome": "Proceed after clarification",
+        "items": [
+          4,
+          7,
+          8,
+          15
+        ],
+        "observations": "Re-solve the affordable-pair task. A best-single strategy costs 3 for MAE 0.6. A pair costs 3 for MAE 0. Permit equal costs explicitly. Check budgets 0, 1, 2 and 3.",
+        "draft_sha256": "f2cbaca622a615d0215d1a7b8b6db2166a20ddede9d7da221d7883cf447bb430"
+      },
+      {
+        "revision": "v1",
+        "outcome": "Revise after blind solve",
+        "items": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "observations": "All fifteen were solved from the first complete student edition. Tighten the meaning of input and output names, and specify the point at which the intercept gradient is computed. Distinguish training rows from query rows.",
+        "student_sha256": "6aea98adcd28637a2004509eb6eb7e0233b8decb99df8a3829002890caf5917b",
+        "teacher_sha256": null
+      },
+      {
+        "revision": "v2",
+        "outcome": "Reject four numerical counterexamples",
+        "items": [
+          13,
+          14,
+          15
+        ],
+        "observations": "The initial 1,136 tests and 34 wrong implementations did not cover all declared boundaries. Independent stress checks reproduced decimal threshold asymmetry, ill-conditioned Ridge, a cost tie at exactly 1e-8 and unstable extrapolation. These failures block this revision.",
+        "student_sha256": "55203887b56e2ce03de6f1c9eb12eb36148e11a37d95e135604c5e74f3a99668",
+        "teacher_sha256": "a36d063604ba73de783d2b90915197bc46cf05f8fba2f423481750f13268c7d7"
+      },
+      {
+        "revision": "v3",
+        "outcome": "Recheck accepted repairs, return display for revision",
+        "items": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15
+        ],
+        "observations": "Use decimal fractions for comparisons, the SVD Ridge solver, and an exact two-column fitter supplied to both editions. The student still constructs candidates, fits only on training observations, compares, and predicts. Remove leading wording, clarify the fixed A score, change the quadratic and require fit diagnosis. Two display equations scrolled horizontally at 390 px.",
+        "student_sha256": "371e5d98f5c7ed4fdbe5ec3da1090e97d8ab187970d77dff6a30f14f161e74c2",
+        "teacher_sha256": "9caea1c216798a2943e81605788f9cb370cb4912ce6b7d8dae8fc94b5abc4189"
+      },
+      {
+        "revision": "v4",
+        "outcome": "Accept student edition and revise feedback",
+        "items": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "observations": "Shorten long equations, clarify independence of each code task, explain unbounded extrapolation and mark partial reasoning. The final independent reader solved every item before accessing the key. Reverse coverage identified a useful explicit ranking reversal from the same residuals.",
+        "student_sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+        "teacher_sha256": "2fa0402e0a46f7808d331d5bbd504657c44323391ba35a90b3692d2e16c21798"
+      },
+      {
+        "revision": "v5",
+        "outcome": "Revise wording only",
+        "items": [
+          7
+        ],
+        "observations": "Replace the signed-mean-only variant at 07 with a matched MAE and MSE ranking reversal and a per-part check. The student file is unchanged.",
+        "student_sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+        "teacher_sha256": "82d51eb88fef12cb61b2e4b5c205436d0af56f06a03d4f0dffc2c6801bfccb5a"
+      },
+      {
+        "revision": "v6",
+        "outcome": "Clarify claim in retest",
+        "items": [
+          3,
+          6,
+          7
+        ],
+        "observations": "Require both endpoint explanations at 03 and distinguish the two unchanged marginal means at 06. The new 07 example is correct, but the phrase about averages was ambiguous. The exact MAE and MSE together can constrain individual errors more than their rankings do.",
+        "student_sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+        "teacher_sha256": "3c2fd468abcc5fd4070f6cc797111224d92c653cad6facf2e441c86219873f0a"
+      },
+      {
+        "revision": "v7",
+        "outcome": "Accept for private delivery",
+        "items": [
+          7
+        ],
+        "observations": "Use the narrower claim about ranks only. Halving both error vectors preserves both ranks but changes eligibility. Independent arithmetic, notebook diff and final regression checks confirm the revision.",
+        "student_sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+        "teacher_sha256": "31dd0fefb4b64e2fb70d872f6533b88c493974bc1ee107764e95c0e04e774832"
+      }
+    ],
+    "checkpoint": {
+      "observed": "2026-12-12 04:29:09 UTC",
+      "started": "2026-12-12 03:56:58 UTC",
+      "task": "Week 3 review bank only",
+      "base": "6d2e975fa66b62bdd65372a674d00034eeaf0a4b",
+      "completed": [
+        "Pilot with blind review, revised decision and second blind pass",
+        "Student-only solve of v1",
+        "First bank review and four reproduced counterexamples on v2",
+        "v3 tested through 48 kernel cell runs, 1356 test cases and 38 rejected mutants",
+        "v3 independent check of narrow boundaries and validation use",
+        "v3 static rendering, small screen issues on two teacher equations"
+      ],
+      "pending": [
+        "Polish rendering",
+        "Written verification and check final reading",
+        "Evidence and source mapping plus controls",
+        "Package and verify private delivery"
+      ],
+      "scope": "No changes to core lessons or publication. This record does not change the budget of the former lesson run."
+    },
+    "existing_workflow": "The closed lesson workflow was read as historical context. Its iteration-budget stop was preserved. The separate practice task uses the bank PRD and the checks below. No claim of a new full lesson approval."
+  },
+  "validation": {
+    "notebooks": {
+      "python": "3.12.16",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0",
+      "ipykernel": "7.4.0",
+      "numpy": "2.3.5",
+      "scikit_learn": "1.8.0",
+      "method": "Pinned repository lessons/week02/teacher_validate_week02.py with ipykernel InProcessKernelManager in a fresh Python interpreter per notebook. Local IPC sockets were denied before the initial nbclient run could start. Independent new inputs checked separately.",
+      "cases": {
+        "student": {
+          "code_cells": 16,
+          "output_cells": 0,
+          "errors": 0,
+          "results": {}
+        },
+        "teacher": {
+          "code_cells": 16,
+          "output_cells": 5,
+          "errors": 0,
+          "results": {
+            "w3-11-run": [
+              "[4.0, 0.0, 0.0]"
+            ],
+            "w3-12-run": [
+              "시험장 평균 3.0000 m, 전체 RMSE 1.8439 m\n시험장 평균 2.0000 m, 전체 RMSE 2.8636 m\n시험장 평균 2.0000 m, 전체 RMSE 2.0000 m\n"
+            ],
+            "w3-13-run": [
+              "['순차', '동시', '둘 다', '불일치']"
+            ],
+            "w3-14-run": [
+              "함께 학습 10.0000, 따로 학습 10.0000\n함께 학습 12.2000, 따로 학습 13.1667\n함께 학습 10.6000, 따로 학습 10.1667\n"
+            ],
+            "w3-15-run": [
+              "센서 번호 [0, 1]\n검증 MAE 0.000000 μm\n두께 예측값(μm) [14.0, 6.0, 10.0]\n"
+            ]
+          }
+        },
+        "student_solved": {
+          "code_cells": 16,
+          "output_cells": 5,
+          "errors": 0,
+          "results": {
+            "w3-11-run": [
+              "[4.0, 0.0, 0.0]"
+            ],
+            "w3-12-run": [
+              "[(3.0, 1.8439088914585775), (2.0, 2.8635642126552705), (2.0, 2.0)]"
+            ],
+            "w3-13-run": [
+              "['순차', '동시', '둘 다', '불일치']"
+            ],
+            "w3-14-run": [
+              "[(10.0, 10.0), (12.2, 13.166666666666664), (10.6, 10.166666666666664)]"
+            ],
+            "w3-15-run": [
+              "([0, 1], 0.0, [14.0, 6.0, 10.0])"
+            ]
+          }
+        }
+      },
+      "sha256": {
+        "week03_review.ipynb": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+        "week03_review_teacher.ipynb": "31dd0fefb4b64e2fb70d872f6533b88c493974bc1ee107764e95c0e04e774832"
+      }
+    },
+    "pairing": {
+      "prompts_equal": 15,
+      "example_data_cells_equal": 5,
+      "answer_free_student_outputs": 0,
+      "starter_signatures_matched": 5,
+      "coefficient_helper_equal": true,
+      "code_cells_executed": 48,
+      "error_cells": 0,
+      "independent_function_names": 5
+    },
+    "noncoding": {
+      "checks": 10,
+      "single_answer_indices": [
+        2,
+        4,
+        1,
+        3,
+        2
+      ],
+      "evidence": "The first ten item records contain independently computed observations, variations and explicit wrong-answer witnesses. The six permutations in 06 and the six signed assignments in 08 are exhaustive. The real-valued bound in 07 uses a sign-total proof and constructive witnesses. The fit interpretation in 10 was reviewed by reading."
+    },
+    "functions": {
+      "seed": 20261212,
+      "input_cases": 1356,
+      "faulty_implementations_detected": 38,
+      "failed_current_cases": 0,
+      "input_mutations": 0,
+      "case_units": "One call including its entire output is one case. The count includes public, changed, boundary, random, small exhaustive and correlated-column cases. It is not a count of unique students or examination questions.",
+      "checks": "Per-item observations and experiments appear under items. The absolute prediction tolerance is 1e-6. Items 13 and 15 compare against the prescribed inclusive 1e-8 threshold exactly.",
+      "prior_failures_and_fixes": {
+        "decimal tolerance either side of one": {
+          "n": 13,
+          "before": [
+            "둘 다",
+            "불일치",
+            "불일치",
+            "불일치"
+          ],
+          "after": [
+            "둘 다",
+            "둘 다",
+            "불일치",
+            "불일치"
+          ],
+          "expected": [
+            "둘 다",
+            "둘 다",
+            "불일치",
+            "불일치"
+          ]
+        },
+        "nearly proportional": {
+          "n": 14,
+          "before": [
+            [
+              -108915.12814504992,
+              -0.014185019054182568
+            ]
+          ],
+          "after": [
+            [
+              -108915.1285284667,
+              -0.014185019054181347
+            ]
+          ],
+          "expected": [
+            [
+              -108915.12852857099,
+              -0.014185019054182544
+            ]
+          ]
+        },
+        "exact score tolerance": {
+          "n": 15,
+          "before": [
+            [
+              0
+            ],
+            1.0099999899999939,
+            [
+              49.99004980000001
+            ]
+          ],
+          "after": [
+            [],
+            1.01,
+            [
+              49.99
+            ]
+          ],
+          "expected": [
+            [],
+            1.01,
+            [
+              49.99
+            ]
+          ]
+        },
+        "sensitive extrapolation": {
+          "n": 15,
+          "before": [
+            [
+              0,
+              1
+            ],
+            1.0655298865458462e-10,
+            [
+              -970000.0000014183
+            ]
+          ],
+          "after": [
+            [
+              0,
+              1
+            ],
+            0.0,
+            [
+              -970000.0
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              1
+            ],
+            0.0,
+            [
+              -970000.0
+            ]
+          ]
+        }
+      }
+    },
+    "all_items": {
+      "distinct_decisions": 15,
+      "matched_feedback": 15,
+      "solved_retests": 15,
+      "counterexamples_to_wrong_approaches": 15,
+      "unresolved_material_issues_in_scope": 0
+    },
+    "repository_checks": {
+      "baseline": {
+        "status": "passed",
+        "scope": "scheduled_only",
+        "week3": {
+          "class_minutes": 120,
+          "required_self_study_hours": [
+            7,
+            9
+          ],
+          "week": 3
+        }
+      },
+      "graph": {
+        "status": "declared_path_complete",
+        "declared_routes": 15,
+        "role_bindings": 105,
+        "edges": 90,
+        "supplemental_checks": "Resolve notebook cell IDs, types, student-teacher prompt equality, and per-item prompt and feedback ownership. Actual reading covers meaning.",
+        "controls": {
+          "single_edge_deletions_detected": 90,
+          "removed_q14_feedback_edge": "gap",
+          "q11_old_digest": "stale",
+          "wrong_feedback_locator": {
+            "repository_only": "declared_path_complete",
+            "additional_checks_rejected": 15
+          }
+        }
+      },
+      "semantic_review": {
+        "status": "recorded_design_met",
+        "dimensions": [
+          "problem_specific_key",
+          "feedback",
+          "independent_assessment"
+        ],
+        "reviewed_paths": 15,
+        "current_bindings": 67,
+        "controls": {
+          "removed_feedback_judgment": "gap",
+          "review_after_rewiring": "stale",
+          "one_unknown": "uncertain"
+        },
+        "scope": "Declarations reviewed against the current bytes. A script does not establish the meaning or validity of an item."
+      },
+      "depth": {
+        "status": "recorded_met",
+        "comparisons": 15,
+        "kind_counts": {
+          "multiple_choice": 5,
+          "written": 5,
+          "code": 5
+        },
+        "controls": {
+          "misclassified_high_school_sample": "invalid",
+          "single_nonindependent_reviewer": "one comparison uncertain"
+        },
+        "scope": "Selected skills in this practice bank. No inference about actual examination difficulty or learner performance."
+      }
+    },
+    "course_case_checker": {
+      "method": "Pinned courseCore.evaluateCases on independent input, expected result and actual output triples. The ranking function here is a verifier for item 07. For 11 to 15 the implementations were read directly from the teacher cells. This runs the case checker only.",
+      "passed_cases": 25,
+      "items": [
+        7,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "conditions": "Normal, invariant, sensitive and boundary cases. The ranking task checks both MAE and MSE ties and a reversal. Each suite rejected a constant answer, a sensitive case mislabelled as invariant, and a duplicate input. Some controls reuse the main cases.",
+      "version": "course_core.mjs and its imported prerequisite module match the pinned Git blobs. A different local development copy of the core was excluded."
+    },
+    "rendering": {
+      "editions": {
+        "student": {
+          "notebook_sha256": "57f0cd622ccbcbe76e4e924e790f42572da3f055d8cf36250f48826f810da5f9",
+          "html_sha256": "9ba21b6c9a0f868cab92340bf0281980a00607119fb15531f3f3abdf56e3f69b",
+          "math": 92,
+          "tables": 8,
+          "code_cells": 16,
+          "headings": 15,
+          "nbconvert": "7.17.2"
+        },
+        "teacher": {
+          "notebook_sha256": "31dd0fefb4b64e2fb70d872f6533b88c493974bc1ee107764e95c0e04e774832",
+          "html_sha256": "5e8163bda2944685f22938154d467232ff60727224d5e67dc51a7676e8c8c026",
+          "math": 296,
+          "tables": 20,
+          "code_cells": 16,
+          "headings": 15,
+          "nbconvert": "7.17.2"
+        }
+      },
+      "checks": "Code cells match the notebook source, formulas were matched in order, all 15 headings per edition are present and no answer output is in the student HTML. Local Chromium ran at 390, 820 and 1280 CSS pixels with network access off. No page overflow, clipped content or missing math was detected.",
+      "widths": {
+        "week03_review-390": {
+          "width": 390,
+          "n": 15,
+          "clipped": [],
+          "text_overflow": [],
+          "math_scroll": [],
+          "tables_scroll": [],
+          "code_scroll": [],
+          "broken_math": [],
+          "css": "15px",
+          "scripts": 0
+        },
+        "week03_review-820": {
+          "width": 820,
+          "n": 15,
+          "clipped": [],
+          "text_overflow": [],
+          "math_scroll": [],
+          "tables_scroll": [],
+          "code_scroll": [],
+          "broken_math": [],
+          "css": "16px",
+          "scripts": 0
+        },
+        "week03_review-1280": {
+          "width": 1280,
+          "n": 15,
+          "clipped": [],
+          "text_overflow": [],
+          "math_scroll": [],
+          "tables_scroll": [],
+          "code_scroll": [],
+          "broken_math": [],
+          "css": "16px",
+          "scripts": 0
+        },
+        "week03_review_teacher-390": {
+          "width": 390,
+          "n": 15,
+          "clipped": [],
+          "text_overflow": [],
+          "math_scroll": [],
+          "tables_scroll": [],
+          "code_scroll": [],
+          "broken_math": [],
+          "css": "15px",
+          "scripts": 0
+        },
+        "week03_review_teacher-820": {
+          "width": 820,
+          "n": 15,
+          "clipped": [],
+          "text_overflow": [],
+          "math_scroll": [],
+          "tables_scroll": [],
+          "code_scroll": [],
+          "broken_math": [],
+          "css": "16px",
+          "scripts": 0
+        },
+        "week03_review_teacher-1280": {
+          "width": 1280,
+          "n": 15,
+          "clipped": [],
+          "text_overflow": [],
+          "math_scroll": [],
+          "tables_scroll": [],
+          "code_scroll": [],
+          "broken_math": [],
+          "css": "16px",
+          "scripts": 0
+        }
+      }
+    },
+    "limitations": [
+      "The isolated in-process IPython kernel was run in a fresh Python process for each of three executions. Host restrictions prevented socket-based nbclient startup. Debugger and host interface notices remained outside the cell outputs. A separate live server and native client were not exercised.",
+      "The available course checks are advisory. They check declared paths, bindings, formats and numerical cases. They do not perform an autonomous semantic review. The earlier K01–K16 lesson decision is not claimed for this bank.",
+      "The material was reviewed as an original practice set. Actual teaching time, learning, unaided performance and equivalence to an official exam remain unobserved."
+    ]
+  }
+}
