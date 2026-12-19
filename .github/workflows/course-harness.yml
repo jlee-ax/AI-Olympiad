@@ -2,10 +2,9 @@ name: Course harness regression
 
 on:
   push:
-    branches: [main, 'codex/course-generation-harness-*']
-    paths: ['tools/**', 'skills/**', 'curriculum/**', 'benchmarks/skill-evaluation/**', 'tests/**', '.github/workflows/course-harness.yml']
+    branches: [main, 'codex/course-generation-harness-*', 'codex/lesson-harness-*']
   pull_request:
-    paths: ['tools/**', 'skills/**', 'curriculum/**', 'benchmarks/skill-evaluation/**', 'tests/**', '.github/workflows/course-harness.yml']
+  merge_group:
 
 permissions:
   contents: read
@@ -17,14 +16,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # Keep a single check name. Missing output must select the full suite.
+      - name: Check lesson-only changes or select the full regression suite
+        id: scope
+        run: python -B tools/course_ci.py
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.materials_only != 'true'
+        with:
+          node-version: '24'
       - name: Install the pinned upstream NVIDIA package and notebook dependencies
+        if: steps.scope.outputs.materials_only != 'true'
         run: |
           python -m pip install 'uv>=0.9,<1'
           git init -q "$RUNNER_TEMP/skillevaluator"
@@ -37,13 +43,16 @@ jobs:
           echo "$bindir" >> "$GITHUB_PATH"
           echo "COURSE_TEST_PYTHON=$bindir/python" >> "$GITHUB_ENV"
       - name: Check native prerequisites and compile all ten weeks
+        if: steps.scope.outputs.materials_only != 'true'
         run: |
           python -c 'import nbclient, nbformat, ipykernel, skillevaluator'
           node tools/course.mjs plan
           node --test tests/course_runner.test.mjs tests/course_learning.test.mjs
       - name: Run the complete Python regression suite
+        if: steps.scope.outputs.materials_only != 'true'
         run: python -B -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build the isolated notebook test kernel
+        if: steps.scope.outputs.materials_only != 'true'
         run: |
           mkdir "$RUNNER_TEMP/course-image"
           cat > "$RUNNER_TEMP/course-image/Dockerfile" <<'DOCKERFILE'
@@ -51,8 +60,13 @@ jobs:
           RUN python -m pip install --no-cache-dir 'nbclient>=0.10,<1' 'nbformat>=5.10,<6' 'ipykernel>=6,<8'
           DOCKERFILE
           docker build -q -t koai-ci-kernel "$RUNNER_TEMP/course-image"
-          echo "COURSE_CI_KERNEL_IMAGE=$(docker image inspect --format '{{.Id}}' koai-ci-kernel)" >> "$GITHUB_ENV"
+          image="$(docker image inspect --format '{{.Id}}' koai-ci-kernel)"
+          [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "COURSE_CI_KERNEL_IMAGE=$image" >> "$GITHUB_ENV"
       - name: Exercise the complete CLI and the isolated private profile
+        if: steps.scope.outputs.materials_only != 'true'
         env:
           COURSE_TEST_TRUSTED: '1'
-        run: node --test tests/course_cli.test.mjs
+        run: |
+          : "${COURSE_CI_KERNEL_IMAGE:?Private kernel image is required}"
+          node --test tests/course_cli.test.mjs

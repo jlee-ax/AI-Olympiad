@@ -19,6 +19,15 @@ The weekly check includes the brief. It reads the pinned plan, week budget, prer
 
 Use `--root PATH` for a separate checkout with its own curriculum. The weekly reader needs Python 3.10+ and the standard library. It neither executes notebook cells by default nor creates any records. The [course controller](course-generation.md) generates candidates. The [joined check](review-preflight.md) requires actual recorded evidence. Neither generation nor approval is necessary to inspect a manuscript.
 
+## What Actions checks
+
+[Course harness regression](../.github/workflows/course-harness.yml) keeps one `course` job on pull requests and pushes to `main`, `codex/course-generation-harness-*` and `codex/lesson-harness-*`. It compares the full local Git history. For a pull request it checks both the branch changes and the merge result. The Week 1 and Week 2 delivery workflows still run independently.
+
+- Ordinary additions and edits to weekly notebooks, handouts, teacher guides and review manifests get the static check for each affected week and scope. This job does not execute submitted notebook cells, install the evaluator or use Docker on this path. A broken pair or stale manifest fails the check. A passing result provides no private assessment or sign-off.
+- Other paths, mixed changes, deleted files, unexpected file modes, course source dependencies, merge queues, new branches without a prior revision and incomplete comparisons keep the complete regression suite. This includes the original isolated Docker CLI test. An absent or invalid kernel image fails the job. A review bank lives under `lessons/weekNN/review/`. The top-level `reviews/` tree can supply live inputs to the controller.
+
+Run `python3 -B -m unittest discover -s tests -p 'test_course_ci.py'` to exercise the routing with local Git histories and published material. These tests select the private path without executing it. The private runtime still requires the [pinned image](course-generation.md).
+
 ## Read the result
 
 - Exit 0 means `plan_only` or `consistent` within the stated checks. Review warnings about missing tags or older formats before drawing conclusions.
