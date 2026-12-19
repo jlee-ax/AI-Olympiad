@@ -71,8 +71,7 @@ def check_inputs(manifest):
         for name in sorted(set(current) - set(expected_files)):
             changed.append(layer + ':added:' + name)
         for name, expected in expected_files.items():
-            path = root / name
-            if not path.is_file() or path.is_symlink() or sha(path) != expected:
+            if current.get(name) != expected:
                 changed.append(layer + ':' + name)
     return changed
 

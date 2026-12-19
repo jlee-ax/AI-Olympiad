@@ -2,7 +2,7 @@
 
 For operational definitions, exact objects and pass/fail/uncertainty handling, use the [quality specification](../../references/quality-specification.md), [criterion catalog](../../references/criteria.json), [unit specifications](unit-specifications.json), and the [theory explanation rubric](theory-explanation.json). Ten weeks and 120-minute classes are confirmed; keep diagnostic/calibration thresholds distinct from those fixed inputs.
 
-This is a proposed check contract and comparison plan for future week 1–2 material production. It contains no lesson content, exercises, solutions, actual review scores, or learner results. Pass thresholds, experimental budgets, sample sizes, and stagnation counts remain unagreed. The [tool contract](../../../tools/README.md) defines the serialized state; [workflow decisions](../../references/workflow.md) define the pending scope.
+Use this protocol for a named revision and a matched comparison. Record the actual scope, success criteria and budget for that run. Existing lessons and reviews retain their original scope. The [tool contract](../../../tools/README.md) defines serialized state. The [workflow reference](../../references/workflow.md) distinguishes the pinned plan from current official evidence.
 
 ## Four levels of evidence
 

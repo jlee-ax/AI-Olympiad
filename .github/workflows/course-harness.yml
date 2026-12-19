@@ -40,7 +40,7 @@ jobs:
         run: |
           python -c 'import nbclient, nbformat, ipykernel, skillevaluator'
           node tools/course.mjs plan
-          node --test tests/course_runner.test.mjs
+          node --test tests/course_runner.test.mjs tests/course_learning.test.mjs
       - name: Run the complete Python regression suite
         run: python -B -m unittest discover -s tests -p 'test_*.py' -v
       - name: Build the isolated notebook test kernel
@@ -53,4 +53,6 @@ jobs:
           docker build -q -t koai-ci-kernel "$RUNNER_TEMP/course-image"
           echo "COURSE_CI_KERNEL_IMAGE=$(docker image inspect --format '{{.Id}}' koai-ci-kernel)" >> "$GITHUB_ENV"
       - name: Exercise the complete CLI and the isolated private profile
+        env:
+          COURSE_TEST_TRUSTED: '1'
         run: node --test tests/course_cli.test.mjs

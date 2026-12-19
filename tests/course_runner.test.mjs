@@ -217,7 +217,11 @@ function portableCourseTestkit(core,runner,base,hash) {
       const seen=[];
       const call=async(who,request)=>{
         seen.push([who,request.role]);
-        if(request.role==="examiner")return {probes:clone(original.probes)};
+        if(request.role==="examiner"){
+          const probes=clone(original.probes);
+          for(const probe of Object.values(probes))probe.cases.push({id:"zero",kind:"boundary",input:{x:0},expected:0});
+          return {probes};
+        }
         exact(Object.values(request.questions).every(q=>Object.keys(q).sort().join()==="entrypoint,inputs,spec"),true,"blind grading view");
         const answers=Object.fromEntries(Object.entries(request.questions).map(([id,q])=>[id,q.inputs.map(v=>v.x)]));
         if(callMode==="wrong")Object.values(answers)[0][0]=-200;

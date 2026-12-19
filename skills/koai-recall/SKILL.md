@@ -19,7 +19,7 @@ Start with the saved workflow JSON, the requested topic and access to the source
 
 Read [the workflow contract](../../tools/README.md). Scope retrieval to the requested project, topic, and period. Use the user's supplied state capsule when it is sufficient; do not mine unrelated conversations.
 
-1. Validate the state and run `python3 tools/workflow.py recall PATH --query "TOPIC"`. This is lexical retrieval of active records, not semantic deduplication, truth verification, or a complete search of external history.
+1. Read the active records in the current joined report. For a targeted lookup run `python3 tools/workflow.py recall PATH --query "TOPIC"`. It also validates the state. Lexical matches cannot establish semantic equivalence, truth or completeness.
 2. Read each consequential source pointer and the current artifact. Distinguish a past decision, an observed result, a proposed rule, and a learner observation. Do not turn a past agent assertion into a verified fact.
 3. Check supersession, source versions, current requirements, and the complete context fingerprint. Exclude superseded records from current recommendations while preserving them as history. Report competing unsuperseded records as a conflict; do not silently choose the most recent wording.
 4. Before repeating work, inspect prior accepted and rejected attempts under the same inputs, skills, rubric, evaluator, and references. Reuse unchanged verified work. A changed source or a newly discovered defect can justify another attempt; record the difference.

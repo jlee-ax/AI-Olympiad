@@ -22,7 +22,7 @@ Read [the workflow and pending decisions](../references/workflow.md), [evaluatio
 ## Establish the contract
 
 - Record the user's actual authorization, a finite work budget, intended output, writable scope, a falsifiable completion condition, required checks, and a frozen evaluation baseline.
-- Read the current state with `python3 tools/workflow.py validate PATH`, then `python3 tools/workflow.py decide PATH` from the repository root. These commands inspect recorded state; they neither grant authority nor execute the next action.
+- Use the [manual cycle](../../tools/MANUAL-CYCLE.md) for the current saved evidence. A single joined inspection includes validation, recall, quality and decision. Use a standalone command for a narrower question.
 - Respect the returned reason. A continue decision permits only the next already-authorized unit within the recorded scope. Check live user instructions and permissions separately. A synthetic example never grants execution authority.
 - Keep lesson production and recurring execution disabled until their concrete criteria and authorization are supplied. Design work may continue within the user's design request.
 
@@ -42,7 +42,7 @@ Return current state, accepted/reverted changes, unverified checks, budget used,
 
 ## Concrete decision contract
 
-Use [the priority/checkpoint contract](../references/quality-specification.md#priority-checkpoint-and-completion). Evaluate the quality bundle, then run its plan command. A reproduced wrong claim/key precedes presentation work; unresolved evidence stays a research task. Preserve the confirmed 120-minute class accounting and separate outside work. Record the actual policy decision, current agreement fingerprint and finite budgets. Bind the quality bundle, criteria and evaluator manifests in workflow inputs before lesson/recurring decisions. A pause/no-op can leave material incomplete.
+Use [the priority/checkpoint contract](../references/quality-specification.md#priority-checkpoint-and-completion). Run the quality plan when selecting work. It includes evaluation. A reproduced wrong claim/key precedes presentation work; unresolved evidence stays a research task. Preserve the confirmed 120-minute class accounting and separate outside work. Record the actual policy decision, current agreement fingerprint and finite budgets. Bind the quality bundle, criteria and evaluator manifests in workflow inputs before lesson/recurring decisions. A pause/no-op can leave material incomplete.
 
 The current quality gate includes K16 [theoretical explanation](../koai-evaluate/references/theory-explanation.json), alongside execution and numerical checks. Account for the configured required-homework cap in each selected week's ledger and pinned range. When resuming, use the last appended current-object review/cycle, retaining earlier records as history; a newer failure or abstention is blocking evidence. Do not schedule a recurring run merely because a checkpoint is recorded.
 
@@ -59,7 +59,6 @@ For an unresolved content gap, use the [material revision procedure](../../tools
 Inspect the unconfigured template from the repository root:
 
 ```sh
-python3 -B tools/workflow.py validate templates/workflow.json
 python3 -B tools/workflow.py decide templates/workflow.json
 ```
 

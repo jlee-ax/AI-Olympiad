@@ -52,12 +52,67 @@ def _json_errors(value, name):
     return errors
 
 
+def _digest(path, snapshots):
+    """Keep one read per resolved file, only for this inspection."""
+    if path not in snapshots:
+        raw = path.read_bytes()
+        snapshots[path] = (hashlib.sha256(raw).hexdigest(), raw if path.suffix.lower() == '.ipynb' else None)
+    return snapshots[path][0]
+
+
+def mirrored_items(books):
+    """Link tagged student questions to tagged solutions under exact prompt copies.
+
+    A question starts a section, ending at the next question or book boundary.
+    Only a question repeated in a section with solutions and one without them
+    gives us a link. Cell IDs, numbering and criterion names remain opaque.
+    """
+    questions, answers = {}, {}
+    for book, cells in books.items():
+        if not isinstance(cells, list):
+            raise ValueError('Expected a notebook cell list')
+        current, ids = None, set()
+        for cell in cells:
+            if not isinstance(cell, dict) or not isinstance(cell.get('metadata'), dict):
+                raise ValueError('Invalid notebook cell metadata')
+            name, tags = cell.get('id'), cell['metadata'].get('tags', [])
+            if name is not None:
+                if not isinstance(name, str) or name in ids:
+                    raise ValueError('Invalid or duplicate notebook cell ID')
+                ids.add(name)
+            if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+                raise ValueError('Invalid notebook cell tags')
+            if 'question' not in tags and 'solution' not in tags:
+                continue
+            if not name or tags.count('question') + tags.count('solution') != 1:
+                raise ValueError('A tagged cell needs an ID and one unambiguous role')
+            source = cell.get('source')
+            if isinstance(source, list) and all(isinstance(line, str) for line in source):
+                source = ''.join(source)
+            if not isinstance(source, str) or not source.strip():
+                raise ValueError('Invalid tagged cell source')
+            if 'question' in tags:
+                current = (book, name)
+                questions[current] = source
+            elif current is not None:
+                answers[book, name] = current
+    teachers = set(answers.values())
+    students = questions.keys() - teachers
+    shared = {questions[k] for k in teachers} & {questions[k] for k in students}
+    return ({k: questions[k] for k in students if questions[k] in shared},
+            {k: questions[q] for k, q in answers.items() if questions[q] in shared})
+
+
 def inspect_paths(graph, path_spec, root):
     """Return advisory gap/staleness findings; never infer roles or mutate inputs.
 
     root is the explicit local provenance root. Status precedence is invalid,
     stale, gap, declared_path_complete. All submitted paths are requirements.
     """
+    return _inspect_paths(graph, path_spec, root, {})
+
+
+def _inspect_paths(graph, path_spec, root, snapshots):
     report = {'authority': 'advisory_only', 'status': 'invalid', 'synthetic': None,
               'errors': [], 'findings': [], 'warnings': [], 'paths': [], 'bindings': [],
               'verification': {'semantics': 'not_checked', 'source_authenticity': 'not_checked',
@@ -139,7 +194,7 @@ def inspect_paths(graph, path_spec, root):
     elif not isinstance(declarations, list):
         error('paths', 'invalid_type', 'Expected an array of path declarations.')
         declarations = []
-    ids, covered, cache = set(), set(), {}
+    ids, covered = set(), set()
     edges = {(edge['from'], edge['to'], edge['type']): i for i, edge in enumerate(graph['edges'])}
 
     for i, declaration in enumerate(declarations):
@@ -254,10 +309,8 @@ def inspect_paths(graph, path_spec, root):
                 if not actual_path.is_file():
                     gap(bound_location + '.path', 'unavailable_file', 'Binding must name a regular file.')
                     continue
-                if actual_path not in cache:
-                    cache[actual_path] = hashlib.sha256(actual_path.read_bytes()).hexdigest()
-                entry['actual_sha256'] = cache[actual_path]
-                entry['status'] = 'current' if cache[actual_path] == expected else 'stale'
+                entry['actual_sha256'] = _digest(actual_path, snapshots)
+                entry['status'] = 'current' if entry['actual_sha256'] == expected else 'stale'
                 if entry['status'] == 'stale':
                     gap(bound_location + '.sha256', 'stale_binding', 'Declared SHA-256 differs from current local file bytes.', 'stale')
             except (OSError, RuntimeError, ValueError) as exc:
@@ -276,6 +329,43 @@ def inspect_paths(graph, path_spec, root):
 SEMANTIC_DIMENSIONS = ('problem_specific_key', 'feedback', 'independent_assessment')
 
 
+def _review_items(declarations, records, snapshots, issue):
+    """Check direct cell bindings only when both editions repeat tagged questions."""
+    roles = ('independent_assessment', 'feedback')
+    scope = {route[role]['sha256'] for route in declarations.values() for role in roles}
+    try:
+        books = {digest: json.loads(raw, object_pairs_hook=_pairs)['cells']
+                 for digest, raw in snapshots.values() if raw is not None and digest in scope}
+        questions, answers = mirrored_items(books)
+    except (ValueError, KeyError, TypeError, RecursionError) as exc:
+        issue('semantic_review', 'invalid_notebook', str(exc), 'invalid')
+        return
+    linked_cells = questions.keys() | answers.keys()
+    for pair, (location, evidence) in records.items():
+        route = declarations[pair]
+        anchors = {role: (route[role]['sha256'], route[role]['locator'].removeprefix('cell:')) for role in roles}
+        question, feedback = anchors['independent_assessment'], anchors['feedback']
+        if linked_cells.isdisjoint(anchors.values()):
+            continue
+        owner = questions.get(question)
+        if owner is None or answers.get(feedback) != owner:
+            issue(location + '.feedback', 'mismatched_feedback',
+                  f'{pair[0]}: {feedback[1]} does not belong to {question[1]}.')
+            continue
+        for dimension, refs in evidence.items():
+            target = location + '.' + dimension + '.evidence'
+            index = questions if dimension == 'independent_assessment' else answers
+            linked = [ref for ref in refs if ref in linked_cells]
+            if len(linked) != len(set(linked)):
+                issue(target, 'duplicate_item_binding', f'{pair[0]}: repeated tagged cell.')
+            wrong = [ref[1] for ref in linked if index.get(ref) != owner]
+            if wrong:
+                issue(target, 'mismatched_item_binding',
+                      f'{pair[0]}: {", ".join(wrong)} cannot supply {dimension} for {question[1]}.')
+            elif dimension in anchors and anchors[dimension] not in refs:
+                issue(target, 'missing_item_binding', f'{pair[0]}: missing {anchors[dimension][1]}.')
+
+
 def canonical_sha256(value):
     """Bind parsed JSON content; this is not the raw-file digest."""
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
@@ -289,7 +379,13 @@ def inspect_semantic_review(graph, path_spec, review, root):
     reviewer's problem-specific judgments. It never derives those judgments
     from labels, arbitrary locators, key text, or matching hashes.
     """
-    mechanical = inspect_paths(graph, path_spec, root)
+    return inspect_reviews(graph, path_spec, review, root)[1]
+
+
+def inspect_reviews(graph, path_spec, review, root):
+    """Return both advisory reports from one local snapshot and graph check."""
+    snapshots = {}
+    mechanical = _inspect_paths(graph, path_spec, root, snapshots)
     report = {'authority': 'advisory_only', 'status': 'gap',
               'mechanical_status': mechanical['status'], 'synthetic': mechanical.get('synthetic'),
               'errors': [], 'findings': [], 'comparisons': [], 'bindings': [],
@@ -347,17 +443,17 @@ def inspect_semantic_review(graph, path_spec, review, root):
                 for field in ('id', 'method'):
                     nonempty(reviewer.get(field), 'semantic_review.reviewer.' + field)
             declarations = path_spec.get('paths', []) if isinstance(path_spec, dict) else []
-            expected_pairs = set()
+            expected_pairs = {}
             for declaration in declarations if isinstance(declarations, list) else []:
                 if isinstance(declaration, dict):
                     pid, cid = declaration.get('id'), declaration.get('comparison_id')
                     if nonempty(cid, 'paths.comparison_id') and isinstance(pid, str):
-                        expected_pairs.add((pid, cid))
+                        expected_pairs[pid, cid] = declaration.get('provenance')
             comparisons = review.get('comparisons')
             if not isinstance(comparisons, list):
                 issue('semantic_review.comparisons', 'missing_comparison_reviews', 'Explicit per-path comparison reviews are required.')
                 comparisons = []
-            seen = set()
+            seen = {}
             try:
                 local_root = Path(root).resolve(strict=True)
             except (OSError, RuntimeError, TypeError, ValueError):
@@ -373,7 +469,8 @@ def inspect_semantic_review(graph, path_spec, review, root):
                 pair = (pid, cid)
                 if pair in seen:
                     issue(location, 'duplicate_comparison_review', 'Review each declared path/comparison once.', 'invalid')
-                seen.add(pair)
+                references = {dimension: [] for dimension in SEMANTIC_DIMENSIONS}
+                seen[pair] = (location, references)
                 if pair not in expected_pairs:
                     issue(location, 'unscoped_comparison_review', 'Review does not match a current declared path/comparison.', 'invalid')
                 result = {'path_id': pid, 'comparison_id': cid, 'judgments': {}}
@@ -426,21 +523,26 @@ def inspect_semantic_review(graph, path_spec, review, root):
                                 continue
                             if not actual.is_file():
                                 raise ValueError('Evidence must be a regular file.')
-                            entry['actual_sha256'] = hashlib.sha256(actual.read_bytes()).hexdigest()
+                            entry['actual_sha256'] = _digest(actual, snapshots)
                             entry['status'] = 'current' if entry['actual_sha256'] == expected else 'stale'
                             if entry['status'] == 'stale':
                                 issue(bound_location, 'stale_review_evidence', 'Evidence bytes changed since review.', 'stale')
+                            elif isinstance(entry['locator'], str):
+                                references[dimension].append((expected, entry['locator'].removeprefix('cell:')))
                         except (OSError, RuntimeError, TypeError, ValueError) as exc:
                             issue(bound_location, 'unavailable_review_evidence', 'Cannot read evidence: ' + str(exc))
-            for pid, cid in sorted(expected_pairs - seen):
+            for pid, cid in sorted(expected_pairs.keys() - seen):
                 issue('semantic_review.comparisons', 'missing_comparison_review',
                       'Missing current review for ' + pid + ' / ' + cid + '.')
             if not expected_pairs:
                 issue('semantic_review.comparisons', 'empty_review_scope', 'Empty semantic review scope cannot pass.')
+            if not errors and mechanical['status'] == 'declared_path_complete' and not any(
+                    f['status'] == 'stale' for f in findings):
+                _review_items(expected_pairs, seen, snapshots, issue)
     report['status'] = ('invalid' if errors else 'stale' if any(f.get('status') == 'stale' for f in findings)
                         else 'gap' if any(f.get('status') == 'gap' for f in findings)
                         else 'uncertain' if findings else 'recorded_design_met')
-    return report
+    return mechanical, report
 
 
 # A consistent short name for callers using the other read-only inspectors.
@@ -472,7 +574,7 @@ def main():
         graph = load_json(args.graph)
         spec = load_json(args.spec) if args.spec else graph.get('path_spec', {}) if isinstance(graph, dict) else {}
         root = args.root if args.root is not None else args.graph.resolve().parent
-        report = (inspect_semantic_review(graph, spec, load_json(args.semantic_review), root)
+        report = (inspect_reviews(graph, spec, load_json(args.semantic_review), root)[1]
                   if args.semantic_review else inspect_paths(graph, spec, root))
     except (OSError, UnicodeError, ValueError, RecursionError) as exc:
         print(json.dumps({'authority': 'advisory_only', 'status': 'invalid',

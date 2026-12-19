@@ -16,6 +16,7 @@ import re
 import unicodedata
 
 from discovery_loop import local_file, pairs, strings, text
+from graph_paths import mirrored_items
 from quality import clean_json
 
 
@@ -52,7 +53,7 @@ def snapshot(root, name):
 
 def index_books(root, books):
     require(isinstance(books, dict) and books, 'Missing notebooks')
-    hashes = {}
+    hashes, sections = {}, {}
     cells = {role: set() for role in TAGS}
     tagged = {role: set() for role in TAGS}
     for alias, declaration in books.items():
@@ -65,6 +66,7 @@ def index_books(root, books):
         hashes[alias] = digest
         require(type(book.get('nbformat')) is int and book['nbformat'] == 4
                 and isinstance(book.get('cells'), list) and book['cells'], f'Invalid notebook {alias}')
+        sections[alias] = book['cells']
         for cell in book['cells']:
             require(isinstance(cell, dict) and isinstance(cell.get('id'), str)
                     and re.fullmatch(r'[A-Za-z0-9_-]{1,64}', cell['id'])
@@ -82,7 +84,9 @@ def index_books(root, books):
             if TAGS[role] in tags:
                 tagged[role].add(ref)
     require(all(cells.values()), 'Both student and solution notebooks are required')
-    return hashes, cells, tagged
+    prompts, solutions = mirrored_items(sections)
+    return (hashes, cells, tagged, {'/'.join(k): v for k, v in prompts.items()},
+            {'/'.join(k): v for k, v in solutions.items()})
 
 
 def outcome_type(value):
@@ -120,7 +124,7 @@ def inspect(root, requirements, review):
     required, reviews = plan['required'], record['reviews']
     require(isinstance(required, dict) and required and isinstance(reviews, dict),
             'Expected nonempty requirements and a reviews object')
-    hashes, cells, tagged = index_books(root, plan['notebooks'])
+    hashes, cells, tagged, prompts, solutions = index_books(root, plan['notebooks'])
     blockers, findings = [], {}
     people = [unicodedata.normalize('NFKC', text(record[k], k)).strip().casefold()
               for k in ('author', 'reviewer')]
@@ -157,6 +161,11 @@ def inspect(root, requirements, review):
                 blockers.append(f'{key}: unknown or wrong-role {role} cell {ref}')
             if tagged[role] and refs.isdisjoint(tagged[role]):
                 blockers.append(f'{key}: missing {role} cell tagged {tag}')
+        # Selective judgments may cite just one solution or discuss multiple prompts.
+        selected = {prompts[ref] for ref in row['student'] if ref in prompts}
+        for ref in row['solution']:
+            if ref in solutions and solutions[ref] not in selected:
+                blockers.append(f'{key}: {ref} belongs to a different tagged question')
         findings[key] = {'mode': mode, 'decision': decision}
         if mode != 'review':
             different = compare_cases(row['cases'], key)

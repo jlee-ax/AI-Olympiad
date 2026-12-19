@@ -1,5 +1,15 @@
 import {courseCore} from './course_core.mjs';
 
+// Compact only the request about to be fingerprinted and sent. Keep the full
+// in-memory review history and any different, rejected draft on a retry.
+export function compactWorkerRequest(request) {
+  if (request.role !== "author" || !request.accepted_baseline || !request.previous) return request;
+  const {previous, ...compact} = request;
+  const baseline = request.accepted_baseline;
+  if (previous !== baseline && courseCore.stable(previous) !== courseCore.stable(baseline)) return request;
+  return {...compact, previous_ref:"accepted_baseline"};
+}
+
 function makeCourseRunner(core) {
   "use strict";
   const insist=(ok,why)=>{if(!ok)throw new Error(why);};
@@ -52,6 +62,7 @@ function makeCourseRunner(core) {
       }
       let probes;
       try {
+        if (config.profile) insist(suite?.visibility===config.profile,"Assessment visibility and runtime profile differ");
         probes=publicOracles(week,suite);
         insist(suite.owner!==config.author,"Author owns private assessment");
         if(suite.visibility==="private"){
@@ -144,7 +155,7 @@ function makeCourseRunner(core) {
           const request={role:"reviewer",worker_id:config.reviewer,week,sources:references,skills:skills.reviewer,
             candidate:state.candidate,candidate_hash:state.hash,frozen_demands:state.basis.demands,prerequisite_material:priorMaterial,previous,
             tool_prerequisites:state.validation.tool_prerequisites??null,required_checks:[...core.reviewKeys(week),...core.obligations(week),...state.basis.demands.map(d=>"demand."+d.id)],
-            instructions:"Independently review only the cited sources, prerequisite material and candidate. For every check cite existing cell references and a concrete finding. When tool_prerequisites is present, independently follow the compulsory work from explanation to the assessment on new input. Cite the transfer principle, prompt and all review_cells. For each review cell provide checks.tool_prerequisites.decisions[ref] = {disposition:uses_prior_only|example_only|requires_later|unresolved,reason:string}. Check learner instructions, links, provided demonstrations and executable alternatives against the week and its prerequisites. A general scope pass, a working teacher reference or the availability of a library on the machine cannot justify expecting a later tool. For each official obligation cite both its teaching and assessment. For representation, independent_task and depth_floor cite the transfer principle and independent prompt. State which change of viewpoint is necessary, with a direct example or counterexample; reject solutions cued by a gratuitous analogy. Judge the minimum explanation and the point at which more theory belongs in a later week. Test whether the task gives away the decision, accepts equivalent valid approaches, and still works on a different problem. Compare retention, revision and conditional supplementation, and name which later objective depends on the choice. Use {candidate_hash,reviewer,verdict,checks:{name:{verdict,cells:[...],finding}}}. Verdicts: pass, revise, uncertain. Do not infer student results."};
+            instructions:"Independently review only the cited sources, prerequisite material and candidate. For every check cite existing cell references and a concrete finding. When tool_prerequisites is present, independently follow the compulsory work from explanation to the assessment on new input. Cite the transfer principle, prompt and all review_cells. For each review cell provide checks.tool_prerequisites.decisions[ref] = {disposition:uses_prior_only|example_only|requires_later|unresolved,reason:string}. Check learner instructions, links, provided demonstrations and executable alternatives against the week and its prerequisites. A general scope pass, a working teacher reference or the availability of a library on the machine cannot justify expecting a later tool. Cite each obligation’s required teaching and distinct later assessment. For demand.* to pass, cite such a pair from coverage or transfer, or label the two cited refs as teaching and assessment on the check itself. Explain the learner’s choice on new input. For representation, independent_task and depth_floor cite the transfer principle and independent prompt. State which change of viewpoint is necessary, with a direct example or counterexample; reject solutions cued by a gratuitous analogy. Judge the minimum explanation and the point at which more theory belongs in a later week. Test whether the task gives away the decision, accepts equivalent valid approaches, and still works on a different problem. Compare retention, revision and conditional supplementation, and name which later objective depends on the choice. Use {candidate_hash,reviewer,verdict,checks:{name:{verdict,cells:[...],finding}}}. Verdicts: pass, revise, uncertain. Do not infer student results."};
           calls++;
           const review=await io.worker(config.reviewer,request,id);
           const verdict=core.checkReview(week,state.candidate,review,state.hash,config,state.basis.demands.map(d=>"demand."+d.id),state.validation.tool_prerequisites);

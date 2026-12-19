@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { parseArgs } from "node:util";
 import { courseCore as core } from "./course_core.mjs";
-import { runCourse } from "./course_run.mjs";
+import { compactWorkerRequest, runCourse } from "./course_run.mjs";
 import { prepareWeek } from "./course_assess.mjs";
 import { openLedger } from "./course_ledger.mjs";
 
@@ -135,7 +135,9 @@ export async function main(argv) {
   const command=positionals[0],root=realpathSync(v.root);
   if(!["plan","run","resume","status","history","pending-calls","resolve-call","export"].includes(command)||positionals.length!==1)fail("Use plan, run, resume, status, history, pending-calls, resolve-call or export");
   const load=()=>loadCourse(root,v.design,v.contract,v.primary),base=load();
-  if(command==="plan")return {scope:base.scope.year,weeks:base.course.order.map(w=>({week:w,prerequisites:base.course.weeks[w].prerequisites,decision:base.course.weeks[w].decision,assess:core.obligations(base.course.weeks[w]),...(base.course.weeks[w].tool_prerequisites ? {tool_prerequisites:base.course.weeks[w].tool_prerequisites} : {})}))};
+  const coverage_basis={competition_year:base.scope.year,syllabus_label:base.scope.syllabus,
+    obligations:"pinned_contract_only",current_official_alignment:"not_verified"};
+  if(command==="plan")return {scope:base.scope.year,coverage_basis,weeks:base.course.order.map(w=>({week:w,prerequisites:base.course.weeks[w].prerequisites,decision:base.course.weeks[w].decision,assess:core.obligations(base.course.weeks[w]),...(base.course.weeks[w].tool_prerequisites ? {tool_prerequisites:base.course.weeks[w].tool_prerequisites} : {})}))};
   if(!v.state)fail("Specify an external state database");
   const state=resolve(v.state), dir=realpathSync(dirname(state));
   if(inside(root,dir)||existsSync(state)&&inside(root,realpathSync(state)))fail("State must be outside the repository");
@@ -156,6 +158,10 @@ export async function main(argv) {
     const suites=existsSync(suiteFile)?json(suiteFile):{};
     const live=config.profile==="private";
     if(!["private","development"].includes(config.profile))fail("Unknown runtime profile");
+    if(config.development_kernel!==undefined && (live || !["native","trusted-inprocess"].includes(config.development_kernel)))
+      fail("A local kernel choice is for trusted development fixtures only");
+    if(!live && Object.values(suites).some(packet=>packet?.visibility!=="development"))
+      fail("Development requires development-only probes. Keep private assessments isolated.");
     if(live && !v.primary)fail("Refresh or supply independently captured primary source records");
     if(live && (inside(root,suiteFile)||inside(root,runtimeFile)))fail("Keep private assessment and runtime outside the checkout");
     const pinnedImage = /^(?:[a-z0-9][a-z0-9._:/-]*@)?sha256:[0-9a-f]{64}$/;
@@ -166,7 +172,8 @@ export async function main(argv) {
       db.acquire();locked=true;
       timer=setInterval(()=>{try{db.renew();}catch{clearInterval(timer);}},30000);
     }
-    const readVersions=()=>["course_core.mjs","course_tool_prerequisites.mjs","course_tool_prerequisites.py","course_assess.mjs","course_run.mjs","course_ledger.mjs","course.mjs","course_kernel.py","course_local_worker.py","course_diff.py","material_revision.py"].map(p=>hash(read(join(root,"tools",p))));
+    const readVersions=()=>["course_core.mjs","course_tool_prerequisites.mjs","course_tool_prerequisites.py","course_assess.mjs","course_run.mjs","course_ledger.mjs","course.mjs","course_kernel.py","course_local_worker.py","course_diff.py","material_revision.py",
+      ...(config.development_kernel==="trusted-inprocess"?["lesson_rehearsal.py"]:[])].map(p=>hash(read(join(root,"tools",p))));
     const versions=readVersions();
     const python=config.python??"python3", local=[python,"-I",join(root,"tools/course_local_worker.py")];
     const kernel=live?["docker","run","--rm","-i","--network=none","--read-only","--cap-drop=ALL","--security-opt=no-new-privileges",
@@ -174,7 +181,7 @@ export async function main(argv) {
         "-e","HOME=/tmp","-e","JUPYTER_RUNTIME_DIR=/tmp/jupyter-runtime",
         "--mount","type=bind,src="+join(root,"tools/course_kernel.py")+",dst=/opt/course_kernel.py,readonly",
         config.kernel_image,"python","-I","/opt/course_kernel.py"]:
-      [python,"-I",join(root,"tools/course_kernel.py")];
+      [python,"-I",join(root,"tools/course_kernel.py"),...(config.development_kernel==="trusted-inprocess"?["--trusted-inprocess"]:[])];
     async function call(command,request,key,env) {
       const fingerprint=hash(request), reservation=db.reserve(key,fingerprint);
       if(reservation.recorded)return reservation.response;
@@ -203,7 +210,7 @@ export async function main(argv) {
     const io={...base,baselines,version:versions,digest:hash,ledger:db,suites,config,restore,
       actualWorkers:live,
       needsSuite:config.auto_assess?(w,packet)=>!packet||packet.course_binding!==frozenBasis(w):null,prepareSuite:makeSuite,
-      worker:(_who,request,id)=>call(local,request,id,modelEnv),
+      worker:(_who,request,id)=>call(local,compactWorkerRequest(request),id,modelEnv),
       checkEdit:(previous,candidate,id)=>call([python,"-I",join(root,"tools/course_diff.py")],{previous,candidate},id,{}),
       kernel:(candidate,probes,id)=>call(kernel,{notebooks:candidate.notebooks,teacher:candidate.teacher,probes},id,{}),
       isCurrent:(w,key,deps,context)=>{
@@ -222,10 +229,10 @@ export async function main(argv) {
         const head=db.head(week),wdir=join(output,"week-"+week);
         mkdirSync(wdir);for(const [name,note] of Object.entries(head.candidate.notebooks))writeFileSync(join(wdir,name+".ipynb"),JSON.stringify(note,null,2));
         writeFileSync(join(wdir,"teacher.ipynb"),JSON.stringify(head.candidate.teacher,null,2),{mode:0o600});
-        writeFileSync(join(wdir,"review.json"),JSON.stringify({hash:head.hash,input:head.input,scope:head.visibility,coverage:head.candidate.coverage,route:head.candidate.route},null,2));
+        writeFileSync(join(wdir,"review.json"),JSON.stringify({hash:head.hash,input:head.input,scope:head.visibility,coverage_basis,coverage:head.candidate.coverage,route:head.candidate.route},null,2));
       }
     }
-    return result;
+    return {...result,coverage_basis};
   }finally{if(timer)clearInterval(timer);if(locked)db.release();db.close();}
 }
 

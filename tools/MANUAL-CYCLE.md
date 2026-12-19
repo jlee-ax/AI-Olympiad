@@ -7,35 +7,16 @@ Use [the state contract](README.md#state-contract-version-1) for exact fields.
 
 ## Read the saved context
 
-Run from the repository root, substituting your actual saved paths:
+Choose the command that answers the question. For a manuscript without review evidence, use the [weekly reader](lesson-check.md). For an existing production record, run one joined inspection.
 
 ```sh
-python3 -B tools/workflow.py validate path/to/state.json
-python3 -B tools/workflow.py fingerprint path/to/state.json
-python3 -B tools/workflow.py recall path/to/state.json --query 'relevant terms'
-python3 -B tools/workflow.py decide path/to/state.json
+python3 -B tools/review_preflight.py --root . --evidence-dir checks --summary
 ```
 
-For lesson-production or recurring scope, the decision also needs the current
-quality bundle. A design task may supply one:
+This already validates the supplied state, checks actual bindings, recalls active records, evaluates the quality bundle and returns the current decision. Omit `--summary` for the full details. Substitute [individual file paths](review-preflight.md) for nonstandard layouts. For a state alone, `python3 -B tools/workflow.py decide path/to/state.json` includes validation. Use separate `fingerprint` or `recall --query` calls only when recording a specific identity or locating prior evidence.
 
-```sh
-python3 -B tools/quality.py evaluate path/to/quality.json
-python3 -B tools/workflow.py decide path/to/state.json --quality path/to/quality.json
-```
-
-To join depth comparisons, graph paths, recorded path content judgments, actual
-local files, the full declared source catalog and workflow review, use the optional
-preflight (add `--quality` when applicable):
-
-```sh
-python3 -B tools/review_preflight.py --root . \
-  --depth path/to/depth.json --graph path/to/graph.json --paths path/to/paths.json \
-  --semantic-review path/to/path-content-review.json --state path/to/state.json
-```
-
-Its `required_inputs` lists canonical depth, graph, path, content-review and full
-source-catalog manifests that must be bound into workflow inputs before obtaining
+The joined report lists `required_inputs` for depth, graph, paths, content review,
+applicable discovery and the full source catalog. These are the manifests that must be bound into workflow inputs before obtaining
 a fresh aggregate review. The content review is required even for synthetic
 fixtures. It records scoped judgments about the problem-specific key, feedback
 and independent assessment; connected role labels do not supply those judgments.
@@ -84,7 +65,7 @@ it does not grant permission, execute work, or prove the recorded claims true.
    the three exact quality manifests described in
    [the quality binding contract](README.md#binding-quality-into-the-existing-workflow).
    Changes to these manifests also require a current aggregate workflow review.
-   Repeat `validate`, `fingerprint`, and `decide` after these updates.
+   Recheck the saved inputs once with the joined command after the updates.
 6. Append a `history` receipt for each actually completed attempt: a distinct ID,
    the context fingerprint of the resulting candidate/evidence, its real
    `accepted`, `rejected`, or `no_progress` outcome, and a reason. Preserve prior
@@ -107,8 +88,7 @@ step. After the actual checkpoint, an authorized operator may reset only
 `minutes_since_checkpoint`; keep cumulative time, attempts and history. Finite
 budget exhaustion returns `stop` and takes precedence over a checkpoint.
 
-Save state after actual updates, then rerun validation and the decision on that
-saved file. After a restart, reread it and recall relevant records before working.
+Save state after actual updates. Use the current decision on that saved file. After a restart, reread it and recall relevant records before working.
 A caller must provide safe persistence and coordination: the tool supplies no
 state writer, atomic update, concurrent lock, scheduler, background worker,
 external-action retry, or elapsed-time timer. Inspect actual external outcomes

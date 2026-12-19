@@ -34,7 +34,7 @@ def main():
         "model": model, "stream": False, "format": "json",
         "messages": [
             {"role": "system", "content": ROLE_INSTRUCTIONS},
-            {"role": "user", "content": json.dumps(task, ensure_ascii=False)},
+            {"role": "user", "content": json.dumps(task, ensure_ascii=False, separators=(",", ":"))},
         ],
     }
     protocol = os.environ.get("COURSE_MODEL_PROTOCOL", "ollama")
@@ -46,7 +46,7 @@ def main():
             body["reasoning_effort"] = effort
     elif protocol != "ollama":
         raise ValueError("Unknown model protocol")
-    request = Request(endpoint, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    request = Request(endpoint, data=json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode(), headers={"Content-Type": "application/json"})
     with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=600) as response:
         native = json.load(response)
     if native.get("model") != model:
