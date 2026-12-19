@@ -71,7 +71,7 @@ function makeCourseCore() {
     return {order, weeks:Object.fromEntries(entries)};
   }
 
-  function blockIndex(candidate, {baseline = false} = {}) {
+  function blockIndex(candidate) {
     const blocks = new Map();
     requireValue(record(candidate.notebooks) && Object.hasOwn(candidate.notebooks,"main"), "Missing main notebook");
     requireValue(!Object.hasOwn(candidate.notebooks,"teacher") && record(candidate.teacher), "Missing separate teacher notebook");
@@ -83,14 +83,6 @@ function makeCourseCore() {
           ["markdown","code"].includes(cell.cell_type) && record(cell.metadata), "Invalid cell " + ref);
         const body = Array.isArray(cell.source) ? cell.source.join("") : cell.source;
         requireValue(nonempty(body), "Empty cell " + ref);
-        // An imported draft can itself need repair. Enforce separation on the
-        // candidate, including optional student books, before any execution.
-        if (!baseline && Object.hasOwn(cell.metadata,"tags")) {
-          const tags = cell.metadata.tags;
-          requireValue(Array.isArray(tags) && tags.every(nonempty), "Invalid cell tags " + ref);
-          if (name !== "teacher") requireValue(!tags.some(tag => tag.trim().toLowerCase() === "solution"),
-            "Solution in student book at " + ref);
-        }
         if (cell.cell_type === "code") requireValue(Array.isArray(cell.outputs) && cell.outputs.length === 0 && cell.execution_count === null, "Saved answer/output " + ref);
         blocks.set(ref,{...cell,body});
       }
@@ -131,20 +123,10 @@ function makeCourseCore() {
       requireValue(references(c.teaching) && references(c.assessment) && c.teaching.some(ref=>!c.assessment.includes(ref)) &&
         c.assessment.every(ref=>c.teaching.some(before=>sequence.indexOf(before)<sequence.indexOf(ref))) &&
         Array.isArray(c.sources) && c.sources.length && c.sources.every(id=>week.sources.includes(id)), "Unbound obligation " + c.obligation);
-      if(c.obligation.endsWith(".practical")) {
-        requireValue(c.assessment.some(ref=>hit(ref,"code")) && hit(c.solution,"code") && c.solution.startsWith("teacher/"), "Missing practical evidence " + c.obligation);
-        // Compare only the marked response and the marked answer to this same
-        // exercise. Shared examples, prompts and other exercises may repeat.
-        const key = blocks.get(c.solution);
-        if (key.metadata.tags?.some(t=>t.trim().toLowerCase()==="solution")) for (const ref of c.assessment) {
-          const work = blocks.get(ref);
-          if (work.cell_type === "code" && work.metadata.tags?.some(t=>t.trim().toLowerCase()==="response"))
-            requireValue(work.body.trim() !== key.body.trim(), "Student response " + ref + " copies its solution " + c.solution);
-        }
-      }
+      if(c.obligation.endsWith(".practical"))requireValue(c.assessment.some(ref=>hit(ref,"code")) && hit(c.solution,"code") && c.solution.startsWith("teacher/"), "Missing practical evidence " + c.obligation);
     }
     if(previous) {
-      const old=blockIndex(previous, {baseline:true});
+      const old=blockIndex(previous);
       const different=!same([previous.notebooks,previous.teacher],[candidate.notebooks,candidate.teacher]);
       requireValue(candidate.action==="keep" ? !different : different, "Action has no matching notebook change");
       if(candidate.action==="merge")requireValue([...blocks.keys()].some(k=>old.has(k)&&old.get(k).body!==blocks.get(k).body),"No retained cell incorporates merged content");
@@ -174,27 +156,16 @@ function makeCourseCore() {
     const blocks=blockIndex(candidate);
     const keys=[...reviewKeys(week),...obligations(week),...demands];
     requireValue(record(report.checks) && same(Object.keys(report.checks).sort(),keys.sort()),"Incomplete review criteria");
-    const mandatory = new Set(candidate.route.units.filter(u => u.tier !== "conditional").flatMap(u => u.cells));
-    const order = new Map([...mandatory].map((ref, i) => [ref, i]));
-    const examples = new Set((candidate.route.provided_examples ?? []).map(item => item.cell));
-    const paths = [...candidate.coverage, {teaching:[candidate.transfer.principle], assessment:[candidate.transfer.prompt]}];
     for(const [k,c] of Object.entries(report.checks)) {
       requireValue(["pass","revise","uncertain"].includes(c.verdict) && nonempty(c.finding) &&
         Array.isArray(c.cells) && c.cells.length && c.cells.every(ref=>blocks.has(ref)), "Unlocated judgment " + k);
-      const cited = new Set(c.cells.filter(ref => mandatory.has(ref)));
-      const citesPair = ({teaching, assessment}) => teaching.some(from => cited.has(from) &&
-        assessment.some(to => cited.has(to) && !examples.has(to) && order.get(from) < order.get(to)));
-      if(k.startsWith("demand.") && c.verdict==="pass") {
-        // A previously unregistered demand may have its own exercise.
-        const separate = Object.hasOwn(c,"teaching") || Object.hasOwn(c,"assessment");
-        requireValue(separate ? citesPair({teaching:[c.teaching],assessment:[c.assessment]}) : paths.some(citesPair),
-          "Demand needs a mandatory explanation and distinct later assessment for " + k);
-      }
+      if(k.startsWith("demand.") && c.verdict==="pass")requireValue(new Set(c.cells.filter(ref=>!ref.startsWith("teacher/"))).size>=2,"Demand needs both a student explanation and distinct assessment");
       if(["representation","independent_task","depth_floor"].includes(k) && c.verdict==="pass")requireValue(c.cells.includes(candidate.transfer.principle) && c.cells.includes(candidate.transfer.prompt),"Review missed the principle or independent task for " + k);
       const claim=candidate.coverage.find(row=>row.obligation===k);
-      if(claim)requireValue(citesPair(claim),"Review missed obligation evidence " + k);
+      if(claim)requireValue(c.cells.some(ref=>claim.teaching.includes(ref)) && c.cells.some(ref=>claim.assessment.includes(ref)),"Review missed obligation evidence " + k);
     }
     if (week.tool_prerequisites?.length) {
+      const mandatory = new Set(candidate.route.units.filter(u => u.tier !== "conditional").flatMap(u => u.cells));
       const evidence = toolEvidence ?? inspectToolPrerequisites(week,candidate,blocks,mandatory);
       checkToolReview(candidate,report.checks.tool_prerequisites,evidence);
     }

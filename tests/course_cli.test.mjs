@@ -12,7 +12,7 @@ import { loadCourse } from "../tools/course.mjs";
 
 const exec = promisify(execFile);
 const repo = fileURLToPath(new URL("../", import.meta.url));
-const controller = join(repo, "tools/course.mjs");
+const controller = join(repo, "tools/course_generate.mjs");
 
 function cell(id, source, code = false) {
   const value = {id, source, metadata: {}, cell_type: code ? "code" : "markdown"};
@@ -158,6 +158,14 @@ async function runFixture(profile, image, upgradeOnly = false, developmentKernel
       const continued = await call("resume", ["--week", "1", "--calls", "1"], 1);
       assert.deepEqual(roles.slice(afterRefresh), ["ground"]);
       assert.equal(continued.reasons["1"], "author");
+      for (const source of ["course_learning.mjs", "course_authoring.mjs", "course_generate.mjs"]) {
+        await appendFile(join(courseRoot, "tools", source), "\n// New generation revision.\n");
+        const stale = await call("status", ["--week", "1"], 1);
+        assert.equal(stale.reasons["1"], "independent assessment pending", source);
+        const start = roles.length;
+        await call("resume", ["--week", "1", "--calls", "2"], 1);
+        assert.deepEqual(roles.slice(start), ["examiner", "assessor"], source);
+      }
       return;
     }
     const result = await call("resume", [...selected, "--calls", "80"]);

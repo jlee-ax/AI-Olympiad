@@ -6,14 +6,16 @@ For the [weekly brief](lesson-check.md) or a bank check, use Python alone. The c
 
 ## Run a course
 
+Use `tools/course_generate.mjs` for new generation, review, resume and export. The published [Week 1 manifest](../lessons/week01/lesson-manifest.json) binds `course.mjs`, `course_core.mjs`, `course_run.mjs` and the evaluation skill to the original review. Keep those files intact when updating the authoring workflow. The current controller reuses their readers, base validation and public probe interface. Its authoring rules and execution code are part of the assessment identity, so a change requires fresh evidence.
+
 Use Node 24 and Python 3.12. Create a private directory outside the checkout for the runtime configuration, source records, assessments, state database and candidate exports. Substitute that directory for `/private/course` below. The PDF reader requires `pdftotext`. If retrieval fails, check the original URL, publication year, division and selected pages or lines.
 
 ```sh
-node tools/course.mjs plan
+node tools/course_generate.mjs plan
 python tools/course_sources.py --out /private/course/primary.json
-node tools/course.mjs run --state /private/course/state.sqlite --suite /private/course/assessments.json --primary /private/course/primary.json --runtime /private/course/runtime.json --calls 60 --attempts 3
-node tools/course.mjs status --state /private/course/state.sqlite --suite /private/course/assessments.json --primary /private/course/primary.json --runtime /private/course/runtime.json
-node tools/course.mjs history --state /private/course/state.sqlite
+node tools/course_generate.mjs run --state /private/course/state.sqlite --suite /private/course/assessments.json --primary /private/course/primary.json --runtime /private/course/runtime.json --calls 60 --attempts 3
+node tools/course_generate.mjs status --state /private/course/state.sqlite --suite /private/course/assessments.json --primary /private/course/primary.json --runtime /private/course/runtime.json
+node tools/course_generate.mjs history --state /private/course/state.sqlite
 ```
 
 `resume` accepts the same options as `run` and starts at the recorded phase. `--week 7` includes the prerequisites for week 7. `export` accepts the same input arguments and `--output /private/course/new-export`. It writes current, accepted student and teacher notebooks into a new external directory.

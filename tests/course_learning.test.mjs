@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import test from "node:test";
 import {prepareWeek} from "../tools/course_assess.mjs";
-import {courseCore as core} from "../tools/course_core.mjs";
-import {compactWorkerRequest, publicOracles} from "../tools/course_run.mjs";
+import {courseCore as core} from "../tools/course_learning.mjs";
+import {compactWorkerRequest, publicOracles} from "../tools/course_authoring.mjs";
 
 const digest = x => createHash("sha256").update(core.stable(x)).digest("hex");
 const roles = {author:"writer", reviewer:"reader", examiner:"examiner"};

@@ -47,6 +47,7 @@ jobs:
         run: |
           python -c 'import nbclient, nbformat, ipykernel, skillevaluator'
           node tools/course.mjs plan
+          node tools/course_generate.mjs plan
           node --test tests/course_runner.test.mjs tests/course_learning.test.mjs
       - name: Run the complete Python regression suite
         if: steps.scope.outputs.materials_only != 'true'

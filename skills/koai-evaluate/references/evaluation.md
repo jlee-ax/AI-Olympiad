@@ -4,6 +4,12 @@ For operational definitions, exact objects and pass/fail/uncertainty handling, u
 
 Use this protocol for a named revision and a matched comparison. Record the actual scope, success criteria and budget for that run. Existing lessons and reviews retain their original scope. The [tool contract](../../../tools/README.md) defines serialized state. The [workflow reference](../../references/workflow.md) distinguishes the pinned plan from current official evidence.
 
+## Check student work before reading the key
+
+Solve the student task at an ordinary input and a decision boundary. Name the shortest plausible wrong approach and show an input that separates it from a valid solution. Check an intermediate value even when the score agrees. Test whether the feedback helps a student correct that particular mistake on a fresh input. State the limits of any check based only on tags, file identities or final answers.
+
+For a complete evidence set, use the [joined inspection](../../../tools/review-preflight.md). It includes the contest comparison and the workflow decision. For a state alone, `python3 tools/workflow.py decide PATH` includes validation. Use `contest_depth.py` separately for focused diagnosis.
+
 ## Four levels of evidence
 
 | Level | Claim examined | What passing does not establish |

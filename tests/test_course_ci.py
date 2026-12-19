@@ -20,6 +20,14 @@ BANK = 'lessons/week04/review/'
 KERNEL = 'tools/course_kernel.py'
 
 
+class PublishedCourseTests(unittest.TestCase):
+    def test_week_one_release_still_matches_its_frozen_review(self):
+        result = subprocess.run([sys.executable, '-B', 'lessons/week01/validate_bundle.py'],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)['status'], 'current')
+
+
 class CourseCITests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -89,7 +97,8 @@ class CourseCITests(unittest.TestCase):
             self.write(f'lessons/week04/part_{i}.html')
         self.commit()
         self.assertEqual(len(self.push()[4]), 305)
-        for path in (KERNEL, 'tools/course.mjs', 'tools/course_assess.mjs', 'tests/course_cli.test.mjs',
+        for path in (KERNEL, 'tools/course.mjs', 'tools/course_assess.mjs', 'tools/course_generate.mjs',
+                     'tools/course_authoring.mjs', 'tools/course_learning.mjs', 'tests/course_cli.test.mjs',
                      'skills/koai-evaluate/SKILL.md', 'lessons/week02/build_week02.py',
                      'reviews/course-reconstruction-20261111/independent-ten-week-source-audit.md',
                      '.github/workflows/course-harness.yml'):

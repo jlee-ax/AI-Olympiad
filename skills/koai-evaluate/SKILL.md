@@ -26,9 +26,7 @@ Read [the evaluation protocol](references/evaluation.md) and [workflow contract]
 5. Challenge the evaluator with known-correct controls and substantive seeded faults. Reverse candidate order and inspect verbosity effects. Calibrate a sample against educator judgments and record disagreements. A second model family alone does not establish independent or reliable judgment.
 6. Accept improvement only under the agreed criteria and regression constraints. Do not alter the rubric, test, source baseline, or threshold to make a candidate pass. If the measurement is wrong, open a separate revision and rerun the comparison.
 7. Reject stale reviews after artifact/context changes. Never mark a failed, unrun, missing, or unrelated receipt as a current pass. Inspect semantic support yourself: the workflow validator cannot establish that a linked source or receipt says what the record claims.
-8. Use one [joined inspection](../../tools/review-preflight.md) on a complete evidence set. For a state alone, `python3 tools/workflow.py decide PATH` includes validation. Report the decision alongside the substantive review.
-
-Before opening the key, solve the student task at an ordinary input and a decision boundary. Name the shortest plausible wrong approach and show an input that separates it from a valid solution. Check an intermediate value even when the score agrees. Test whether the feedback would help a student correct that particular mistake on a fresh input. Record the explicit limits of any check that uses only tags, file identities or final answers.
+8. Run `python3 tools/workflow.py validate PATH` and `python3 tools/workflow.py decide PATH` on the updated recorded state. Report their mechanical findings alongside the substantive review.
 
 ## Result
 
@@ -44,7 +42,7 @@ For theory, apply the [T01–T05 rubric](references/theory-explanation.json) and
 
 ## Competition-depth comparison
 
-Apply the supplementary [competition-depth review](references/contest-depth.md) to every authorized KOAI lesson review: directly compare the selected objective and actual assessment with target-year official scope and traceable official past problems or examples. Record source status, audience, exact question, observable reasoning demand, lesson evidence and the staged gap/uncertainty; changed numbers alone do not establish a harder reasoning demand or observed unaided achievement; actual unaided work may provide limited near-transfer evidence. Use the contest comparison in the joined report. Run `contest_depth.py` separately for focused diagnosis. It neither alters frozen K01–K16 outcomes nor substitutes for independent semantic judgment or observed learner work.
+Apply the supplementary [competition-depth review](references/contest-depth.md) to every authorized KOAI lesson review: directly compare the selected objective and actual assessment with target-year official scope and traceable official past problems or examples. Record source status, audience, exact question, observable reasoning demand, lesson evidence and the staged gap/uncertainty; changed numbers alone do not establish a harder reasoning demand or observed unaided achievement; actual unaided work may provide limited near-transfer evidence. Run the supplemental `contest_depth.py` report on the review record and report its mechanical limits. It neither alters frozen K01–K16 outcomes nor substitutes for independent semantic judgment or observed learner work.
 
 ## Check the connected record
 

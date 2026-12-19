@@ -24,7 +24,7 @@ python3 -B tools/lesson.py --week 4
 The second command includes the brief. Use the first alone before opening a draft. Use `--scope review` to select just the bank or `--against ../previous` to locate changes.
 
 - Choose a [skill](skills/README.md).
-- To generate and verify candidates across the ten-week curriculum, use the [course controller and evidence boundaries](tools/course-generation.md).
+- To generate and verify candidates across the ten-week curriculum, start with `node tools/course_generate.mjs plan` and follow the [controller and evidence requirements](tools/course-generation.md).
 - Read the [concrete specification](skills/references/quality-specification.md) and relevant entries in the [16-criterion catalog](skills/references/criteria.json).
 - Review theory with the [notation, derivation, diagram, algorithm and comprehension rubric](skills/koai-evaluate/references/theory-explanation.json).
 - Use the [20 unit specifications for Weeks 1, 2 and 4](skills/koai-evaluate/references/unit-specifications.json) for prerequisite tasks, theory/noncoding/coding/assessment behaviors and existing time placement.
