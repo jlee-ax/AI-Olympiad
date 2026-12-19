@@ -98,9 +98,14 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
     blockers, errors, bindings, unverified_sources = [], [], [], []
     def block(code, detail):
         blockers.append({'code': code, 'detail': detail})
+    notebook = None
     def bind(path, expected, kind, source_id=None, uri=None):
+        nonlocal notebook
         try:
-            actual = hashlib.sha256(local_file(root, path).read_bytes()).hexdigest()
+            raw = local_file(root, path).read_bytes()
+            actual = hashlib.sha256(raw).hexdigest()
+            if kind == 'artifact' and path.lower().endswith('.ipynb'):
+                notebook = raw
             matched = actual == expected
             binding = {'kind': kind, 'path': path, 'expected_sha256': expected,
                        'actual_sha256': actual, 'matched': matched}
@@ -115,8 +120,7 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
             return None
 
     depth_report = contest_depth.inspect(depth_bundle)
-    graph_report = graph_paths.inspect_paths(graph, paths, root)
-    semantic_report = graph_paths.inspect_semantic_review(graph, paths, semantic_review, root)
+    graph_report, semantic_report = graph_paths.inspect_reviews(graph, paths, semantic_review, root)
     state_errors, state_warnings = workflow.validate_state(state)
     errors.extend(state_errors)
     if depth_report['errors']:
@@ -140,6 +144,22 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
     if not isinstance(current_manifest, dict) or actual is None or current_manifest.get('sha256') != actual:
         block('workflow_artifact_stale', 'Workflow artifact digest does not bind the actual depth-review artifact.')
 
+    # A feedback and assessment pair can be internally consistent but belong to
+    # another decision. Use independently recorded notebook locators when both
+    # reports identify cells of this exact artifact. Free-text citations remain
+    # for the reviewer and are not treated as cell identifiers.
+    cell_ids = None
+    if notebook is not None:
+        try:
+            book = json.loads(notebook.decode('utf-8'), parse_constant=contest_depth.reject_constant,
+                              object_pairs_hook=contest_depth.unique_pairs)
+            ids = [cell['id'] for cell in book['cells'] if isinstance(cell.get('id'), str)]
+            cell_ids = set(ids)
+            if len(ids) != len(cell_ids):
+                errors.append('Duplicate task cell ID in the reviewed artifact')
+        except (OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
+            errors.append('Cannot index the notebook for task alignment: ' + str(exc))
+
     declared_paths = paths.get('paths', []) if isinstance(paths, dict) else []
     declared_paths = declared_paths if isinstance(declared_paths, list) else []
     comparisons = depth_bundle.get('comparisons', [])
@@ -155,11 +175,40 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
                          for v in p.get('provenance', {}).values())
                      for p in matching if isinstance(p.get('provenance'), dict)):
             block('comparison_artifact_unbound', cid)
+        if cell_ids is not None:
+            refs = comparison.get('student_task_locators')
+            refs = [v for v in refs if isinstance(v, str)] if isinstance(refs, list) else []
+            task = {r.removeprefix('cell:') for r in refs}
+            missing = {r[5:] for r in refs if r.startswith('cell:')} - cell_ids
+            if missing:
+                block('comparison_task_missing', {'comparison': cid, 'cells': sorted(missing)})
+            for path in matching:
+                provenance = path.get('provenance')
+                row = provenance.get('independent_assessment') if isinstance(provenance, dict) else None
+                if not isinstance(row, dict) or row.get('path') != target['artifact']:
+                    continue
+                locator = str(row.get('locator', ''))
+                ref = locator.removeprefix('cell:')
+                if locator.startswith('cell:') and ref not in cell_ids:
+                    block('comparison_task_missing', {'comparison': cid, 'cells': [ref]})
+                elif task & cell_ids and ref in cell_ids and ref not in task:
+                    block('comparison_task_mismatch', {'comparison': cid, 'path': path.get('id'),
+                                                      'expected': sorted(task & cell_ids), 'found': ref})
 
     markers = [depth_report.get('synthetic'), graph_report.get('synthetic'),
                state.get('synthetic') if isinstance(state, dict) else None]
     if any(type(v) is not bool for v in markers) or len(set(markers)) != 1:
         block('synthetic_context_mismatch', 'Depth, paths and state must declare the same synthetic status.')
+    quality_report = None
+    if quality_bundle is not None:
+        import quality
+        try:
+            quality_report = quality.evaluate(quality_bundle, root)
+            if quality_report['status'] != 'passed' or not quality_report['ready_for_review']:
+                block('quality_not_ready', quality_report['status'])
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError) as exc:
+            errors.append('Quality evaluation unavailable: ' + str(exc))
+
     discovery_report = None
     real_context = state.get('synthetic') is False
     if legacy_scope:
@@ -169,7 +218,15 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
             block('discovery_missing', 'Seed an external frontier and run source discovery, direct reading, requirement extraction and actual-lesson comparison.')
     else:
         try:
-            discovery_report = discovery_loop.inspect(discovery_state, root)
+            # evaluate() already replayed the session and checked live source
+            # bytes. Reuse only this invocation's report for the exact session.
+            evaluated = quality_report.get('discovery') if quality_report else None
+            if evaluated and evaluated.get('session_sha256') == discovery_loop.digest(discovery_state):
+                discovery_report = evaluated
+            else:
+                discovery_report = discovery_loop.inspect(discovery_state, root)
+                if evaluated:
+                    block('discovery_session_mismatch', 'The supplied session differs from the quality bundle session.')
             if discovery_report['synthetic'] != state.get('synthetic'):
                 block('discovery_synthetic_mismatch', 'Discovery and review must have the same real/synthetic declaration.')
             scope = discovery_report['scope']
@@ -187,7 +244,10 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
                     block('discovery_demand_path_missing', did)
         except (OSError, ValueError, TypeError, KeyError, AttributeError, UnicodeError) as exc:
             errors.append('Invalid discovery session: ' + str(exc))
-    required_inputs = context_manifests(depth_bundle, graph, paths, semantic_review, state.get('sources'), discovery_state) if not errors else []
+    required_inputs = context_manifests(depth_bundle, graph, paths, semantic_review, state.get('sources')) if not errors else []
+    if not errors and discovery_report:
+        required_inputs.append({'id': 'review:discovery', 'revision': discovery_report['revision'],
+                                'sha256': discovery_report['session_sha256']})
     if not state_errors:
         inputs = state['context']['inputs']
         if any(not any(all(item.get(key) == value for key, value in required.items())
@@ -212,15 +272,6 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
             else:
                 bind(path, source['sha256'], kind, source_id=sid, uri=uri)
 
-    quality_report = None
-    if quality_bundle is not None:
-        import quality
-        try:
-            quality_report = quality.evaluate(quality_bundle, root)
-            if quality_report['status'] != 'passed' or not quality_report['ready_for_review']:
-                block('quality_not_ready', quality_report['status'])
-        except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError, OverflowError) as exc:
-            errors.append('Quality evaluation unavailable: ' + str(exc))
     decision = workflow.decide(state, quality_report, discovery_report)
     if decision['status'] not in ('continue', 'noop') and decision.get('reason') != 'verified_completion_claim':
         block('workflow_' + decision['status'], decision['reason'])
@@ -239,17 +290,65 @@ def preflight(root, depth_bundle, graph, paths, state, quality_bundle=None, sema
                        'Declared local provenance and every local source catalog entry are checked; external source truth, pathless manifests and omitted dependencies remain unverified.']}
 
 
+def summary(report):
+    """One operator view. Keep the full evidence available through the original CLI."""
+    def fields(row, *keys):
+        return {key: row[key] for key in keys if key in row}
+
+    result = fields(report, 'authority', 'status', 'synthetic', 'review_scope', 'errors', 'blockers',
+                    'unverified_sources', 'recall', 'limits', 'required_inputs')
+    result['view'] = 'summary'
+    result['bindings_checked'] = len(report.get('bindings', []))
+    result['failed_bindings'] = [item for item in report.get('bindings', []) if not item['matched']]
+    for key in ('contest_depth', 'graph_paths', 'semantic_review'):
+        row = report.get(key) or {}
+        if row:
+            result[key] = fields(row, 'status', 'errors', 'findings', 'warnings', 'gaps')
+            result[key]['count'] = len(row.get('comparisons', row.get('paths', [])))
+    if report.get('workflow'):
+        result['workflow'] = fields(report['workflow'], 'status', 'reason', 'warnings', 'errors',
+                                    'verification', 'context_fingerprint', 'operator_reason')
+    if report.get('discovery'):
+        result['discovery'] = fields(report['discovery'], 'status', 'next_action', 'queue', 'blockers',
+                                     'ready_for_review', 'session_sha256')
+    quality = report.get('quality')
+    if quality:
+        result['quality'] = fields(quality, 'status', 'ready_for_review', 'artifact_sha256',
+                                   'bundle_sha256', 'specification_sha256', 'evaluator_sha256')
+        result['quality']['checks'] = [fields(c, 'id', 'status') for c in quality.get('checks', [])]
+        result['quality']['findings'] = [fields(f, 'criterion_id', 'status', 'objects', 'severity')
+                                         for f in quality.get('findings', [])]
+        selective = quality.get('selective_review') or {}
+        entries = selective.get('review_freshness', [])
+        result['selective_review'] = {
+            'review_count': len(entries),
+            'stale_review_ids': selective.get('stale_review_ids', []),
+            'attention': [fields(x, 'review_id', 'object_id', 'criterion_id', 'status', 'binding_status',
+                                 'action', 'change_classification') for x in entries
+                          if x['status'] != 'current' or x.get('binding_status') != 'bound']}
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--summary', action='store_true', help='Show decisions, gaps and input identities once')
+    parser.add_argument('--evidence-dir', help='Directory of depth, graph, paths, semantic, quality, discovery and workflow JSON files')
     for name in ('depth', 'graph', 'state'):
-        parser.add_argument('--' + name, required=True)
+        parser.add_argument('--' + name)
     parser.add_argument('--paths', help='Missing declaration is reported as a graph gap')
     parser.add_argument('--quality')
     parser.add_argument('--discovery', help='Replayable external requirement discovery session; required for real readiness')
     parser.add_argument('--legacy-scope', action='store_true', help='Inspect historical comparisons only; always blocks readiness')
     parser.add_argument('--semantic-review', help='Current content review of each declared graph path')
     args = parser.parse_args(argv)
+    if args.evidence_dir:
+        for name in ('depth', 'graph', 'paths', 'semantic_review', 'quality', 'discovery', 'state'):
+            base = {'state': 'workflow', 'semantic_review': 'semantic'}.get(name, name)
+            if getattr(args, name) is None:
+                setattr(args, name, str(Path(args.evidence_dir) / (base + '.json')))
+    elif not (args.depth and args.graph and args.state):
+        parser.error('Supply --depth, --graph and --state, or --evidence-dir')
     try:
         root = args.root.resolve()
         read = lambda name: load(local_file(root, name))
@@ -259,7 +358,7 @@ def main(argv=None):
                            read(args.discovery) if args.discovery else None, args.legacy_scope)
     except (OSError, RuntimeError, ValueError, TypeError, KeyError, AttributeError, UnicodeError, RecursionError, OverflowError) as exc:
         report = {'authority': 'advisory_only', 'status': 'invalid', 'errors': [str(exc)]}
-    print(json.dumps(report, ensure_ascii=True, indent=2, sort_keys=True, allow_nan=False))
+    print(json.dumps(summary(report) if args.summary else report, ensure_ascii=True, indent=2, sort_keys=True, allow_nan=False))
     return 2 if report['status'] == 'invalid' else 1 if report['status'] == 'blocked' else 0
 
 

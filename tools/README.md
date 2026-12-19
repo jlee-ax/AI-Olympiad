@@ -1,12 +1,14 @@
 # Workflow tools
 
+Start with the [weekly brief and local checks](lesson-check.md) to inspect a manuscript. For existing evidence use one [joined preflight](review-preflight.md). For new material, use the [course controller](course-generation.md). Choose a route by the decision you need to make.
+
 `workflow.py` validates recorded state and recommends a next step. It does not execute work or authenticate recorded claims. It is independent of the older graph-format validator, `validate.py`.
 
 Read the [working procedure](../skills/references/workflow.md), [evaluation protocol](../skills/koai-evaluate/references/evaluation.md), and [research evidence](../skills/references/evidence.md) for the judgments that sit outside this tool. Attribution is retained in [third-party notices](../THIRD_PARTY_NOTICES.md).
 
 ## Commands
 
-Run from the repository root with Python 3.10+; only the standard library is required.
+The four workflow commands below use Python 3.10+ and the standard library. The full regression suite also exercises the optional native dependencies in [the CI configuration](../.github/workflows/course-harness.yml).
 
 ```sh
 python3 -B tools/workflow.py validate templates/workflow.json
@@ -288,5 +290,13 @@ current reviews; K11 reports the object's `context_error`, and K13 reports
 `plan` labels such candidates `context_status: unavailable` and preserves the
 repair/investigation target. These are blocked/uncertain evidence states, never
 substitute review fingerprints or permission to execute a change.
+
+## Rechecking numerical reasoning
+
+When a binary result could hide a bad intermediate step, use an additional `binary_score_trace` reference check. Supply `rows` with unique string `id`, integer `label` of −1 or +1 and finite `score`, and a list of distinct finite `thresholds`. Compare the sorted class scores, selected IDs for score ≥ threshold, TP, FP, FN and F1, and the pairwise AUC with half credit for ties. Undefined F1 or AUC is `null`. A trace does not discharge a different required reference kind.
+
+A `split_fit` check can add `required_fit_ids` to compare fitted membership with the exact eligible set for that stage or fold. Holdouts and sampled or nested folds need their own declared sets. Omitting the field preserves the train-only subset test.
+
+One quality evaluation shares parsed regions and completed freshness checks within that call. It rechecks the indexed file paths and SHA-256 values before returning. Use a stable checkout. Separate calls re-read inputs. The evaluator code is versioned, so a change needs a new aggregate binding and review before an old decision can be reused. Preserve old decisions and their source bytes.
 
 Use [Revise and recheck lesson content](material-revision.md) for the repair decision, guarded notebook edits, evidence-bound verification and discovery handoff.

@@ -5,8 +5,8 @@ import { appendFile, copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { courseCore } from "../tools/course_core.mjs";
-import { runCourse, publicOracles } from "../tools/course_run.mjs";
+import { courseCore } from "../tools/course_learning.mjs";
+import { runCourse, publicOracles } from "../tools/course_authoring.mjs";
 import { prepareWeek } from "../tools/course_assess.mjs";
 import { openLedger } from "../tools/course_ledger.mjs";
 import { loadBaselines, loadCourse } from "../tools/course.mjs";
@@ -217,7 +217,11 @@ function portableCourseTestkit(core,runner,base,hash) {
       const seen=[];
       const call=async(who,request)=>{
         seen.push([who,request.role]);
-        if(request.role==="examiner")return {probes:clone(original.probes)};
+        if(request.role==="examiner"){
+          const probes=clone(original.probes);
+          for(const probe of Object.values(probes))probe.cases.push({id:"zero",kind:"boundary",input:{x:0},expected:0});
+          return {probes};
+        }
         exact(Object.values(request.questions).every(q=>Object.keys(q).sort().join()==="entrypoint,inputs,spec"),true,"blind grading view");
         const answers=Object.fromEntries(Object.entries(request.questions).map(([id,q])=>[id,q.inputs.map(v=>v.x)]));
         if(callMode==="wrong")Object.values(answers)[0][0]=-200;
@@ -308,6 +312,30 @@ test("registered course runs from a blank state and fails independent controls",
   const results=await kit.runTests({prepareWeek});
   for(const name of results)t.diagnostic(name);
   assert.equal(results.length,25);
+});
+
+test("the current runner rejects a student solution before kernel execution and retries the author", async () => {
+  const kit = portableCourseTestkit(courseCore, {runCourse, publicOracles}, contract, digest);
+  const io = kit.makeIO();
+  const worker = io.worker;
+  let attempts = 0;
+  io.worker = async (who, request, key) => {
+    const candidate = await worker(who, request, key);
+    if (request.role === "author") {
+      attempts++;
+      if (attempts === 1) candidate.notebooks.main.cells[2].metadata.tags = ["solution"];
+      else assert.match(request.feedback, /Solution in student book at main\/work/);
+    }
+    return candidate;
+  };
+  const first = await runCourse(io, [1], {calls: 2, attempts: 2});
+  assert.equal(first.reasons[1], "author");
+  assert.equal(io.calls.filter(([role]) => role === "kernel").length, 0);
+  assert.equal(io.ledger.events.at(-1).kind, "invalid_candidate");
+  const next = await runCourse(io, [1], {calls: 3, attempts: 2});
+  assert.deepEqual(next.completed, [1]);
+  assert.equal(attempts, 2);
+  assert.equal(io.calls.filter(([role]) => role === "kernel").length, 1);
 });
 
 test("the Week 1 teacher guide reaches the author intact and a byte change reopens the week", async t => {

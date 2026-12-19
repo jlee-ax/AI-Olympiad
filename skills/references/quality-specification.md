@@ -10,7 +10,7 @@ The [student HTML](../../curriculum/student-plan.html) is the later full-scope r
 
 The [curriculum contract](../../curriculum/contract.json) records ten class allocations and all 60 grouped official topics with theory/practical flags, plan anchors and scheduled weeks. The HTML's 100–130 hours of required self-study are separate from 20 class hours. Its estimates and diagnostic targets are recorded source proposals, not observed student performance or scientifically calibrated thresholds.
 
-The [2027 official page](https://kitpa.org/koai/2027) requires sections 1–4 and written plus coding examinations for both divisions. Its linked [syllabus](https://kitpa.org/koai/syllabus) still carries an IOAI 2026 label. Preserve both identifiers. Official practical requirements, planned placement and achieved learner performance are different fields. Current detailed production specifications cover week 1–2; the remaining course stays in the coverage registry.
+The contract is a pinned baseline. The [dated official check](workflow.md#competition-scope-and-confirmed-course-inputs) identifies a change in topics and syllabus version. K01 establishes agreement with the pinned files. Current official coverage requires a separate source comparison. Detailed unit specifications cover Weeks 1, 2 and 4.
 
 ## Definitions and theoretical-error judgment
 
@@ -44,6 +44,8 @@ The [unit specifications](../koai-evaluate/references/unit-specifications.json) 
 | W2-preprocess | Identify training-fitted statistics and apply a fixed transform; fit differs from transform |
 | W2-metrics | Define positive label, confusion counts and each denominator; undefined differs from zero |
 | W2-baseline-model | Evaluate the dummy baseline under fixed validation conditions; keep the test embargo through final week 4 selection |
+
+Week 4 adds twelve classification and model-selection units in the same [registry](../koai-evaluate/references/unit-specifications.json). Inspect the declared input representation, eligible observations, tie rules, scoring unit and selection boundary before comparing a final metric. See the [numerical checks](../../tools/README.md#rechecking-numerical-reasoning) for optional traces.
 
 Identify required behavior and locate a support activity before its first use. Examples include means before reductions, ratios before metrics, and axis behavior before preprocessing.
 
@@ -83,7 +85,7 @@ The [reading register](source-readings.json) gives original sources, exact read 
 | K04 | Prerequisite IDs, support and first-use locations, evidence-bearing current review | Adequacy of support and the actual task |
 | K05 | Four roles, actual artifact locators and matching concept IDs | Semantic alignment review |
 | K06 | Current evidence-bearing independent recorded claim review | Arbitrary prose, proof and mechanism correctness |
-| K07 | Unit-bound required oracle kinds; independently calculated finite 2D means, binary metrics, weighted sums and declared split/fit audit | Unsupported math and unrepresented leakage; no unrelated oracle required for an empty unit requirement |
+| K07 | Unit-bound reference kinds, means, metrics, weighted sums, classification decisions, split/fit audit and optional score or exact stage-membership traces | Check unregistered mathematics, hidden leakage and any reasoning omitted from the declared cases independently |
 | K08 | Current artifact digest, command/environment/exit/assertions, clean/new-input declarations and actual receipt-file digests | Authentic execution and adequate test coverage |
 | K09 | Independent-depth claims reject help/visible answer and missing new input; current review | Assessment validity and observed learner performance |
 | K10 | Original-source type/version/access/location/extent; methods/results/limits fields for empirical claims | Authentic reading, comprehension and entailment |

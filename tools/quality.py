@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Inspect concrete KOAI criteria and select bounded work; never execute workers."""
 import argparse
+from bisect import bisect_left, bisect_right
 import copy
 import hashlib
 from html.parser import HTMLParser
@@ -15,7 +16,7 @@ CATALOG = 'skills/references/criteria.json'
 CONTRACT = 'curriculum/contract.json'
 UNIT_SPECIFICATIONS = 'skills/koai-evaluate/references/unit-specifications.json'
 THEORY_SPECIFICATION = 'skills/koai-evaluate/references/theory-explanation.json'
-ORACLE_KINDS = {'axis_mean', 'binary_metrics', 'weighted_sum', 'split_fit'}
+ORACLE_KINDS = {'axis_mean', 'binary_metrics', 'binary_score_trace', 'weighted_sum', 'split_fit'}
 REVIEW_CRITERIA = {'K02', 'K04', 'K05', 'K06', 'K09', 'K16'}
 PLAN_CONTEXT = '#plan-context'
 STATES = {'passed', 'failed', 'uncertain', 'not_run'}
@@ -130,10 +131,15 @@ class PlanParser(HTMLParser):
             self.row = None
 
 
-def regions(path):
+def _parse_html(path):
+    parser = PlanParser()
+    parser.feed(path.read_text(encoding='utf-8'))
+    return parser
+
+
+def regions(path, *, _html=None):
     if path.suffix.lower() == '.html':
-        parser = PlanParser()
-        parser.feed(path.read_text(encoding='utf-8'))
+        parser = _html or _parse_html(path)
         result = {'#' + key: digest(value) for key, value in parser.rows.items()}
         if PLAN_CONTEXT in result:
             raise ValueError('HTML row ID reserves plan-context for unnumbered plan rows')
@@ -161,12 +167,17 @@ def regions(path):
 
 
 def baseline(root=ROOT):
-    contract = load(safe_file(root, CONTRACT))
-    path = safe_file(root, contract['baseline']['path'])
-    parser = PlanParser()
-    parser.feed(path.read_text(encoding='utf-8'))
+    return read_plan(root)[0]
+
+
+def read_plan(root=ROOT, *, _files=None):
+    """Return the baseline report and its exact inputs for a weekly brief."""
+    files = _files or _EvaluationFiles(root)
+    contract = files.read(CONTRACT, load)
+    name = contract['baseline']['path']
+    parser = files.read(name, _parse_html)
     errors = []
-    if file_digest(path) != contract['baseline']['sha256']:
+    if files.read(name) != contract['baseline']['sha256']:
         errors.append('Student HTML does not match the pinned baseline')
     if contract['competition_year'] != 2027 or contract['division'] != 'middle_school':
         errors.append('Competition target differs from the recorded governing baseline')
@@ -215,9 +226,12 @@ def baseline(root=ROOT):
         scheduled = sorted({int(link.rsplit('-', 1)[1]) for link in row['links'] if link.startswith('#week-')})
         if scheduled != topic['scheduled_weeks'] or not scheduled:
             errors.append('Placement mismatch: ' + topic['id'])
-    return {'authority': 'advisory_only', 'status': 'failed' if errors else 'passed',
-            'errors': errors, 'baseline_sha256': file_digest(path), 'weeks': weeks,
-            'topic_count': len(contract['topics']), 'coverage': 'scheduled_only'}
+    report = {'authority': 'advisory_only', 'status': 'failed' if errors else 'passed',
+              'errors': errors, 'baseline_sha256': files.read(name), 'weeks': weeks,
+              'topic_count': len(contract['topics']), 'coverage': 'scheduled_only'}
+    if _files is None:
+        files.verify()
+    return report, contract, parser.rows
 
 
 def closure(bundle, identifier):
@@ -366,8 +380,42 @@ def design_locators(unit):
                 yield route[field]
 
 
-def object_fingerprint(bundle, criterion_id, object_id, root=ROOT):
-    catalog = load(safe_file(root, CATALOG))
+class _EvaluationFiles:
+    """Share parsed, read-only inputs within one evaluation. Never reuse verdicts across calls."""
+
+    def __init__(self, root):
+        self.root = root
+        self.pins = {}
+        self.parsed = {}
+
+    def read(self, name, parser=file_digest):
+        if not isinstance(name, str):
+            raise ValueError('File references must be relative paths')
+        if name not in self.pins:
+            path = safe_file(self.root, name)
+            self.pins[name] = (path, file_digest(path))
+        path, digest = self.pins[name]
+        if parser is file_digest:
+            return digest
+        key = path, parser
+        if key not in self.parsed:
+            if parser is regions and path.suffix.lower() == '.html':
+                self.parsed[key] = parser(path, _html=self.read(name, _parse_html))
+            else:
+                self.parsed[key] = parser(path)
+        return self.parsed[key]
+
+    def verify(self):
+        # Check bytes and resolution, even for same-length edits or preserved mtimes.
+        for name, (path, digest) in self.pins.items():
+            current = safe_file(self.root, name)
+            if current != path or file_digest(current) != digest:
+                raise ValueError('Input changed during evaluation: ' + name)
+
+
+def object_fingerprint(bundle, criterion_id, object_id, root=ROOT, *, _files=None):
+    files = _files or _EvaluationFiles(root)
+    catalog = files.read(CATALOG, load)
     criterion = next((x for x in catalog['criteria'] if x['id'] == criterion_id), None)
     if criterion is None:
         raise ValueError('Unknown criterion: ' + ascii(criterion_id))
@@ -375,22 +423,21 @@ def object_fingerprint(bundle, criterion_id, object_id, root=ROOT):
     obj = objects.get(object_id)
     if obj is None:
         raise ValueError('Unknown assessed object: ' + ascii(object_id))
-    actual_regions = regions(safe_file(root, bundle['artifact']['path']))
+    actual_regions = files.read(bundle['artifact']['path'], regions)
     locator = obj.get('locator', 'file')
     if locator not in actual_regions:
         raise ValueError('Object locator not found in artifact: ' + ascii(locator))
     # Bind the actual regions of this object and declared upstream objects. Node
     # digests alone cannot detect an edited cell whose manifest was not refreshed.
-    blueprints = {x['id']: x for x in load(safe_file(root, UNIT_SPECIFICATIONS))['units']}
+    blueprints = {x['id']: x for x in files.read(UNIT_SPECIFICATIONS, load)['units']}
     dependencies = closure(bundle, object_id)
     bound_objects = {}
     bound_dependencies = []
     for node in dependencies:
         binding = copy.deepcopy(node)
         if 'path' in node:
-            path = safe_file(root, node['path'])
             if 'locators' in node:
-                available = regions(path)
+                available = files.read(node['path'], regions)
                 missing = sorted(set(node['locators']) - available.keys())
                 if missing:
                     raise ValueError('Dependency locators not found: ' + node['id'] + ': ' + ', '.join(missing))
@@ -400,7 +447,7 @@ def object_fingerprint(bundle, criterion_id, object_id, root=ROOT):
                 binding.pop('revision', None)
                 binding['actual_regions'] = {key: available[key] for key in sorted(node['locators'])}
             else:
-                binding['actual_file_sha256'] = file_digest(path)
+                binding['actual_file_sha256'] = files.read(node['path'])
         bound_dependencies.append(binding)
         dependent = objects.get(node['id'])
         if dependent is None:
@@ -425,14 +472,15 @@ def object_fingerprint(bundle, criterion_id, object_id, root=ROOT):
             'unit_specification': blueprints.get(node['id']),
         }
     stable_read_keys = ('id', 'kind', 'url', 'version', 'extent', 'locator', 'finding', 'limitation', 'method', 'result', 'content_sha256')
-    theory_rubric = load(safe_file(root, THEORY_SPECIFICATION)) if criterion_id == 'K16' else None
+    theory_rubric = files.read(THEORY_SPECIFICATION, load) if criterion_id == 'K16' else None
     return digest({'criterion': criterion, 'objects': bound_objects, 'theory_rubric': theory_rubric,
                    'dependencies': bound_dependencies,
                    'source_reads': sorted(({key: x[key] for key in stable_read_keys if key in x} for x in bundle['source_reads'] if x['id'] in {n['id'] for n in dependencies}), key=lambda x: x['id']),
                    'target': {key: bundle['target'].get(key) for key in ('competition_year', 'division')}})
 
 
-def _evidence(items, root):
+def _evidence(items, root, *, _files=None):
+    files = _files or _EvaluationFiles(root)
     if not items:
         return False
     for item in items:
@@ -440,19 +488,20 @@ def _evidence(items, root):
             return False
         if 'path' in item:
             try:
-                if not item.get('sha256') or file_digest(safe_file(root, item['path'])) != item['sha256']:
+                if not item.get('sha256') or files.read(item['path']) != item['sha256']:
                     return False
             except (OSError, ValueError, UnicodeError):
                 return False
     return True
 
 
-def plan_bindings(bundle, object_id, root=ROOT):
+def plan_bindings(bundle, object_id, root=ROOT, *, _files=None):
     """Check explicit plan coverage; missing edges are tasks, never inferred edges."""
     unit = next((x for x in bundle['units'] if x['id'] == object_id), None)
     if unit is None:
         return {'required': False, 'issues': [], 'scope_fingerprint': None}
-    contract = load(safe_file(root, CONTRACT))
+    files = _files or _EvaluationFiles(root)
+    contract = files.read(CONTRACT, load)
     nodes = {node['id']: node for node in closure(bundle, object_id)}
     declared = unit.get('plan_dependency_ids', [])
     required = {PLAN_CONTEXT, '#week-' + str(unit.get('week'))}
@@ -487,11 +536,12 @@ def plan_bindings(bundle, object_id, root=ROOT):
             'required_locators': sorted(required), 'covered_locators': sorted(covered)}
 
 
-def context_bindings(bundle, object_id, root=ROOT):
+def context_bindings(bundle, object_id, root=ROOT, *, _files=None):
     """Inspectable live bindings; a capture is not a review or approval."""
     objects = {item['id']: item for item in bundle['units'] + bundle['claims']}
     artifact = bundle['artifact']['path']
-    actual = regions(safe_file(root, artifact))
+    files = _files or _EvaluationFiles(root)
+    actual = files.read(artifact, regions)
     result = []
     reads = {item['id']: item for item in bundle['source_reads']}
     stable_read_keys = ('id', 'kind', 'url', 'version', 'extent', 'locator', 'finding', 'limitation', 'method', 'result', 'content_sha256')
@@ -504,8 +554,7 @@ def context_bindings(bundle, object_id, root=ROOT):
         if node.get('path'):
             error = None
             try:
-                path = safe_file(root, node['path'])
-                values = regions(path) if 'locators' in node else {'file': file_digest(path)}
+                values = files.read(node['path'], regions) if 'locators' in node else {'file': files.read(node['path'])}
             except (OSError, ValueError, UnicodeError) as exc:
                 values, error = {}, str(exc)
             for locator in sorted(node.get('locators', ['file'])):
@@ -534,13 +583,14 @@ def context_bindings(bundle, object_id, root=ROOT):
     return sorted(result, key=lambda x: x['id'])
 
 
-def review_freshness(bundle, review, root=ROOT):
+def review_freshness(bundle, review, root=ROOT, *, _files=None):
     """Separate detected changes from legacy binding/impact-confirmation work."""
-    binding = plan_bindings(bundle, review['object_id'], root)
+    _files = _files or _EvaluationFiles(root)
+    binding = plan_bindings(bundle, review['object_id'], root, _files=_files)
     reasons = []
     try:
         context_changed = review.get('context_fingerprint') != object_fingerprint(
-            bundle, review['criterion_id'], review['object_id'], root)
+            bundle, review['criterion_id'], review['object_id'], root, _files=_files)
     except (OSError, ValueError, UnicodeError) as exc:
         context_changed = True
         reasons.append({'code': 'context_unreadable', 'detail': str(exc)})
@@ -548,7 +598,7 @@ def review_freshness(bundle, review, root=ROOT):
         reasons.append({'code': 'context_fingerprint_mismatch',
                         'detail': 'Current context differs; a legacy scope change requires impact confirmation before classifying content impact.'})
     try:
-        current_bindings = context_bindings(bundle, review['object_id'], root)
+        current_bindings = context_bindings(bundle, review['object_id'], root, _files=_files)
     except (OSError, ValueError, UnicodeError) as exc:
         current_bindings = []
         reasons.append({'code': 'bindings_unreadable', 'detail': str(exc)})
@@ -568,7 +618,7 @@ def review_freshness(bundle, review, root=ROOT):
                                for key, value in subchecks.items() if isinstance(value, dict))
     for location, items in evidence_groups:
         try:
-            supported = _evidence(items, root)
+            supported = _evidence(items, root, _files=_files)
         except (OSError, ValueError, UnicodeError):
             supported = False
         supplied_local = any(isinstance(item, dict) and 'path' in item for item in items) if isinstance(items, list) else False
@@ -578,7 +628,7 @@ def review_freshness(bundle, review, root=ROOT):
                 if not isinstance(item, dict) or 'path' not in item:
                     continue
                 try:
-                    actual = file_digest(safe_file(root, item['path']))
+                    actual = _files.read(item['path'])
                 except (OSError, ValueError, UnicodeError):
                     actual = None
                 if item.get('sha256') != actual or actual is None:
@@ -614,12 +664,12 @@ def review_freshness(bundle, review, root=ROOT):
                                      'unconfirmed_scope' if binding['issues'] or unconfirmed else 'detected_change' if reasons else 'unchanged'}
 
 
-def _review(bundle, criterion, object_id, root):
+def _review(bundle, criterion, object_id, root, *, current=None):
     matches = [r for r in bundle['reviews'] if r.get('criterion_id') == criterion and r.get('object_id') == object_id]
     if not matches:
         return 'not_run'
     review = matches[-1]
-    freshness = review_freshness(bundle, review, root)
+    freshness = current(review) if current else review_freshness(bundle, review, root)
     if review['status'] == 'failed' and not freshness['context_changed']:
         return 'failed'
     if freshness['status'] != 'current':
@@ -781,6 +831,38 @@ def classification_reference(spec):
     raise ValueError('Unsupported classification reference')
 
 
+def binary_score_trace(rows, thresholds):
+    """Expose which records support a score. AUC gives ties half credit."""
+    def numeric(value):
+        return type(value) in (float, int) and math.isfinite(value)
+
+    if not isinstance(rows, list) or not rows or not isinstance(thresholds, list) or not thresholds:
+        raise ValueError('Supply scored rows and thresholds')
+    if not all(numeric(t) for t in thresholds) or len(set(thresholds)) != len(thresholds):
+        raise ValueError('Thresholds must be distinct finite numbers')
+    scores = {}
+    for row in rows:
+        if (not isinstance(row, dict) or not isinstance(row.get('id'), str) or not row['id'].strip()
+                or row['id'] in scores or type(row.get('label')) is not int or row['label'] not in (-1, 1)
+                or not numeric(row.get('score'))):
+            raise ValueError('Each row needs a unique string ID, a label of -1 or +1 and a finite score')
+        scores[row['id']] = (row['label'], row['score'])
+    positive = sorted(score for label, score in scores.values() if label == 1)
+    negative = sorted(score for label, score in scores.values() if label == -1)
+    pairs = len(positive) * len(negative)
+    # Two wins per strict ordering and one per tie, with no thresholding.
+    credit = sum(bisect_left(negative, x) + bisect_right(negative, x) for x in positive)
+    decisions = []
+    for t in thresholds:
+        chosen = sorted(key for key, (_, score) in scores.items() if score >= t)
+        tp = sum(scores[key][0] == 1 for key in chosen)
+        total = len(positive) + len(chosen)
+        decisions.append({'threshold': t, 'positive_ids': chosen, 'tp': tp, 'fp': len(chosen) - tp,
+                          'fn': len(positive) - tp, 'f1': 2 * tp / total if total else None})
+    return {'positive_scores': positive, 'negative_scores': negative, 'decisions': decisions,
+            'auc': credit / (2 * pairs) if pairs else None}
+
+
 def oracle(spec):
     """Finite two-dimensional math/reference cases; no eval or submitted-code execution."""
     kind = spec.get('kind')
@@ -792,6 +874,8 @@ def oracle(spec):
             raise ValueError('axis_mean requires rectangular nonempty 2D data and axis 0/1')
         vectors = list(zip(*matrix)) if axis == 0 else matrix
         return [sum(vector) / len(vector) for vector in vectors]
+    if kind == 'binary_score_trace':
+        return binary_score_trace(spec['rows'], spec['thresholds'])
     if kind == 'binary_metrics':
         counts = [spec[key] for key in ('tp', 'fp', 'fn', 'tn')]
         if any(type(x) is not int or x < 0 for x in counts):
@@ -814,8 +898,20 @@ def oracle(spec):
     if kind == 'split_fit':
         train, validation, test = (set(spec[key]) for key in ('train', 'validation', 'test'))
         fit = set(spec['fit_ids'])
-        return {'disjoint': not (train & validation or train & test or validation & test),
-                'fit_train_only': fit <= train, 'test_used_for_selection': bool(spec['test_used_for_selection'])}
+        result = {'disjoint': not (train & validation or train & test or validation & test),
+                  'fit_train_only': fit <= train, 'test_used_for_selection': bool(spec['test_used_for_selection'])}
+        if 'required_fit_ids' in spec:
+            required = spec['required_fit_ids']
+            cohorts = [spec[k] for k in ('train', 'validation', 'test', 'fit_ids', 'required_fit_ids')]
+            if (not required or not all(isinstance(group, list) for group in cohorts)
+                    or any(type(k) not in (str, int) or (isinstance(k, str) and not k.strip())
+                           for group in cohorts for k in group)
+                    or type(spec['test_used_for_selection']) is not bool
+                    or any(len(set(group)) != len(group) for group in cohorts[:3])
+                    or len(set(required)) != len(required) or not set(required) <= train):
+                raise ValueError('Expected distinct required training IDs for this stage or fold')
+            result['fit_matches_required'] = fit == set(required) and len(fit) == len(spec['fit_ids'])
+        return result
     raise ValueError('Unsupported reference check: ' + ascii(kind))
 
 
@@ -869,8 +965,21 @@ def qualification(record, root):
 
 def evaluate(bundle, root=ROOT):
     validate(bundle)
-    catalog = load(safe_file(root, CATALOG))
-    contract = load(safe_file(root, CONTRACT))
+    files = _EvaluationFiles(root)
+    freshness_by_id = {}
+
+    def current(review):
+        # Review IDs are unique within this validated bundle. K12 must report
+        # the same evidence used by the individual criterion, including failures.
+        if review['id'] not in freshness_by_id:
+            freshness_by_id[review['id']] = review_freshness(bundle, review, root, _files=files)
+        return freshness_by_id[review['id']]
+
+    def reviewed(criterion, object_id):
+        return _review(bundle, criterion, object_id, root, current=current)
+
+    catalog = files.read(CATALOG, load)
+    contract = files.read(CONTRACT, load)
     criteria = {x['id']: x for x in catalog['criteria']}
     findings, checks = [], []
     def result(cid, status, measurement, objects=None):
@@ -880,9 +989,9 @@ def evaluate(bundle, root=ROOT):
                              'objects': sorted(objects or []), 'measurement': measurement})
     def aggregate(values):
         return 'failed' if 'failed' in values else 'uncertain' if 'uncertain' in values else 'not_run' if not values or 'not_run' in values else 'passed'
-    plan = baseline(root)
+    plan, _, _ = read_plan(root, _files=files)
     artifact_path = safe_file(root, bundle['artifact']['path'])
-    actual_sha = file_digest(artifact_path)
+    actual_sha = files.read(bundle['artifact']['path'])
     artifact_ok = actual_sha == bundle['artifact']['sha256']
     target_ok = all(bundle['target'].get(key) == contract[key] for key in ('competition_year', 'division'))
     result('K01', 'passed' if plan['status'] == 'passed' and artifact_ok and target_ok else 'failed',
@@ -892,10 +1001,10 @@ def evaluate(bundle, root=ROOT):
     expected = set(bundle['target']['objective_ids'])
     missing = expected - units.keys()
     selected = [units[k] for k in sorted(expected & units.keys())]
-    blueprints = {x['id']: x for x in load(safe_file(root, UNIT_SPECIFICATIONS))['units']}
+    blueprints = {x['id']: x for x in files.read(UNIT_SPECIFICATIONS, load)['units']}
     topics = {t['id']: t for t in contract['topics']}
     coverage, staged = [], []
-    plan_regions = regions(safe_file(root, contract['baseline']['path']))
+    plan_regions = files.read(contract['baseline']['path'], regions)
     for unit in selected:
         ids = unit['syllabus_ids']
         if not ids or any(key not in topics for key in ids):
@@ -919,7 +1028,7 @@ def evaluate(bundle, root=ROOT):
             contradictory = (expected_practical and unit.get('claimed_depth') not in ('guided', 'independent'))
             missing_modes = ((expected_theory and mode.get('theory') != 'passed') or
                              (expected_practical and mode.get('practical') != 'passed'))
-            coverage.append('failed' if contradictory else 'not_run' if missing_modes else _review(bundle, 'K02', unit['id'], root))
+            coverage.append('failed' if contradictory else 'not_run' if missing_modes else reviewed('K02', unit['id']))
     covered = {key for unit in selected for key in unit['syllabus_ids']}
     full_missing = set(topics) - covered if bundle['target']['coverage_claim'] == 'full_syllabus' else set()
     result('K02', aggregate(coverage + (['not_run'] if missing or full_missing else [])),
@@ -1024,7 +1133,7 @@ def evaluate(bundle, root=ROOT):
            {'baseline_weeks': plan['weeks'], 'material_allocations': allocation_details, 'errors': plan['errors'],
             'actual_completion_time': 'unobserved', 'outside_work_is_separate': True,
             'homework_cap_period': 'each_selected_week', 'outside_work': homework_details})
-    actual_regions = regions(artifact_path)
+    actual_regions = files.read(bundle['artifact']['path'], regions)
     position = {locator: n for n, locator in enumerate(actual_regions)}
     prerequisite_states, chain_states, execution_states, assessment_states = [], [], [], []
     for unit in selected:
@@ -1048,14 +1157,14 @@ def evaluate(bundle, root=ROOT):
             else:
                 states.append('passed')
         if (prerequisites and all(status == 'passed' for status in states)) or expected_prerequisites == set():
-            states.append(_review(bundle, 'K04', unit['id'], root))
+            states.append(reviewed('K04', unit['id']))
         prerequisite_states.append(aggregate(states))
         roles = unit['chain']
         concepts = set(unit['concept_ids'])
         valid_roles = all(isinstance(roles.get(role), dict) and roles[role].get('locator') and
                           roles[role].get('expected_behavior') and roles[role].get('locator') in actual_regions and set(roles[role].get('concept_ids', [])) == concepts
                           for role in roles_for(unit))
-        chain_states.append(_review(bundle, 'K05', unit['id'], root) if valid_roles and concepts else 'failed')
+        chain_states.append(reviewed('K05', unit['id']) if valid_roles and concepts else 'failed')
         assess = roles.get('assessment', {})
         independent = unit.get('claimed_depth') == 'independent'
         if independent and assess.get('help') != 'none':
@@ -1063,7 +1172,7 @@ def evaluate(bundle, root=ROOT):
         elif independent and not assess.get('new_input'):
             assessment_states.append('failed')
         else:
-            assessment_states.append(_review(bundle, 'K09', unit['id'], root))
+            assessment_states.append(reviewed('K09', unit['id']))
         execution = unit['execution']
         if unit['id'] in reading_units and not execution:
             execution_states.append('passed')
@@ -1073,7 +1182,7 @@ def evaluate(bundle, root=ROOT):
               not all(execution.get(key) for key in ('command', 'environment')) or
               execution.get('clean_run') is not True or execution.get('new_input') is not True or
               not execution.get('assertions') or any(x.get('status') != 'passed' for x in execution['assertions']) or
-              not _evidence(execution.get('evidence', []), root) or
+              not _evidence(execution.get('evidence', []), root, _files=files) or
               not any('path' in x for x in execution.get('evidence', []))):
             execution_states.append('failed')
         else:
@@ -1082,7 +1191,7 @@ def evaluate(bundle, root=ROOT):
     result('K04', aggregate(prerequisite_states + extra), {'material_units': len(selected), 'learner_observation': 'outside_scope', 'missing_units': sorted(missing)}, [u['id'] for u, status in zip(selected, prerequisite_states) if status != 'passed'])
     result('K05', aggregate(chain_states + extra), {'linked_units': len(selected), 'semantic_review_required': True}, [u['id'] for u, status in zip(selected, chain_states) if status != 'passed'])
     referenced_claims = {key for unit in selected for key in unit['claim_ids']}
-    theory_states = [_review(bundle, 'K06', key, root) for key in sorted(referenced_claims)]
+    theory_states = [reviewed('K06', key) for key in sorted(referenced_claims)]
     if any(not unit['claim_ids'] for unit in selected):
         theory_states.append('not_run')
     result('K06', aggregate(theory_states + extra), {'claims': sorted(referenced_claims), 'reviewed_records_only': True}, [key for key, status in zip(sorted(referenced_claims), theory_states) if status != 'passed'])
@@ -1095,7 +1204,9 @@ def evaluate(bundle, root=ROOT):
         try:
             actual = oracle(claim['oracle'])
             status = 'passed' if _same(actual, claim['oracle'].get('expected')) else 'failed'
-            if claim['oracle']['kind'] == 'split_fit' and (not actual['disjoint'] or not actual['fit_train_only'] or actual['test_used_for_selection']):
+            if claim['oracle']['kind'] == 'split_fit' and (
+                    not actual['disjoint'] or not actual['fit_train_only'] or actual['test_used_for_selection']
+                    or not actual.get('fit_matches_required', True)):
                 status = 'failed'
             numerical_details.append({'claim_id': cid, 'status': status, 'actual': actual})
         except (ValueError, KeyError, TypeError, ZeroDivisionError, OverflowError) as exc:
@@ -1154,7 +1265,7 @@ def evaluate(bundle, root=ROOT):
         contexts = cycle.get('object_contexts', {})
         context_error = None
         try:
-            current_context = object_fingerprint(bundle, 'K10', oid, root)
+            current_context = object_fingerprint(bundle, 'K10', oid, root, _files=files)
         except (OSError, ValueError, UnicodeError) as exc:
             current_context, context_error = None, str(exc)
         valid &= current_context is not None and isinstance(contexts, dict) and contexts.get(oid) == current_context
@@ -1173,7 +1284,7 @@ def evaluate(bundle, root=ROOT):
     for review in bundle['reviews']:
         if review.get('object_id') in current_objects and review.get('criterion_id') in REVIEW_CRITERIA:
             latest[(review['criterion_id'], review['object_id'])] = review
-    freshness = [review_freshness(bundle, review, root) for review in latest.values()]
+    freshness = [current(review) for review in latest.values()]
     stale = [item['review_id'] for item in freshness if item['status'] == 'review_required']
     binding_tasks = [item for item in freshness if item['binding_status'] != 'bound']
     active_review_ids = {r['id'] for r in latest.values()}
@@ -1210,9 +1321,9 @@ def evaluate(bundle, root=ROOT):
             'action': 'correct_outcome_claim' if claim_status == 'failed' else None},
            sorted(expected) if claim_status == 'failed' else [])
     explanation_states, explanation_details = [], []
-    theory_rubric = load(safe_file(root, THEORY_SPECIFICATION))
+    theory_rubric = files.read(THEORY_SPECIFICATION, load)
     theory_ids = {x['id'] for x in theory_rubric['checks']}
-    actual_regions = regions(artifact_path)
+    actual_regions = files.read(bundle['artifact']['path'], regions)
     for unit in selected:
         blueprint = blueprints.get(unit['id'])
         required = blueprint['explanation_checks'] if blueprint else unit.get('explanation_checks') if bundle['synthetic'] else None
@@ -1248,11 +1359,11 @@ def evaluate(bundle, root=ROOT):
                     covered = subcheck.get('artifact_locators')
                     complete = (isinstance(covered, list) and all(isinstance(loc, str) for loc in covered)
                                 and set(covered) == set(locations))
-                    if not complete or not _evidence(subcheck.get('evidence', []), root):
+                    if not complete or not _evidence(subcheck.get('evidence', []), root, _files=files):
                         status, reason = 'uncertain', 'subcheck_support_or_region_coverage_missing'
             states.append(status)
             details.append({'id': identifier, 'status': status, 'reason': reason, 'artifact_locators': locations})
-        states.append(_review(bundle, 'K16', unit['id'], root))
+        states.append(reviewed('K16', unit['id']))
         status = aggregate(states)
         explanation_states.append(status)
         explanation_details.append({'unit_id': unit['id'], 'status': status, 'checks': details,
@@ -1265,16 +1376,17 @@ def evaluate(bundle, root=ROOT):
     discovery_ready = bundle['synthetic']
     if bundle.get('discovery') is not None:
         import discovery_loop
-        discovery_report = discovery_loop.inspect(discovery_loop.load(safe_file(root, bundle['discovery']['path'])), root)
+        discovery_report = discovery_loop.inspect(files.read(bundle['discovery']['path'], discovery_loop.load), root)
         scope = discovery_report['scope']
         discovery_path = scope.get('artifact_path', scope['lesson_path'])
         discovery_ready = (discovery_report['ready_for_review'] and discovery_report['synthetic'] == bundle['synthetic']
                            and discovery_path == bundle['artifact']['path']
                            and scope.get('artifact_sha256', actual_sha) == actual_sha)
     ready = all(check['status'] == 'passed' for check in checks) and discovery_ready
+    files.verify()
     return {'schema_version': 1, 'authority': 'advisory_only', 'synthetic': bundle['synthetic'],
             'revision': bundle['revision'], 'bundle_sha256': digest(bundle), 'artifact_sha256': actual_sha,
-            'specification_sha256': file_digest(safe_file(root, CATALOG)), 'specification_revision': catalog['revision'],
+            'specification_sha256': files.read(CATALOG), 'specification_revision': catalog['revision'],
             'evaluator_sha256': file_digest(Path(__file__)),
             'ready_for_review': ready, 'status': 'passed' if ready else 'failed' if any(c['status'] == 'failed' for c in checks) else 'uncertain',
             'checks': checks, 'findings': findings, 'discovery': discovery_report,

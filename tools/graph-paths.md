@@ -32,6 +32,8 @@ python3 -B tools/graph_paths.py GRAPH.json --spec PATHS.json --root LOCAL_ROOT
 
 Precedence is `invalid`, then `stale`, then `gap`, then `declared_path_complete`. Mixed findings remain visible. Each path has its own status; `bindings` reports the path ID, role, node ID, declared local path, expected digest, observed digest and `current`, `stale` or `unavailable` status. Missing provenance has a finding without a fabricated binding receipt. Every result has `authority: advisory_only`.
 
+For a recorded review use `inspect_reviews(graph, path_spec, review, root)`. It returns both reports from the same local reads. On notebooks that mirror identical tagged questions, each tagged solution belongs to the preceding question up to the next question or book boundary. The assessment, feedback and linked evidence must be for the same question. Reviewers must still inspect the wording and calculation. Unmirrored books and untagged prose have no automatic ownership proof.
+
 ## Specification version 1
 
 Use the complete [synthetic graph and embedded specification](../examples/graph-path.json) as a format reference. For real work, supply actual observations, locators and computed byte digests.

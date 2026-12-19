@@ -2,6 +2,8 @@
 
 Review the explanations, prerequisites, problems, answers and code in the lesson. Count no points for the number of equations or illustrations. Correct claims about learning gains that the review cannot support. Actual student responses, achievement and classroom time are outside this material review.
 
+For [published weekly layouts](lesson-check.md), use `python3 -B tools/lesson.py --week 4 --against ../previous` to find changed cells and teacher guides. Re-solve the affected decisions before opening the key. Check intermediate values and the smallest change that should alter an answer. Keep unaffected evidence only while its source, dependencies and review context remain current.
+
 ## Choose an edit from source evidence
 
 1. Before reading the lesson outline, identify the target ability, prerequisites, required depth and an independent task in official scope, competition problems and relevant technical sources. Record the source location and the limits of the inference.

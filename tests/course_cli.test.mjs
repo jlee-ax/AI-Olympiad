@@ -12,7 +12,7 @@ import { loadCourse } from "../tools/course.mjs";
 
 const exec = promisify(execFile);
 const repo = fileURLToPath(new URL("../", import.meta.url));
-const controller = join(repo, "tools/course.mjs");
+const controller = join(repo, "tools/course_generate.mjs");
 
 function cell(id, source, code = false) {
   const value = {id, source, metadata: {}, cell_type: code ? "code" : "markdown"};
@@ -35,6 +35,7 @@ function fixtureReply(request) {
           {id: "ordinary", kind: "normal", input: {ids: [11, 90], scores: [2, 5]}, expected: 90},
           {id: "reordered", kind: "invariant", base: "ordinary", input: {ids: [90, 11], scores: [5, 2]}, expected: 90},
           {id: "changed", kind: "sensitive", base: "ordinary", input: {ids: [11, 90], scores: [6, 5]}, expected: 11},
+          {id: "singleton", kind: "boundary", input: {ids: [0], scores: [0]}, expected: 0},
         ],
       };
     }
@@ -90,7 +91,7 @@ async function copyCourseInputs(target) {
   }
 }
 
-async function runFixture(profile, image, upgradeOnly = false) {
+async function runFixture(profile, image, upgradeOnly = false, developmentKernel) {
   const scratch = await mkdtemp(join(tmpdir(), "course-cli-"));
   const roles = [];
   const server = createServer(async (req, res) => {
@@ -122,6 +123,7 @@ async function runFixture(profile, image, upgradeOnly = false) {
       author_model: "fixture-writer", reviewer_model: "fixture-reader", examiner_model: "fixture-examiner",
       endpoint: "http://127.0.0.1:" + server.address().port + "/api/chat", python: process.env.COURSE_TEST_PYTHON || "python3"};
     if (image) runtime.kernel_image = image;
+    if (developmentKernel) runtime.development_kernel = developmentKernel;
     await writeFile(filename("runtime.json"), JSON.stringify(runtime));
     const {sources, course} = loadCourse(repo, "curriculum/course-harness.json", "curriculum/contract.json");
     const primary = Object.fromEntries(Object.entries(sources).map(([key, src]) => [key, {locator: src.locator,
@@ -156,6 +158,14 @@ async function runFixture(profile, image, upgradeOnly = false) {
       const continued = await call("resume", ["--week", "1", "--calls", "1"], 1);
       assert.deepEqual(roles.slice(afterRefresh), ["ground"]);
       assert.equal(continued.reasons["1"], "author");
+      for (const source of ["course_learning.mjs", "course_authoring.mjs", "course_generate.mjs"]) {
+        await appendFile(join(courseRoot, "tools", source), "\n// New generation revision.\n");
+        const stale = await call("status", ["--week", "1"], 1);
+        assert.equal(stale.reasons["1"], "independent assessment pending", source);
+        const start = roles.length;
+        await call("resume", ["--week", "1", "--calls", "2"], 1);
+        assert.deepEqual(roles.slice(start), ["examiner", "assessor"], source);
+      }
       return;
     }
     const result = await call("resume", [...selected, "--calls", "80"]);
@@ -194,6 +204,11 @@ async function runFixture(profile, image, upgradeOnly = false) {
   }
 }
 
+if (process.env.COURSE_TEST_TRUSTED === "1") {
+  test("ten-week development with trusted in-process kernels in fresh child processes", () =>
+    runFixture("development", undefined, false, "trusted-inprocess"));
+}
+
 test("all ten weeks through CLI, real SQLite, HTTP workers and fresh Jupyter kernels", () => runFixture("development"));
 test("a changed worker repeats both independent assessment calls before authoring", () =>
   runFixture("development", undefined, true));
@@ -201,3 +216,22 @@ if (process.env.COURSE_CI_KERNEL_IMAGE) {
   test("digest-pinned private Docker kernel, hidden probes and resume", () =>
     runFixture("private", process.env.COURSE_CI_KERNEL_IMAGE));
 }
+
+test("development never forwards private cases, and private runtime never uses local kernels", async () => {
+  const scratch = await mkdtemp(join(tmpdir(), "course-mismatch-"));
+  try {
+    const local = name => join(scratch, name);
+    const suite = JSON.stringify({1:{visibility:"private"}});
+    await writeFile(local("suite.json"), suite);
+    for (const profile of ["development", "private"]) {
+      const runtime = {profile, development_kernel:"trusted-inprocess", auto_assess:true};
+      await writeFile(local("runtime.json"), JSON.stringify(runtime));
+      await assert.rejects(exec(process.execPath, [controller, "run", "--state", local("state.sqlite"),
+        "--runtime", local("runtime.json"), "--suite", local("suite.json")], {cwd:repo}),
+        error => error.code === 2 && (profile === "development" ? /development-only probes/ : /trusted development/).test(error.stderr));
+      assert.equal(await readFile(local("suite.json"), "utf8"), suite);
+    }
+  } finally {
+    await rm(scratch, {recursive:true, force:true});
+  }
+});

@@ -33,7 +33,7 @@
       {
         "id": "quality:evaluator",
         "revision": "quality-v1",
-        "sha256": "7d4e20fafb094a0d26548200718c55525bc83a50efee0797ff8ab9892aab2df0"
+        "sha256": "29c687e83b74317c2d1605bb75da47aae4b95d2cbadeef1937853c682036caa4"
       }
     ],
     "skills": [
@@ -277,6 +277,26 @@
       ],
       "conclusion": "accepted",
       "reason": "Synthetic control for the extended evaluator. This has no authority over a real delivery."
+    },
+    {
+      "id": "review:synthetic-lesson-harness",
+      "context_fingerprint": "9f430c388fd3657de054d09ff68ab9093984ea3a609bfe7f4445ed1e36055745",
+      "author_id": "synthetic-author",
+      "reviewer": {
+        "id": "synthetic-reviewer",
+        "model_family": "synthetic-family-b"
+      },
+      "checks": [
+        {
+          "id": "synthetic-reference-integrity",
+          "status": "passed",
+          "evidence_record_ids": [
+            "evidence:synthetic-fixture"
+          ]
+        }
+      ],
+      "conclusion": "accepted",
+      "reason": "Fictional positive control for the current evaluator. No real review, approval or release."
     }
   ],
   "history": []
