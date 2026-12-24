@@ -4,6 +4,13 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# GStack's trusted dependency selection can include these exact controller
+# tests along with normal tests/. Never accept arbitrary .github scripts.
+GRACE_TESTS = frozenset({
+    ".github/scripts/grace-approval-gate.test.cjs",
+    ".github/scripts/grace-candidate-gate.test.cjs",
+    ".github/scripts/grace-live-runner.test.cjs",
+})
 
 
 def main(paths):
@@ -12,13 +19,14 @@ def main(paths):
     python, node = [], []
     for name in paths:
         target = ROOT / name
-        if (not name.startswith("tests/") or target.relative_to(ROOT).as_posix() != name
-                or target.is_symlink() or not target.is_file() or target.resolve() != target
-                or target.parent != ROOT / "tests"):
+        ordinary = name.startswith("tests/") and target.parent == ROOT / "tests"
+        controller = name in GRACE_TESTS
+        if (not (ordinary or controller) or target.relative_to(ROOT).as_posix() != name
+                or target.is_symlink() or not target.is_file() or target.resolve() != target):
             raise ValueError("Invalid test path")
-        if target.name.startswith("test_") and target.suffix == ".py":
+        if ordinary and target.name.startswith("test_") and target.suffix == ".py":
             python.append(name)
-        elif target.name.endswith(".test.mjs"):
+        elif controller or (ordinary and target.name.endswith(".test.mjs")):
             node.append(name)
         else:
             raise ValueError("Unsupported test runner")
