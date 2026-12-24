@@ -22,7 +22,7 @@ const NOTEBOOK_CI_ID = 466489671;
 const NOTEBOOK_CI_BLOB = 'e03d5c65f5f9a7dad87fdd4e2ab37ddb57eb8209';
 const NOTEBOOK_LOCK_BLOB = '35a60f020d0f79ce33d1a57631b8a9a9766f3cde';
 const NOTEBOOK_VERIFIER_BLOB = 'e02b76440585444fd2c32ce83fec5a0a483a951b';
-const GSTACK_DISPATCH_BLOB = '0f799ee44ee04a9a36f56ac3a259251c0a1a5d4a';
+const GSTACK_DISPATCH_BLOB = '03e25ce700d71ba04c0017163a60cde9e16c9a72';
 const EXTRA_CI = [{ id: NOTEBOOK_CI_ID, path: '.github/workflows/notebook-validation.yml', blob: NOTEBOOK_CI_BLOB,
   jobs: ['notebook-validation'], steps: {'notebook-validation': ['Install locked notebook validator dependencies','Run native notebook execution controls','Validate affected published notebooks in isolated kernels']} }];
 const PROTECTED_INPUTS = {"curriculum/contract.json":"d34d181090d16bc5d2dead93c3535eaea1fb0321","curriculum/course-harness.json":"83534aa6e30a715e1a9403f41447f5d6d2b0cb03","tools/course_ci.py":"a0401eb9e4414637edfaa57bcccd86d3851b1b82","tools/check_week01_render.py":"3b57420c95ce852cdfdf07e5afd01c6c164da6f3","lessons/week02/teacher_validate_week02.py":"453004cf6c8b4542ca48f34ef96ca320f01d1b38"};
