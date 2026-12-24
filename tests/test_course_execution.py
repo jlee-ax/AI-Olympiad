@@ -5,6 +5,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -73,10 +74,50 @@ class NativeNotebooks(unittest.TestCase):
         self.teacher = note([cell("ref", "def answer(v):\n    return v['x'] * 2", True)])
 
     def test_fresh_jupyter_executes_unseen_inputs(self):
+        self.student["cells"][0]["metadata"]["tags"] = ["response", "student-code"]
         req = {"notebooks": {"main": self.student}, "teacher": self.teacher,
                "probes": {"ordinary": {"entrypoint": "answer", "inputs": [{"x": 4}, {"x": -3}, {"x": 0}]}}}
         self.assertEqual(self.run_request(req), {"ok": True, "output": {"ordinary": [8, -6, 0]}})
         self.assertEqual(self.student["cells"][0]["outputs"], [])
+
+    def test_code_cell_execution_override_tags_are_rejected_before_launch(self):
+        for tag in ("skip-execution", "raises-exception"):
+            for trusted_inprocess in (False, True):
+                with self.subTest(tag=tag, trusted_inprocess=trusted_inprocess):
+                    bad_cell = cell("student", "raise AssertionError('must not be hidden')", True)
+                    bad_cell["metadata"]["tags"] = [tag]
+                    bad = note([bad_cell])
+                    request = {"notebooks": {"main": bad}, "teacher": self.teacher, "probes": {}}
+                    # Test the preflight policy without starting a native kernel.
+                    # Previously either execution backend was entered here.
+                    with patch("course_kernel.NotebookClient", side_effect=AssertionError("native launched")) as native, \
+                            patch("course_kernel.subprocess.run", side_effect=AssertionError("worker launched")) as worker:
+                        with self.assertRaisesRegex(ValueError, "execution override tag"):
+                            self.run_request(request, trusted_inprocess=trusted_inprocess)
+                        native.assert_not_called()
+                        worker.assert_not_called()
+
+    def test_tagged_code_cannot_pass_the_native_notebook_gate(self):
+        for tag in ("skip-execution", "raises-exception"):
+            with self.subTest(tag=tag):
+                bad_cell = cell("student", "raise AssertionError('must not be hidden')", True)
+                bad_cell["metadata"]["tags"] = [tag]
+                req = {"notebooks": {"main": note([bad_cell])}, "teacher": self.teacher, "probes": {}}
+                # Real controller/kernel path: no execution backend is replaced.
+                with self.assertRaisesRegex(ValueError, "execution override tag"):
+                    self.run_request(req)
+
+    def test_ordinary_code_tags_preserve_strict_native_execution(self):
+        student = copy.deepcopy(self.student)
+        student["cells"][0]["metadata"]["tags"] = ["response", "student-code"]
+        with patch("course_kernel.NotebookClient") as native:
+            self.assertEqual(self.run_request({"notebooks": {"main": student},
+                                              "teacher": self.teacher, "probes": {}}),
+                             {"ok": True, "output": {}})
+            self.assertFalse(native.call_args.kwargs["allow_errors"])
+            self.assertTrue(native.call_args.kwargs["force_raise_errors"])
+            self.assertEqual(native.call_args.kwargs["skip_cells_with_tag"], "skip-execution")
+            native.return_value.execute.assert_called_once()
 
     def test_student_cannot_depend_on_teacher_kernel_state(self):
         bad = note([cell("student", "assert answer({'x': 1}) == 2", True)])
