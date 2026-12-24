@@ -1,16 +1,16 @@
 # Grace maintainer bootstrap
 
-This initial setup is deliberately dormant. The public control issue is
-[#16](https://github.com/jlee-ax/AI-Olympiad/issues/16).
-Neither a control comment nor a pull request can execute the privileged
-controller until the observed GitHub workflow IDs and exact approved active
-main ruleset ID/timestamp have been pinned and separately reviewed, both
-issue-comment workflow guards and script guards are explicitly enabled, and
-the main-only protected environment and GitHub App installation scope have
-been independently verified. This bootstrap does not change repository settings,
-grant access, use App credentials, or modify learning materials. The validator
-test entry point uses synthetic IDs only in temporary isolated, unprivileged
-fixture copies while the production controller is disabled.
+Control issue [#16](https://github.com/jlee-ax/AI-Olympiad/issues/16) is reserved
+for exact owner commands. The observed workflow IDs are course 424856905,
+notebook-validation 466489671, and test-validator 466489672. Main protection
+ruleset 30403183 was created and verified separately with all three required
+checks and no bypass. Its exact updated timestamp is pinned in the controller.
+The protected environment is restricted to main and holds the App key only
+at environment scope. The normal pull-request workflows are unprivileged
+and never receive that key. Activation is proposed by this setup PR; it
+cannot execute until the owner separately approves and merges the exact
+reviewed SHA. The native validator runs tests against the actual configured
+identity values, not synthetic bootstrap IDs.
 
 Ordinary maintenance candidates are restricted to top-level harness source and
 native test files under tools/ and tests/. The gate excludes CI, policy,
@@ -20,8 +20,13 @@ historical executable identities, checks a GitHub-signed App-authored commit
 and receipt, and requires an exact owner merge command following separate
 approval. A single SHA-bound squash operation is followed by token revocation
 and bounded independent readback; no automatic merge or retry is permitted.
+When the REST pull-request response omits merger identity or merge commit SHA,
+a unique GitHub-generated merged issue event must independently prove the
+exact actor, SHA, links and timestamp. Conflicting present metadata, ambiguous
+or incomplete history, or any mismatch in the commit tree, sole parent,
+signature, current main or approved ruleset remains a failure.
 
-Required check proposal: course, notebook-validation and test-validator,
+Verified required checks: course, notebook-validation and test-validator,
 all GitHub Actions integration 15368; strict up-to-date, pull request
 required, zero required reviews, no bypass, no forced updates or deletion.
 The globally required course job retains its existing material-only path,

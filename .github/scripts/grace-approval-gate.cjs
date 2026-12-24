@@ -7,8 +7,8 @@ const REPO = 'jlee-ax/AI-Olympiad';
 const REPO_ID = 1452998752;
 const OWNER_ID = 298689536;
 const ROOT = '/repos/' + REPO;
-// Dormant bootstrap. Activate only after actual workflow IDs, blobs and rules are pinned.
-const CONTROLLER_ENABLED = false;
+// Activation pins the observed workflow identities and unchanged approved inputs.
+const CONTROLLER_ENABLED = true;
 const TEST_FIXTURE_ONLY = false;
 const CI_ID = 424856905;
 const CI_PATH = '.github/workflows/course-harness.yml';
@@ -18,7 +18,7 @@ const TTL_MS = 15 * 60 * 1000;
 const SHA = /^[a-f0-9]{40}$/;
 const JOBS = ["course"];
 const STEPS = {"course":["Check lesson-only changes or select the full regression suite","Run actions/setup-node@v4","Install the pinned upstream NVIDIA package and notebook dependencies","Check native prerequisites and compile all ten weeks","Run the complete Python regression suite","Build the isolated notebook test kernel","Exercise the complete CLI and the isolated private profile"]};
-const NOTEBOOK_CI_ID = null;
+const NOTEBOOK_CI_ID = 466489671;
 const NOTEBOOK_CI_BLOB = 'e03d5c65f5f9a7dad87fdd4e2ab37ddb57eb8209';
 const NOTEBOOK_LOCK_BLOB = '35a60f020d0f79ce33d1a57631b8a9a9766f3cde';
 const NOTEBOOK_VERIFIER_BLOB = 'e02b76440585444fd2c32ce83fec5a0a483a951b';
@@ -28,7 +28,7 @@ const EXTRA_CI = [{ id: NOTEBOOK_CI_ID, path: '.github/workflows/notebook-valida
 const PROTECTED_INPUTS = {"curriculum/contract.json":"d34d181090d16bc5d2dead93c3535eaea1fb0321","curriculum/course-harness.json":"83534aa6e30a715e1a9403f41447f5d6d2b0cb03","tools/course_ci.py":"a0401eb9e4414637edfaa57bcccd86d3851b1b82","tools/check_week01_render.py":"3b57420c95ce852cdfdf07e5afd01c6c164da6f3","lessons/week02/teacher_validate_week02.py":"453004cf6c8b4542ca48f34ef96ca320f01d1b38"};
 Object.assign(PROTECTED_INPUTS, {'ci/notebook-validation-requirements.txt':NOTEBOOK_LOCK_BLOB,'tools/ci_validate_published_notebooks.py':NOTEBOOK_VERIFIER_BLOB,'tools/gstack_test_dispatch.py':GSTACK_DISPATCH_BLOB});
 const NOT_MERGED = 'VALIDATED_BUT_NOT_MERGED';
-const VALIDATOR_ID = null;
+const VALIDATOR_ID = 466489672;
 const VALIDATOR_PATH = '.github/workflows/grace-approval-validator-tests.yml';
 const VALIDATOR_BLOB = '3073ee2c8e9d32e6ef40efbf3fd90bfee221424b';
 const VALIDATOR_JOBS = ['test-validator'];

@@ -8,8 +8,8 @@ const { validate, requireEvidence, constants: C } = require('./grace-approval-ga
 const BOT = { id: 373008157, login: 'grace-maintainer[bot]' };
 const REPO = 'jlee-ax/AI-Olympiad';
 const ACTIONS_ID = 15368;
-const RULESET_ID = null;
-const RULESET_UPDATED = null;
+const RULESET_ID = 30403183;
+const RULESET_UPDATED = Date.parse('2026-12-24T15:49:12.209+09:00');
 const REQUIRED = [...C.JOBS,...C.EXTRA_CI.flatMap(g=>g.jobs),...C.VALIDATOR_JOBS];
 const PULL_PARAMETERS = {
   required_approving_review_count: 0, dismiss_stale_reviews_on_push: false,

@@ -4,7 +4,7 @@ const { TextDecoder } = require('node:util');
 const REPO = 'jlee-ax/AI-Olympiad';
 const ROOT = '/repos/' + REPO;
 const OWNER = 298689536, REPO_ID = 1452998752, ISSUE_ID = 7238722312, ISSUE = 16;
-const CONTROLLER_ENABLED = false;
+const CONTROLLER_ENABLED = true;
 const LEGACY_EXECUTABLES = Object.freeze({"reviews/week01-rectangle-20261111/author/build_candidate.py":{"sha":"74641f543c522e71aa15b515d1d79ce660a9b598","size":14023},"reviews/week01-rectangle-20261111/author/validate_candidate.py":{"sha":"cfd32999ae50b6e447672857aa8780ec94fb60a7","size":14740},"reviews/week01-rectangle-20261111/author/validate_portability.py":{"sha":"53caaa38563f6a334db9ba90a10c5ed20a6ec207","size":4603}});
 const TTL = 15 * 60 * 1000, MAX_BLOB = 256 * 1024, MAX_TOTAL = 512 * 1024;
 const sha = s => typeof s === 'string' && s.length === 40 && /^[a-f0-9]{40}$/.test(s);

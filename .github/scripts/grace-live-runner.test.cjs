@@ -23,8 +23,12 @@ function scenario(mode, overrides={}) {
   const branch=mode==='create'?'grace/candidate-'+'d'.repeat(32):f.pr.head.ref;
   const calls=[],reads=[],reports=[],sleeps=[];
   let keyReads=0,mints=0,prBody,creationComment,refSha=base,submitted=false;
+  const mergedAt=new Date(now()-1000).toISOString();
   const readbackPR=()=>({...structuredClone(f.pr),number:f.pr.number,state:'closed',draft:false,
-    merged:true,merge_commit_sha:MERGED,merged_by:BOT});
+    merged:true,merge_commit_sha:MERGED,merged_by:BOT,merged_at:mergedAt});
+  const mergedEvent=()=>({id:40540797443,event:'merged',actor:BOT,commit_id:MERGED,
+    url:'https://api.github.com'+C.ROOT+'/issues/events/40540797443',
+    commit_url:'https://api.github.com'+C.ROOT+'/commits/'+MERGED,created_at:mergedAt});
   const readbackCommit=()=>({sha:MERGED,tree:{sha:tree},parents:[{sha:base}]});
   const readbackDisplay=()=>({sha:MERGED,parents:[{sha:base}],author:BOT,committer:WEB_SIGNER,
     commit:{tree:{sha:tree},verification:{verified:true,reason:'valid'}}});
@@ -33,10 +37,11 @@ function scenario(mode, overrides={}) {
       assert.equal(calls.at(-1)?.method,'DELETE','App token must be revoked before reconciliation');
       reads.push(path);
       if(overrides.readback){
-        const result=overrides.readback({path,reads,f,base,tree,head,readbackPR,readbackCommit,readbackDisplay});
+        const result=overrides.readback({path,reads,f,base,tree,head,readbackPR,readbackCommit,readbackDisplay,mergedEvent});
         if(result!==undefined)return result;
       }
       if(path===C.ROOT+'/pulls/'+f.pr.number)return readbackPR();
+      if(path===C.ROOT+'/issues/'+f.pr.number+'/events?per_page=100&page=1')return [];
       if(path===C.ROOT+'/git/commits/'+MERGED)return readbackCommit();
       if(path===C.ROOT+'/commits/'+MERGED)return readbackDisplay();
       if(path===C.ROOT+'/branches/main')return {commit:{sha:MERGED},protected:true};
@@ -217,6 +222,73 @@ test('transient read errors and missing merge actor recover through bounded GET 
   assert.equal((await s.invoke()).result,'BOT_PR_MERGED');assert.equal(mutations(s).length,1);assert.equal(revoked(s),1);
   assert.deepEqual(s.sleeps,[1000,2000]);
 });
+// Actual #14 public REST 2026-03-10 returned merged=true, correct bot actor and
+// merge_commit_sha=null, despite the GitHub-generated merged event proving the SHA.
+const eventPath=C.ROOT+'/issues/7/events?per_page=100&page=1';
+for(const missing of ['sha','actor','both']){
+  test('merged event independently confirms missing PR '+missing+' metadata without replay',async()=>{
+    const s=scenario('merge',{readback:({path,readbackPR,mergedEvent})=>{
+      if(path.endsWith('/pulls/7'))return {...readbackPR(),
+        ...(missing==='sha'||missing==='both'?{merge_commit_sha:null}:{}),
+        ...(missing==='actor'||missing==='both'?{merged_by:null}:{})};
+      if(path===eventPath)return [mergedEvent()];
+    }});
+    const r=await s.invoke();assert.equal(r.result,'BOT_PR_MERGED');assert.equal(r.commit,MERGED);
+    assert.equal(mutations(s).length,1);assert.equal(revoked(s),1);assert.equal(s.sleeps.length,0);
+    assert.ok(s.reports.some(x=>x[0]==='LIVE_MERGE_METADATA_EVENT'&&x[1]===40540797443));
+  });
+}
+test('lost merge response can reconcile missing SHA through exact merged event',async()=>{
+  const s=scenario('merge',{request:({method})=>method==='PUT'?{status:502,data:null}:undefined,
+    readback:({path,readbackPR,mergedEvent})=>path.endsWith('/pulls/7')?{...readbackPR(),merge_commit_sha:null}:
+      path===eventPath?[mergedEvent()]:undefined});
+  assert.equal((await s.invoke()).response,'reconciled');assert.equal(mutations(s).length,1);assert.equal(revoked(s),1);
+});
+for(const [name,change,code] of [
+  ['missing events',()=>[], 'LIVE_MERGE_ACCEPTED_UNCONFIRMED'],
+  ['invalid page',()=>({events:[]}), 'LIVE_MERGE_EVENTS_INCOMPLETE'],
+  ['page limit',e=>Array.from({length:100},()=>e),'LIVE_MERGE_EVENTS_INCOMPLETE'],
+  ['ambiguous merged events',e=>[e,{...e,id:e.id+1}],'LIVE_MERGE_EVENT_AMBIGUOUS'],
+  ['wrong event actor',e=>[{...e,actor:{id:42,login:'wrong',type:'User'}}],'LIVE_MERGE_EVENT_ACTOR_CONFLICT'],
+  ['wrong event App',e=>[{...e,performed_via_github_app:{id:42}}],'LIVE_MERGE_EVENT_ACTOR_CONFLICT'],
+  ['wrong event SHA',e=>[{...e,commit_id:SHA,commit_url:'https://api.github.com'+C.ROOT+'/commits/'+SHA}],'LIVE_MERGE_SHA_CONFLICT'],
+  ['invalid event SHA',e=>[{...e,commit_id:null}],'LIVE_MERGE_EVENT_LINK_INVALID'],
+  ['wrong event URL',e=>[{...e,url:'https://example.invalid/events/'+e.id}],'LIVE_MERGE_EVENT_LINK_INVALID'],
+  ['wrong event commit URL',e=>[{...e,commit_url:'https://api.github.com/repos/other/repo/commits/'+MERGED}],'LIVE_MERGE_EVENT_LINK_INVALID'],
+  ['old event',e=>[{...e,created_at:'2026-12-23T23:59:59Z'}],'LIVE_MERGE_EVENT_TIME_CONFLICT'],
+  ['future event',e=>[{...e,created_at:'2026-12-24T00:10:01Z'}],'LIVE_MERGE_EVENT_TIME_CONFLICT'],
+  ['inconsistent merged_at',e=>[{...e,created_at:'2026-12-24T00:09:58Z'}],'LIVE_MERGE_EVENT_TIME_CONFLICT'],
+]){
+  test('merged event fallback fails closed: '+name,async()=>{
+    const s=scenario('merge',{readback:({path,readbackPR,mergedEvent})=>path.endsWith('/pulls/7')?
+      {...readbackPR(),merge_commit_sha:null}:path===eventPath?change(mergedEvent()):undefined});
+    await assert.rejects(s.invoke(),{message:code});assert.equal(mutations(s).length,1);assert.equal(revoked(s),1);
+    assert.ok(!s.reports.some(x=>x[0]==='LIVE_MERGE_COMMITTED_SHA'));
+  });
+}
+for(const [name,prChange,code] of [
+  ['explicit actor conflict with absent SHA',()=>({merged_by:{id:42,login:'wrong'},merge_commit_sha:null}),'LIVE_MERGE_ACTOR_CONFLICT'],
+  ['explicit SHA conflict with absent actor',()=>({merged_by:null,merge_commit_sha:SHA}),'LIVE_MERGE_SHA_CONFLICT'],
+  ['malformed SHA cannot fall back',()=>({merge_commit_sha:'invalid'}),'LIVE_MERGE_SHA_CONFLICT'],
+  ['malformed actor cannot fall back',()=>({merged_by:{}}),'LIVE_MERGE_ACTOR_CONFLICT'],
+]){
+  test('merged event does not override '+name,async()=>{
+    const s=scenario('merge',{readback:({path,readbackPR,mergedEvent})=>path.endsWith('/pulls/7')?
+      {...readbackPR(),...prChange()}:path===eventPath?[mergedEvent()]:undefined});
+    await assert.rejects(s.invoke(),{message:code});assert.ok(!s.reads.includes(eventPath));
+    assert.equal(mutations(s).length,1);assert.equal(revoked(s),1);
+  });
+}
+test('event-derived SHA stays pinned across transient reads',async()=>{
+  let calls=0;
+  const s=scenario('merge',{request:({method})=>method==='PUT'?{status:502,data:null}:undefined,
+    readback:({path,readbackPR,mergedEvent})=>{
+      if(path.endsWith('/pulls/7'))return {...readbackPR(),merge_commit_sha:null};
+      if(path===eventPath){const e=mergedEvent();return [++calls===1?e:{...e,commit_id:SHA,commit_url:'https://api.github.com'+C.ROOT+'/commits/'+SHA}];}
+      if(path.endsWith('/git/commits/'+MERGED))throw new Error('simulated transport failure');
+    }});
+  await assert.rejects(s.invoke(),{message:'LIVE_MERGE_SHA_CONFLICT'});assert.equal(mutations(s).length,1);assert.equal(revoked(s),1);
+});
 for(const [accepted,code] of [[true,'LIVE_MERGE_ACCEPTED_UNCONFIRMED'],[false,'LIVE_MERGE_OUTCOME_UNCONFIRMED']]){
   test('bounded stale PR readback: '+code+'; no false success or replay',async()=>{
     const s=scenario('merge',{request:({method})=>{if(method==='PUT'&&!accepted)throw new Error('simulated timeout');},
@@ -380,7 +452,7 @@ test('transport rejects other repository, direct main ref update, and wrong bran
 });
 test('workflow exact immutable loader, no candidate checkout, no key until validated execute step',()=>{
   const content=fs.readFileSync('.github/workflows/grace-maintainer-live.yml','utf8');
-  const expected="name: Grace maintainer live controller\non:\n  issue_comment:\n    types: [created]\n\npermissions:\n  contents: read\n  pull-requests: read\n  issues: read\n  actions: read\n  checks: read\n  statuses: read\n\njobs:\n  preflight:\n    if: >-\n      false &&\n      github.repository_id == '1452998752' &&\n      github.event.repository.owner.id == 298689536 &&\n      github.event.sender.id == 298689536 &&\n      github.run_attempt == '1' &&\n      (\n        (github.event.issue.number == 16 && github.event.issue.id == 7238722312 &&\n         !github.event.issue.pull_request && startsWith(github.event.comment.body, '/grace-maintainer create ')) ||\n        (github.event.issue.pull_request && startsWith(github.event.comment.body, '/grace-maintainer merge '))\n      )\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Load immutable trusted controller (no candidate checkout)\n        env:\n          GH_TOKEN: ${{ github.token }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          [[ \"$GITHUB_SHA\" =~ ^[a-f0-9]{40}$ ]]\n          [[ \"$GITHUB_REF\" == refs/heads/main ]]\n          [[ \"$GITHUB_REPOSITORY\" == jlee-ax/AI-Olympiad ]]\n          dir=\"$RUNNER_TEMP/grace-live-trusted\"\n          mkdir -m 700 -- \"$dir\"\n          for file in grace-approval-gate.cjs grace-merge-gate.cjs grace-candidate-gate.cjs grace-live-runner.cjs; do\n            curl --fail --silent --show-error --max-time 30 \\\n              --header \"Authorization: Bearer $GH_TOKEN\" \\\n              --header \"Accept: application/vnd.github.raw+json\" \\\n              --header \"X-GitHub-Api-Version: 2026-03-10\" \\\n              --output \"$dir/$file\" \\\n              \"https://api.github.com/repos/jlee-ax/AI-Olympiad/contents/.github/scripts/$file?ref=$GITHUB_SHA\"\n          done\n      - name: Validate owner command and exact evidence (no key)\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node \"$RUNNER_TEMP/grace-live-trusted/grace-live-runner.cjs\" preflight\n\n  execute:\n    needs: preflight\n    # Serialize writes; if GitHub replaces a pending run, no retry is allowed.\n    concurrency:\n      group: grace-maintainer-olympiad\n      cancel-in-progress: false\n    if: needs.preflight.result == 'success'\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    environment: grace-maintainer\n    steps:\n      - name: Independently load trusted controller at event main SHA\n        env:\n          GH_TOKEN: ${{ github.token }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          [[ \"$GITHUB_SHA\" =~ ^[a-f0-9]{40}$ ]]\n          [[ \"$GITHUB_REF\" == refs/heads/main ]]\n          [[ \"$GITHUB_REPOSITORY\" == jlee-ax/AI-Olympiad ]]\n          dir=\"$RUNNER_TEMP/grace-live-trusted\"\n          mkdir -m 700 -- \"$dir\"\n          for file in grace-approval-gate.cjs grace-merge-gate.cjs grace-candidate-gate.cjs grace-live-runner.cjs; do\n            curl --fail --silent --show-error --max-time 30 \\\n              --header \"Authorization: Bearer $GH_TOKEN\" \\\n              --header \"Accept: application/vnd.github.raw+json\" \\\n              --header \"X-GitHub-Api-Version: 2026-03-10\" \\\n              --output \"$dir/$file\" \\\n              \"https://api.github.com/repos/jlee-ax/AI-Olympiad/contents/.github/scripts/$file?ref=$GITHUB_SHA\"\n          done\n      - name: Repeat preflight without key\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node \"$RUNNER_TEMP/grace-live-trusted/grace-live-runner.cjs\" preflight\n      - name: Execute one exact operation and revoke App token\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GRACE_APP_KEY: ${{ secrets.GRACE_MAINTAINER_PRIVATE_KEY }}\n        run: node \"$RUNNER_TEMP/grace-live-trusted/grace-live-runner.cjs\" execute\n";
+  const expected="name: Grace maintainer live controller\non:\n  issue_comment:\n    types: [created]\n\npermissions:\n  contents: read\n  pull-requests: read\n  issues: read\n  actions: read\n  checks: read\n  statuses: read\n\njobs:\n  preflight:\n    if: >-\n      github.repository_id == '1452998752' &&\n      github.event.repository.owner.id == 298689536 &&\n      github.event.sender.id == 298689536 &&\n      github.run_attempt == '1' &&\n      (\n        (github.event.issue.number == 16 && github.event.issue.id == 7238722312 &&\n         !github.event.issue.pull_request && startsWith(github.event.comment.body, '/grace-maintainer create ')) ||\n        (github.event.issue.pull_request && startsWith(github.event.comment.body, '/grace-maintainer merge '))\n      )\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Load immutable trusted controller (no candidate checkout)\n        env:\n          GH_TOKEN: ${{ github.token }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          [[ \"$GITHUB_SHA\" =~ ^[a-f0-9]{40}$ ]]\n          [[ \"$GITHUB_REF\" == refs/heads/main ]]\n          [[ \"$GITHUB_REPOSITORY\" == jlee-ax/AI-Olympiad ]]\n          dir=\"$RUNNER_TEMP/grace-live-trusted\"\n          mkdir -m 700 -- \"$dir\"\n          for file in grace-approval-gate.cjs grace-merge-gate.cjs grace-candidate-gate.cjs grace-live-runner.cjs; do\n            curl --fail --silent --show-error --max-time 30 \\\n              --header \"Authorization: Bearer $GH_TOKEN\" \\\n              --header \"Accept: application/vnd.github.raw+json\" \\\n              --header \"X-GitHub-Api-Version: 2026-03-10\" \\\n              --output \"$dir/$file\" \\\n              \"https://api.github.com/repos/jlee-ax/AI-Olympiad/contents/.github/scripts/$file?ref=$GITHUB_SHA\"\n          done\n      - name: Validate owner command and exact evidence (no key)\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node \"$RUNNER_TEMP/grace-live-trusted/grace-live-runner.cjs\" preflight\n\n  execute:\n    needs: preflight\n    # Serialize writes; if GitHub replaces a pending run, no retry is allowed.\n    concurrency:\n      group: grace-maintainer-olympiad\n      cancel-in-progress: false\n    if: needs.preflight.result == 'success'\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    environment: grace-maintainer\n    steps:\n      - name: Independently load trusted controller at event main SHA\n        env:\n          GH_TOKEN: ${{ github.token }}\n        shell: bash\n        run: |\n          set -euo pipefail\n          [[ \"$GITHUB_SHA\" =~ ^[a-f0-9]{40}$ ]]\n          [[ \"$GITHUB_REF\" == refs/heads/main ]]\n          [[ \"$GITHUB_REPOSITORY\" == jlee-ax/AI-Olympiad ]]\n          dir=\"$RUNNER_TEMP/grace-live-trusted\"\n          mkdir -m 700 -- \"$dir\"\n          for file in grace-approval-gate.cjs grace-merge-gate.cjs grace-candidate-gate.cjs grace-live-runner.cjs; do\n            curl --fail --silent --show-error --max-time 30 \\\n              --header \"Authorization: Bearer $GH_TOKEN\" \\\n              --header \"Accept: application/vnd.github.raw+json\" \\\n              --header \"X-GitHub-Api-Version: 2026-03-10\" \\\n              --output \"$dir/$file\" \\\n              \"https://api.github.com/repos/jlee-ax/AI-Olympiad/contents/.github/scripts/$file?ref=$GITHUB_SHA\"\n          done\n      - name: Repeat preflight without key\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node \"$RUNNER_TEMP/grace-live-trusted/grace-live-runner.cjs\" preflight\n      - name: Execute one exact operation and revoke App token\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GRACE_APP_KEY: ${{ secrets.GRACE_MAINTAINER_PRIVATE_KEY }}\n        run: node \"$RUNNER_TEMP/grace-live-trusted/grace-live-runner.cjs\" execute\n";
   assert.equal(content,expected,'review required for workflow change');
   assert.equal((content.match(/secrets\.GRACE_MAINTAINER_PRIVATE_KEY/g)||[]).length,1);
   const blocks=[...content.matchAll(/        run: \|\n((?: {10}.*\n)+)/g)].map(m=>m[1].split('\n').map(l=>l.slice(10)).join('\n'));

@@ -13,7 +13,6 @@ jobs:
   validate:
     # Fast reject before allocating a runner. Full parsing happens in the trusted script.
     if: >-
-      false &&
       github.repository_id == '1452998752' &&
       github.event.repository.owner.id == 298689536 &&
       github.event.sender.id == 298689536 &&
