@@ -1,0 +1,9 @@
+{
+  "$schema": "https://github.com/garrytan/gstack/blob/main/docs/pregate.md#pregate-v1",
+  "runner": "python3 -B tools/gstack_test_dispatch.py {files}",
+  "dependencies": {
+    "tools/course_kernel.py": ["tests/test_course_execution.py", "tests/course_cli.test.mjs"],
+    "tools/course_ci.py": ["tests/test_course_ci.py"],
+    "tools/course_diff.py": ["tests/test_course_execution.py", "tests/test_material_revision.py"]
+  }
+}
