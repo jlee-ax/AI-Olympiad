@@ -17,9 +17,21 @@ import nbformat
 from nbclient import NotebookClient
 
 
+SKIP_EXECUTION_TAG = "skip-execution"
+EXECUTION_OVERRIDE_TAGS = frozenset({SKIP_EXECUTION_TAG, "raises-exception"})
+
+
 def execute_notebook(notebook, directory, *, trusted_inprocess=False, probe=False):
     nb = nbformat.from_dict(copy.deepcopy(notebook))
     nbformat.validate(nb)
+    # A code cell must not opt out of the execution/exception contract through
+    # nbclient metadata. Keep this check common to both execution backends.
+    for cell in nb.cells:
+        if cell.cell_type == "code":
+            overrides = EXECUTION_OVERRIDE_TAGS.intersection(cell.metadata.get("tags", []))
+            if overrides:
+                raise ValueError("Notebook code cell has an execution override tag: "
+                                 + ", ".join(sorted(overrides)))
     if trusted_inprocess:
         # Never retry a failed native execution here. Selection is explicit and
         # outside the notebook request, restricted by the controller profile.
@@ -37,7 +49,8 @@ def execute_notebook(notebook, directory, *, trusted_inprocess=False, probe=Fals
         return nb
     client = NotebookClient(
         nb, kernel_name="python3", timeout=int(os.environ.get("COURSE_CELL_TIMEOUT", "90")),
-        allow_errors=False, resources={"metadata": {"path": str(directory)}},
+        allow_errors=False, force_raise_errors=True, skip_cells_with_tag=SKIP_EXECUTION_TAG,
+        resources={"metadata": {"path": str(directory)}},
     )
     client.execute(cwd=str(directory))
     return nb
