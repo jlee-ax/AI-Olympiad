@@ -56,36 +56,40 @@ def execute_notebook(notebook, directory, *, trusted_inprocess=False, probe=Fals
     return nb
 
 
+def _execute_fresh_notebook(notebook, *, trusted_inprocess=False, probe=False):
+    # Separate the working directory AND its immediate relative parent.
+    # Remove ordinary artifacts before the next book/probe starts. This is
+    # reproducibility isolation, not a filesystem security sandbox.
+    with tempfile.TemporaryDirectory(prefix="course-notebook-") as tmp:
+        directory = Path(tmp) / "work"
+        directory.mkdir()
+        return execute_notebook(notebook, directory, trusted_inprocess=trusted_inprocess, probe=probe)
+
+
 def main(request, *, trusted_inprocess=False):
     outputs = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        for index, nb in enumerate(request["notebooks"].values()):
-            directory = root / ("student-" + str(index))
-            directory.mkdir()
-            execute_notebook(nb, directory, trusted_inprocess=trusted_inprocess)
-        for index, (name, probe) in enumerate(request["probes"].items()):
-            function = probe["entrypoint"]
-            if not function.isascii() or not function.isidentifier():
-                raise ValueError("Invalid assessment function")
-            directory = root / ("probe-" + str(index))
-            directory.mkdir()
-            nb = nbformat.from_dict(copy.deepcopy(request["teacher"]))
-            marker = "COURSE_RESULT_" + uuid.uuid4().hex
-            data = json.dumps(probe["inputs"], allow_nan=False, ensure_ascii=True)
-            code = (
-                "import json as _course_json\n"
-                f"_course_in = _course_json.loads({data!r})\n"
-                f"_course_out = [{function}(v) for v in _course_in]\n"
-                f"print({marker!r} + _course_json.dumps(_course_out, allow_nan=False))"
-            )
-            nb.cells.append(nbformat.v4.new_code_cell(code))
-            result = execute_notebook(nb, directory, trusted_inprocess=trusted_inprocess, probe=True)
-            text = "".join(o.get("text", "") for o in result.cells[-1].outputs if o.output_type == "stream")
-            lines = [line[len(marker):] for line in text.splitlines() if line.startswith(marker)]
-            if len(lines) != 1:
-                raise ValueError("No unique probe output")
-            outputs[name] = json.loads(lines[0])
+    for nb in request["notebooks"].values():
+        _execute_fresh_notebook(nb, trusted_inprocess=trusted_inprocess)
+    for name, probe in request["probes"].items():
+        function = probe["entrypoint"]
+        if not function.isascii() or not function.isidentifier():
+            raise ValueError("Invalid assessment function")
+        nb = nbformat.from_dict(copy.deepcopy(request["teacher"]))
+        marker = "COURSE_RESULT_" + uuid.uuid4().hex
+        data = json.dumps(probe["inputs"], allow_nan=False, ensure_ascii=True)
+        code = (
+            "import json as _course_json\n"
+            f"_course_in = _course_json.loads({data!r})\n"
+            f"_course_out = [{function}(v) for v in _course_in]\n"
+            f"print({marker!r} + _course_json.dumps(_course_out, allow_nan=False))"
+        )
+        nb.cells.append(nbformat.v4.new_code_cell(code))
+        result = _execute_fresh_notebook(nb, trusted_inprocess=trusted_inprocess, probe=True)
+        text = "".join(o.get("text", "") for o in result.cells[-1].outputs if o.output_type == "stream")
+        lines = [line[len(marker):] for line in text.splitlines() if line.startswith(marker)]
+        if len(lines) != 1:
+            raise ValueError("No unique probe output")
+        outputs[name] = json.loads(lines[0])
     return {"ok": True, "output": outputs}
 
 

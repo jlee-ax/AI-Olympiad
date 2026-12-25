@@ -119,6 +119,54 @@ class NativeNotebooks(unittest.TestCase):
             self.assertEqual(native.call_args.kwargs["skip_cells_with_tag"], "skip-execution")
             native.return_value.execute.assert_called_once()
 
+    def assert_fresh_relative_workspaces(self, *, trusted_inprocess):
+        from nbclient.exceptions import CellExecutionError
+        expected_error = RuntimeError if trusted_inprocess else CellExecutionError
+        marker = "../course-shared-signal.txt"
+        writer = note([cell("writer",
+                            f"from pathlib import Path\np = Path({marker!r})\n"
+                            "p.write_text('student artifact')\nassert p.read_text() == 'student artifact'",
+                            True)])
+        teacher_reader = note([cell("ref",
+                                    f"from pathlib import Path\ndef answer(v):\n"
+                                    f"    return Path({marker!r}).read_text()", True)])
+        with self.subTest(boundary="student to teacher"):
+            # The teacher must not pass because a previous student book made
+            # a file that the teacher reference does not create itself.
+            req = {"notebooks": {"main": writer}, "teacher": teacher_reader,
+                   "probes": {"ordinary": {"entrypoint": "answer", "inputs": [0]}}}
+            with self.assertRaises(expected_error):
+                self.run_request(req, trusted_inprocess=trusted_inprocess)
+
+        with self.subTest(boundary="student to student"):
+            reader = note([cell("reader", f"from pathlib import Path\n"
+                                f"assert not Path({marker!r}).exists()", True)])
+            req = {"notebooks": {"main": writer, "study": reader},
+                   "teacher": self.teacher,
+                   "probes": {"ordinary": {"entrypoint": "answer", "inputs": [{"x": 4}]}}}
+            self.assertEqual(self.run_request(req, trusted_inprocess=trusted_inprocess),
+                             {"ok": True, "output": {"ordinary": [8]}})
+
+        with self.subTest(boundary="probe to probe"):
+            # Each probe may create/read its own file, but must start without
+            # the artifact of the previous independently executed probe.
+            teacher = note([cell("ref", f"from pathlib import Path\n"
+                                 f"def answer(v):\n    p = Path({marker!r})\n"
+                                 "    previous = p.read_text() if p.exists() else None\n"
+                                 "    p.write_text(str(v))\n"
+                                 "    return [previous, p.read_text()]", True)])
+            req = {"notebooks": {"main": self.student}, "teacher": teacher,
+                   "probes": {"first": {"entrypoint": "answer", "inputs": [11]},
+                              "second": {"entrypoint": "answer", "inputs": [22]}}}
+            self.assertEqual(self.run_request(req, trusted_inprocess=trusted_inprocess),
+                             {"ok": True, "output": {"first": [[None, "11"]], "second": [[None, "22"]]}})
+
+    def test_native_notebooks_and_probes_have_fresh_relative_workspaces(self):
+        self.assert_fresh_relative_workspaces(trusted_inprocess=False)
+
+    def test_trusted_development_notebooks_and_probes_have_fresh_relative_workspaces(self):
+        self.assert_fresh_relative_workspaces(trusted_inprocess=True)
+
     def test_student_cannot_depend_on_teacher_kernel_state(self):
         bad = note([cell("student", "assert answer({'x': 1}) == 2", True)])
         from nbclient.exceptions import CellExecutionError
