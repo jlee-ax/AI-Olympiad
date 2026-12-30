@@ -4,15 +4,21 @@ A learner should be able to choose a method on unfamiliar input, show why it wor
 
 ## Choose one entry point
 
-Run from the repository root. Each command stands alone. Replace 4 with the selected week.
+Run from the repository root. Run `python3 -B tools/lesson.py --help` for available options. Choose a week from the reference curriculum (1–10) before using commands with `--week`:
+
+```sh
+printf 'Curriculum week (1-10): '; read -r WEEK
+```
+
+Each command below stands alone once the selected week is set. Use `--plan` for any registered week; inspect existing materials separately. Missing selected materials produce a blocker rather than a new lesson. Week-specific examples and checks elsewhere in the documentation refer to their stated material or test case, not a limit on which week you can select.
 
 | Need | Command |
 |---|---|
-| Decide what to teach before reading a draft | `python3 -B tools/lesson.py --week 4 --plan` |
-| Inspect the existing lesson and its separate bank together | `python3 -B tools/lesson.py --week 4` |
-| Inspect just the class and required study notebooks | `python3 -B tools/lesson.py --week 4 --scope lesson` |
-| Inspect just the extra practice set | `python3 -B tools/lesson.py --week 4 --scope review` |
-| Locate changes against a previous checkout | `python3 -B tools/lesson.py --week 4 --against ../previous` |
+| Decide what to teach before reading a draft | `python3 -B tools/lesson.py --week "$WEEK" --plan` |
+| Inspect the existing lesson and its separate bank together | `python3 -B tools/lesson.py --week "$WEEK"` |
+| Inspect just the class and required study notebooks | `python3 -B tools/lesson.py --week "$WEEK" --scope lesson` |
+| Inspect just the extra practice set | `python3 -B tools/lesson.py --week "$WEEK" --scope review` |
+| Locate changes against a previous checkout | `python3 -B tools/lesson.py --week "$WEEK" --against ../previous` |
 | Review the existing evidence for a release decision | `python3 -B tools/review_preflight.py --root . --evidence-dir checks --summary` |
 
 The weekly check includes the brief. It reads the pinned plan, week budget, prerequisites, direct later uses, explanation floor, upper limit, source links, transfer interface and exact assessment text from the student plan. Check current sources before adopting the scope. See the [dated scope discrepancy](../skills/references/workflow.md#competition-scope-and-confirmed-course-inputs).
