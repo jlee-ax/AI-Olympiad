@@ -19,14 +19,42 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          selection="$RUNNER_TEMP/koai-selection.json"
+          python3 -B tools/ci_validate_published_notebooks.py --select > "$selection"
           dir="$RUNNER_TEMP/koai-notebook-validator"
           mkdir "$dir"
           cp ci/notebook-validation-requirements.txt "$dir/requirements.txt"
+          # Only a Week 7 run needs the extra CPU wheels and external assets.
+          vision="$(python3 -B - "$selection" "$dir/requirements.txt" <<'PY'
+          import json, shutil, sys
+          from pathlib import Path
+          selected = "week07" in json.loads(Path(sys.argv[1]).read_text())["weeks"]
+          if selected:
+              def pins(path):
+                  lines = path.read_text().replace("\\\n", "").splitlines()
+                  return {s for s in lines if s.strip() and not s.lstrip().startswith("#")}
+              lock = Path("lessons/week07/requirements-linux-cpu.txt")
+              if not pins(Path(sys.argv[2])) <= pins(lock):
+                  raise SystemExit("Week 7 must retain every validator pin and hash")
+              shutil.copyfile(lock, sys.argv[2])
+          print(int(selected))
+          PY
+          )"
           cat > "$dir/Dockerfile" <<'DOCKERFILE'
           FROM python:3.12.16-slim@sha256:c0f2c86bffc717a7b42cb53ff6022ff5f51f25f355ef496fca4b06b316e78fcd
           COPY requirements.txt /tmp/requirements.txt
           RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt && python -m pip check
           DOCKERFILE
+          if [[ "$vision" == 1 ]]; then
+            cp lessons/week07/prepare_week07.py "$dir/"
+            # Only the reviewed downloader runs during build. Kernels stay offline.
+            cat >> "$dir/Dockerfile" <<'DOCKERFILE'
+          COPY prepare_week07.py /tmp/prepare_week07.py
+          RUN echo 'c7194d5a59250e6218aa7cf0748da893bd8e1f31a8fbc536ac0aaf173bae92fc  /tmp/prepare_week07.py' | sha256sum -c - && \
+              (python -B /tmp/prepare_week07.py --fetch || python -B /tmp/prepare_week07.py --fetch) && \
+              python -B /tmp/prepare_week07.py --verify && chmod -R a+rX /usr/local/share/koai-week07
+          DOCKERFILE
+          fi
           docker build -q --platform linux/amd64 -t koai-notebook-validator "$dir"
           image="$(docker image inspect --format '{{.Id}}' koai-notebook-validator)"
           [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
@@ -47,7 +75,6 @@ jobs:
         run: |
           set -euo pipefail
           selection="$RUNNER_TEMP/koai-selection.json"
-          python3 -B tools/ci_validate_published_notebooks.py --select > "$selection"
           docker run --rm --network none --read-only --cap-drop ALL \
             --security-opt no-new-privileges --pids-limit 256 --memory 6g --cpus 2 \
             --user 65532:65532 --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
