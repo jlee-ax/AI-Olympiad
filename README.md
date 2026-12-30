@@ -28,14 +28,20 @@ These checks assess the material and its execution. Learner mastery and educatio
 
 ## Start here
 
-For a quick inspection of a lesson or review bank, use the [Lesson Validation Guide](tools/lesson-check.md). These commands only read local files.
+For a quick inspection of a lesson or review bank, use the [Lesson Validation Guide](tools/lesson-check.md). Run `python3 -B tools/lesson.py --help` for available options. Choose a curriculum week (1–10) to read its brief before opening a draft:
 
 ```sh
-python3 -B tools/lesson.py --week 4 --plan
-python3 -B tools/lesson.py --week 4
+printf 'Curriculum week (1-10): '; read -r WEEK
+python3 -B tools/lesson.py --week "$WEEK" --plan
 ```
 
-The second command includes the brief. Use the first alone before opening a draft. Use `--scope review` to select just the bank or `--against ../previous` to locate changes.
+If materials exist for the selected week, run the inspection separately to check the lesson and any available review bank along with its brief:
+
+```sh
+python3 -B tools/lesson.py --week "$WEEK"
+```
+
+These commands only read local files. Use `--scope review` for just the review bank or `--against ../previous` to locate changes. Inspection reports a blocker if the selected materials are missing or a check fails.
 
 - Explore the [course development skills](skills/README.md).
 - To generate and verify candidates across the ten-week curriculum, start with `node tools/course_generate.mjs plan` and follow the [controller and evidence requirements](tools/course-generation.md).
