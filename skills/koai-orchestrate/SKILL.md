@@ -26,6 +26,8 @@ Read [the workflow and pending decisions](../references/workflow.md), [evaluatio
 - Respect the returned reason. A continue decision permits only the next already-authorized unit within the recorded scope. Check live user instructions and permissions separately. A synthetic example never grants execution authority.
 - Keep lesson production and recurring execution disabled until their concrete criteria and authorization are supplied. Design work may continue within the user's design request.
 
+For new lessons and rewrites, follow [the preservation and implementation procedure](../../tools/lesson-preservation.md). Before authoring, fix the full theory and student decisions to preserve. Name the end of the taught sequence, separate demonstration from student programming, and keep time estimates in private records. Explicitly report any unresolved pacing or execution issue. A completed starter replay provides no evidence of independent coding.
+
 ## Delegate and verify
 
 1. Pilot one complete unit before parallelizing. Give each independent artifact/PR one writer. Give a reviewer the actual artifact and checks, not just the author's summary. Use a different model family where available; disclose a same-family fallback.

@@ -4,6 +4,8 @@ Review the explanations, prerequisites, problems, answers and code in the lesson
 
 For [published weekly layouts](lesson-check.md), use `python3 -B tools/lesson.py --week 4 --against ../previous` to find changed cells and teacher guides. Re-solve the affected decisions before opening the key. Check intermediate values and the smallest change that should alter an answer. Keep unaffected evidence only while its source, dependencies and review context remain current.
 
+For a revision that must preserve the course, freeze the student route and [implementation requirements](lesson-preservation.md) before shortening or reorganizing text. Keep the original comparison and the independent reading. Record a new assessment if a task becomes a demonstration, its result is exposed earlier or its code is supplied. Resolve overload through the route, reuse of measured outputs and a precise class stopping point. Retain derivations, examples and learner decisions.
+
 ## Choose an edit from source evidence
 
 1. Before reading the lesson outline, identify the target ability, prerequisites, required depth and an independent task in official scope, competition problems and relevant technical sources. Record the source location and the limits of the inference.
