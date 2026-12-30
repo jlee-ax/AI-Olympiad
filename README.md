@@ -56,3 +56,7 @@ A current source/review record is an accountable claim, not authenticated truth.
 The course controller writes candidates and evidence to a private run directory. It uses an explicit invocation and the configured workload and attempt budgets. No locally measured teaching gain is claimed. Material review checks planned workload and current evidence. Evaluator qualification is reusable by version and domain. For a located gap, follow the [notebook revision and verification workflow](tools/material-revision.md).
 
 The earlier graph validator and illustrative graph/run/review files remain available for compatibility. They cannot justify a verified educational claim. See [third-party notices](THIRD_PARTY_NOTICES.md) for retained source/license information.
+
+## License
+
+Original project code and documentation are licensed under the [MIT License](LICENSE). Third-party materials retain their respective licenses and attribution requirements; see [Third-party notices](THIRD_PARTY_NOTICES.md). Third-party materials are not relicensed by this statement.
