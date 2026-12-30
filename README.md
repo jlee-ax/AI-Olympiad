@@ -2,19 +2,33 @@
 
 ![Towards the International AI Olympiad](assets/readme/towards-international-ai-olympiad.png)
 
-Build Korean AI Olympiad lessons that let middle-school students choose a method independently, explain their reasoning and test it when the input changes. The harness connects student work, separate teacher guidance, executable checks and independent review.
+Open learning materials and a source-grounded course-development harness for AI Olympiad preparation, independent study and teaching. Lessons connect theory, worked examples, executable practice and independent problem-solving, with instructor solutions kept separate. They are designed to help learners choose a method, explain their reasoning and test it when the input changes.
 
-## Confirmed course inputs
+## Learning materials
 
-Middle-school learners with basic coding; **ten weeks, one 120-minute class each week**. These are user-specified inputs. Required and optional outside work remain separate. The earlier 240-minute schedule is superseded.
+Browse the [lessons and review materials](lessons/). Lessons are organized in weekly directories, with class materials, self-study resources, separate instructor guidance and review banks (in `review/` subdirectories) where available. The published learning materials are written primarily in Korean and include executable Python examples. Learners and educators can use individual units according to their prerequisites, regardless of whether they are preparing for a competition.
 
-The [Korean student plan](curriculum/student-plan.html) and [curriculum contract](curriculum/contract.json) pin 60 topic rows. The [2027 official revision](skills/references/workflow.md#competition-scope-and-confirmed-course-inputs) differs from this coverage. Download the HTML and open it locally to follow the weekly links.
+<a name="confirmed-course-inputs"></a>
 
-The [published weeks](lessons/) contain class and study materials plus separate review banks for [Week 1](lessons/week01/review/), [Week 2](lessons/week02/review/), [Week 3](lessons/week03/review/) and [Week 4](lessons/week04/review/).
+## Reference curriculum
+
+The [reference course plan](curriculum/student-plan.html) and [curriculum contract](curriculum/contract.json) preserve the original KOAI 2027 middle-school course design: basic coding entry, **ten weeks with one 120-minute class each week**, and 60 topic rows aligned to the pinned IOAI 2026 syllabus. Required and optional outside work remain separate. These are design inputs for the reference course, not eligibility requirements for using this repository.
+
+The [2027 official scope revision](skills/references/workflow.md#competition-scope-and-confirmed-course-inputs) differs from the pinned coverage. Download the reference plan and open it locally to inspect the schedule and source links; use the lessons directory above to find the maintained learning materials.
+
+## How materials are developed
+
+The [course-development harness](tools/course-generation.md) supports the following process:
+
+- **Ground and design:** connect objectives to primary sources, prerequisite knowledge, worked explanations and distinct assessments.
+- **Generate and validate:** use separate author, examiner and reviewer roles; run notebooks in fresh Jupyter kernels and compare teacher-reference results on unseen inputs, boundary cases and changed conditions.
+- **Review and improve:** independently inspect the actual candidate and its evidence; record alternatives, rejected versions and revision decisions. Retain, revise or revert candidates according to the recorded checks and configured budgets.
+
+These checks assess the material and its execution. Learner mastery and educational effectiveness require separate evidence.
 
 ## Start here
 
-For a quick inspection use the [weekly guide](tools/lesson-check.md). These commands only read local files.
+For a quick inspection of a lesson or review bank, use the [Lesson Validation Guide](tools/lesson-check.md). These commands only read local files.
 
 ```sh
 python3 -B tools/lesson.py --week 4 --plan
@@ -23,11 +37,11 @@ python3 -B tools/lesson.py --week 4
 
 The second command includes the brief. Use the first alone before opening a draft. Use `--scope review` to select just the bank or `--against ../previous` to locate changes.
 
-- Choose a [skill](skills/README.md).
+- Explore the [course development skills](skills/README.md).
 - To generate and verify candidates across the ten-week curriculum, start with `node tools/course_generate.mjs plan` and follow the [controller and evidence requirements](tools/course-generation.md).
-- Read the [concrete specification](skills/references/quality-specification.md) and relevant entries in the [16-criterion catalog](skills/references/criteria.json).
+- Read the [quality specification](skills/references/quality-specification.md) and relevant entries in the [criterion catalog](skills/references/criteria.json).
 - Review theory with the [notation, derivation, diagram, algorithm and comprehension rubric](skills/koai-evaluate/references/theory-explanation.json).
-- Use the [20 unit specifications for Weeks 1, 2 and 4](skills/koai-evaluate/references/unit-specifications.json) for prerequisite tasks, theory/noncoding/coding/assessment behaviors and existing time placement.
+- Use the [unit specifications](skills/koai-evaluate/references/unit-specifications.json) for prerequisite tasks, theory/noncoding/coding/assessment behaviors and existing time placement.
 - Inspect the [source-reading register](skills/references/source-readings.json), [research evidence](skills/references/evidence.md), and [evaluation protocol](skills/koai-evaluate/references/evaluation.md) for substantive decisions.
 - Read the [state and CLI contract](tools/README.md) before recording decisions.
 
