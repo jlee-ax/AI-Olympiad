@@ -1,6 +1,6 @@
 # Check a lesson or review bank
 
-A learner should be able to choose a method on unfamiliar input, show why it works and explain what would change the decision. Start from that decision and the next place students need it. Keep the smallest explanation and worked example that support it. Remove a repeated activity only when the prerequisite, practice, assessment and feedback still work without it.
+A learner should be able to choose a method on unfamiliar input, show why it works and explain what would change the decision. Start from that decision and the next place students need it. Teach the definition, assumptions, derivation, worked values and a changed condition that exposes a likely error. Preserve student-written code and require a result on unfamiliar input. Remove a repeated activity only when the prerequisite, practice, assessment and feedback still work without it.
 
 ## Choose one entry point
 
@@ -43,6 +43,10 @@ Run `python3 -B -m unittest discover -s tests -p 'test_course_ci.py'` to exercis
 - Combined scope follows the published bank links into actual prerequisite, explanation and practice cells. Where the bank records comparison tasks, inspect their anchors and linked items. The Week 4 layout also points to earlier banks and a peer item. A changed pinned source lists the affected items. Judge the reasoning difference independently. The bank-only route can inspect its own pair without the rest of the course.
 - `--against` lists changed cell IDs, relative order changes and changes to teacher text guides. It treats equivalent list and string encodings of the same cell source alike. It does not compare all notebook metadata, HTML, external assets, dependencies or manifest history. Use the bound reviews and source impact records for those. A changed cell is a review target. Its wording may be correct.
 - Two additional checks read specific public examples. Week 2 recomputes the temporal validation scores, their class membership, F1 and tie-adjusted AUC. The historical teacher guide disagrees on class scores even though its AUC agrees. Week 4 recomputes the eligible-match IDs, row reversal and direction change, and checks that choosing the first tied row can fail. A changed table format or missing anchor needs investigation. Extend these checks only with a clear source, an independently solved failure and a valid neighboring case.
+
+## Recheck a rewrite
+
+For a rewrite, apply [the preservation and implementation procedure](lesson-preservation.md). Read the new `revision_signals` even during a first inspection. They mark executable responses, possible duration labels and concept headings to inspect. When no comparison was requested, the ordinary check has no information about earlier content. A clean run with starter functions can still leave all programming tasks unsolved.
 
 ## Spend reviewer time on the decisions
 

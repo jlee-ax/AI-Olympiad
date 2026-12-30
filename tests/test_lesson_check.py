@@ -123,6 +123,11 @@ class WeeklyCheckTests(unittest.TestCase):
         self.assertIn('work14', str(report['blockers']))
 
     def test_no_phantom_completion_for_a_missing_week_or_pair(self):
+        # Keep the negative fixture independent of which weeks now have lessons.
+        week = self.root / 'lessons/week07'
+        if week.is_dir():
+            week.rename(self.root / 'held_out_week07')
+        self.assertFalse(week.exists())
         result = lesson.inspect_week(self.root, 7, 'lesson')
         self.assertEqual(result['status'], 'blocked')
         (self.root / 'lessons/week04/review/week04_review_teacher.ipynb').unlink()
@@ -162,3 +167,20 @@ class WeeklyCheckTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_ordinary_status_separates_work_from_inspection(self):
+        r = lesson.inspect_week(self.root, 4, 'lesson')
+        self.assertTrue(r['lesson']['revision_signals']['coding_responses'])
+        self.assertEqual(r['implementation']['status'], 'not_checked')
+        self.assertGreaterEqual(len(r['brief']['evidence_to_collect']), 4)
+        name = 'week04_classification.ipynb'
+        nb = quality.load(self.root / 'lessons/week04' / name)
+        cell = next(c for c in nb['cells'] if c['cell_type']=='markdown' and 'question' not in c['metadata'].get('tags', []))
+        def add_signal(c):
+            c['source'] = ''.join(c['source']) + '\n## 무슨 일이 생길까?\n학습 시간 12분\n'
+        self.mutate(name, cell['id'], add_signal)
+        r = lesson.inspect_week(self.root, 4, 'lesson', against=ROOT)
+        signals = r['lesson']['revision_signals']
+        self.assertTrue(any(s.endswith('#' + cell['id']) for s in signals['time_labels']))
+        self.assertTrue(any(s.endswith('#' + cell['id']) for s in signals['concept_headings_to_read']))
+        self.assertEqual(r['status'], 'review_required')

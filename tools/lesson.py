@@ -30,6 +30,12 @@ def brief(root, week):
                 later_uses=[n for n in weeks if week in weeks[n]['prerequisites']],
                 competition_year=contract['competition_year'], syllabus_label=contract['syllabus_label'],
                 scope='Pinned plan only. Current official alignment unverified. Reconcile sources before authoring.')
+    info['evidence_to_collect'] = [
+        'A definition with units and assumptions, derivation, worked values and a valid counterexample.',
+        'A student-only solution before consulting the key. Preserve the decision and independent coding.',
+        'For code, execute completed copies and compare full outputs on changed and boundary inputs.',
+        'Account for preparation once and separate teacher demonstration, independent work and retries.',
+        'Keep duration estimates private. Inspect source and exports. Verify comprehension separately.']
     return info
 
 
@@ -148,7 +154,8 @@ def _delta(root, prior, week, scope):
     return changes
 
 
-def inspect_week(root, week, scope='auto', *, against=None, run_trusted=False):
+def inspect_week(root, week, scope='auto', *, against=None, run_trusted=False,
+                 preservation_plan=None, preservation_review=None, implementation_index=None):
     if scope not in ('auto', 'lesson', 'review', 'both') or type(week) is not int or not 1 <= week <= 10:
         raise ValueError('Expected a valid week and scope')
     root = Path(root).resolve(strict=True)
@@ -177,6 +184,56 @@ def inspect_week(root, week, scope='auto', *, against=None, run_trusted=False):
         pending = bank['status'] == 'review_required'
     if against is not None:
         result['review_changes'] = _delta(root, Path(against).resolve(strict=True), week, scope)
+    if scope != 'review':
+        # Ordinary read-only checks never present structural parity as a verified implementation.
+        from lesson_preservation import TIME, TITLE, QUESTION
+        indicators = {'coding_responses': [], 'time_labels': [], 'concept_headings_to_read': []}
+        for name, cells in books.items():
+            for key, cell in cells.items():
+                loc = name + '#' + key
+                tags = cell.get('metadata', {}).get('tags', [])
+                body = ''.join(cell['source'])
+                if TIME.search(body) or TIME.search(json.dumps(cell.get('metadata', {}), ensure_ascii=False)):
+                    indicators['time_labels'].append(loc)
+                if cell['cell_type']=='markdown' and 'question' not in tags and any(
+                        QUESTION.search(t.strip().strip('*')) for t in TITLE.findall(body)):
+                    indicators['concept_headings_to_read'].append(loc)
+                if 'response' in tags and cell['cell_type']=='code' and not name.endswith('_teacher.ipynb'):
+                    indicators['coding_responses'].append(loc)
+        result['lesson']['revision_signals'] = indicators
+        if indicators['time_labels']:
+            warnings.append('Inspect possible duration labels. Keep teaching estimates in the private ledger.')
+        if indicators['concept_headings_to_read']:
+            warnings.append('Review question-style concept headings against the mathematical subject.')
+        if not preservation_plan and result.get('review_changes'):
+            warnings.append('Revision evidence missing. Read changed cells against the prior required route.')
+        if indicators['coding_responses'] and implementation_index is None:
+            result['implementation'] = {'status': 'not_checked', 'authority': 'advisory_only'}
+    if implementation_index is not None and not (preservation_plan or {}).get('implementation'):
+        raise ValueError('An implementation record requires a preservation plan with interfaces')
+    if preservation_review is not None and preservation_plan is None:
+        raise ValueError('A preservation review requires its plan')
+    if preservation_plan is not None:
+        if against is None or scope != 'lesson':
+            raise ValueError('Preservation compares an explicit lesson scope against a prior root')
+        from lesson_preservation import inspect
+        record = inspect(root, against, week, preservation_plan, preservation_review)
+        result['preservation'] = record
+        blockers.extend(record['blockers'])
+        pending |= record['status'] == 'review_required'
+        implementation = preservation_plan.get('implementation')
+        if implementation:
+            if set(implementation['executions']) != set(core):
+                blockers.append('implementation_book_inventory_mismatch')
+            elif implementation_index is None:
+                result['implementation'] = {'status': 'missing_implementation_record'}
+                pending = True
+            else:
+                import lesson_implementation
+                path = Path(implementation_index).resolve(strict=True)
+                code_record = lesson_implementation.inspect(root, implementation, path.parent, quality.load(path))
+                result['implementation'] = code_record
+                blockers.extend(code_record['blockers'])
     if run_trusted and not blockers:
         from lesson_rehearsal import rehearse
         result['execution'] = rehearse(root, names)
@@ -192,16 +249,23 @@ def main(argv=None):
     parser.add_argument('--week', type=int, required=True, choices=range(1, 11))
     parser.add_argument('--scope', choices=('auto', 'lesson', 'review', 'both'), default='auto')
     parser.add_argument('--against', type=Path, help='Compare notebook cells to a prior local checkout')
+    parser.add_argument('--preservation-plan', type=Path,
+                        help='Require assigned content and independent starters from a prior edition')
+    parser.add_argument('--preservation-review', type=Path, help='Inspect the separate, bound reader record')
+    parser.add_argument('--implementation-index', type=Path, help='Inspect recorded student and instructor runs and changed inputs')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--plan', action='store_true', help='Print only the weekly brief')
     mode.add_argument('--run-trusted', action='store_true',
                       help='Run reviewed notebooks in fresh local processes. No security sandbox or private grading.')
     args = parser.parse_args(argv)
-    if args.plan and args.against:
+    if args.plan and (args.against or args.preservation_plan or args.preservation_review or args.implementation_index):
         parser.error('--plan does not inspect manuscripts')
     try:
         report = ({'status': 'plan_only', 'brief': brief(args.root.resolve(), args.week)} if args.plan
-                  else inspect_week(args.root, args.week, args.scope, against=args.against, run_trusted=args.run_trusted))
+                  else inspect_week(args.root, args.week, args.scope, against=args.against, run_trusted=args.run_trusted,
+                                    preservation_plan=quality.load(args.preservation_plan) if args.preservation_plan else None,
+                                    preservation_review=quality.load(args.preservation_review) if args.preservation_review else None,
+                                    implementation_index=args.implementation_index))
     except (ValueError, OSError, TypeError, KeyError, IndexError, AttributeError, SyntaxError,
             RuntimeError, StopIteration, OverflowError, ZeroDivisionError) as exc:
         report = {'status': 'invalid', 'errors': [str(exc)]}

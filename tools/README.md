@@ -1,6 +1,6 @@
 # Workflow tools
 
-Start with the [weekly brief and local checks](lesson-check.md) to inspect a manuscript. For existing evidence use one [joined preflight](review-preflight.md). For new material, use the [course controller](course-generation.md). Choose a route by the decision you need to make.
+Start with the [weekly brief and local checks](lesson-check.md) to inspect a manuscript. For rewrites, [check retention and independent implementation](lesson-preservation.md). For existing evidence use one [joined preflight](review-preflight.md). For new material, use the [course controller](course-generation.md). Choose a route by the decision you need to make.
 
 `workflow.py` validates recorded state and recommends a next step. It does not execute work or authenticate recorded claims. It is independent of the older graph-format validator, `validate.py`.
 

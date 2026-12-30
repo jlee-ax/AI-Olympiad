@@ -56,4 +56,4 @@ If the current rules and an older example disagree, retain both versions and sta
 
 ## Whole-course material production
 
-Before opening any candidate notebook, read the registered domestic scope, the original competition task, and the decisions of the later weeks that use this material. Freeze the learner decision, smallest sufficient explanation, a counterexample, the upper depth limit, and the later use. Identify what a change of representation preserves or discards. Record a new source-backed demand when the lesson omits it. Label an international problem or a classroom simplification with its actual status.
+Before opening any candidate notebook, read the registered domestic scope, the original competition task, and the decisions of the later weeks that use this material. Freeze the learner decision, argument that a reader can reconstruct, worked values, required independent implementation, a counterexample, the upper depth limit, and the later use. Identify what a change of representation preserves or discards. Record a new source-backed demand when the lesson omits it. Label an international problem or a classroom simplification with its actual status.
